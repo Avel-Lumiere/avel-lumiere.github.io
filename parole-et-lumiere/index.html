@@ -32,10 +32,10 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--fg);background:#fdf6ec}
 main{position:relative;min-height:100vh;padding:0 0 40px;background:linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 30%,#f3e4ee 65%,#e7e8f6 100%)}
 .tint{position:fixed;inset:0;pointer-events:none;transition:background-color .6s;z-index:0}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:22px}
-header{text-align:center;padding:38px 0 6px;position:relative}
-.sun{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,#ffe2a8 0%,#f6c27a 55%,rgba(246,194,122,0) 72%);box-shadow:0 0 60px 18px rgba(246,194,122,.35)}
-h1{margin:0;font:600 2.3rem/1.1 "Lora",serif;color:var(--ink)}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center;padding:20px 0 0;position:relative}
+.sun{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#ffe2a8 0%,#f6c27a 55%,rgba(246,194,122,0) 72%);box-shadow:0 0 60px 18px rgba(246,194,122,.35)}
+h1{margin:0;font:600 clamp(1.95rem,7vw,2.3rem)/1.1 "Lora",serif;color:var(--ink)}
 h1:after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin:12px auto 0}
 .kick{margin:14px 0 0;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .date{margin:2px 0 0;font-size:.95rem;color:var(--muted);text-transform:capitalize}
@@ -70,6 +70,19 @@ h2 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radi
 .refl,.thought,.prayer p{text-align:justify}
 .refl,.thought,.prayer p{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;word-spacing:.02em}
 .weekly-message{text-align:center;margin:.8rem 0;padding:.5rem;border-radius:10px;background:#fff5dc;color:#42321c}.weekly-message small{font-size:.85rem}
+.verse{padding:24px 20px 20px;box-shadow:0 12px 28px -20px rgba(46,58,110,.4)}
+.verse:before{font-size:3.5rem}
+.verse .actions{margin-top:12px;gap:4px 14px}
+.verse .read{display:table;margin:14px auto 0;min-height:44px;padding:7px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.verse .secondary,.daily-reset{min-height:44px;display:inline-flex;align-items:center;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.verse [data-avel-visits]:empty{display:none}
+.verse [data-avel-visits]{margin:.2rem 0}
+.weekly-message{margin:0;background:rgba(255,255,255,.47)}
+.daily-history{display:flex;align-items:center;justify-content:center;gap:.15rem;margin:0;color:var(--ink);font-size:.9rem}
+.daily-history button{min-height:44px;min-width:44px;border:0;background:none;color:inherit;font-size:1.55rem;cursor:pointer}
+.daily-history button:disabled{opacity:.45;cursor:default}
+.history-footer{text-align:center}
+.history-footer summary{cursor:pointer;color:var(--ink);font-size:.88rem}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
@@ -351,39 +364,52 @@ function verseOfDay(){
 }
 function shareLink(){ return OG_DATES.includes(TODAY)? SITE_URL+"j/"+TODAY+"/" : SITE_URL+"?jour="+TODAY; }
 
-let archived=null, showOlder=false, copied=false;
+let archived=previousVerses().find(v=>v.date===new URL(location.href).searchParams.get("jour"))||null, copied=false;
 
 function render(){
   const v=archived||verseOfDay(), prev=previousVerses(), col=v.couleur?{overlay:pastel(v.couleur)}:dayColor(archived?archived.date:TODAY);
   $("#tint").style.backgroundColor=col.overlay;
-  const list=(showOlder?prev:prev.slice(0,1));
+  const index=archived?prev.findIndex(entry=>entry.date===archived.date):-1;
   app.innerHTML=`<header>
       <div class="sun" aria-hidden="true"></div>
       <h1>Parole et Lumière</h1>
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
-      ${archived?`<button class="btn" id="back" style="margin-top:12px">← Revenir au verset du jour</button>`:""}
     </header>
-    ${weeklyMessage(archived?archived.date:TODAY)}<section class="verse"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
-      <div class="actions"><button class="btn" id="share">${copied?"✓ Lien copié !":"⤴ Partager le verset"}</button>
-      <a class="btn" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">🔔 Recevoir chaque matin</a></div></section>
-    <section class="card"><h2><span class="ic">🕊️</span>Méditer</h2><p class="refl">${esc(v.reflection)}</p>
+    <section class="verse" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+      <a class="read" href="#meditation">Méditer</a>
+      <div class="actions"><button class="secondary" id="share">${copied?"Lien copié !":"Partager le verset"}</button>
+      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>
+    <section class="card" id="meditation"><h2><span class="ic">🕊️</span>Méditer</h2><p class="refl">${esc(v.reflection)}</p>
       ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
       <p class="sig">Méditation by Avel &amp; Lumière</p></section>
     <section class="card prayer"><h2><span class="ic">🙏</span>Prière</h2><p>${esc(v.prayer)}</p></section>
     <div data-avel-reactions="${esc(archived ? archived.date : TODAY)}"></div>
-    <section class="prev"><h2><span class="ic">📖</span>Méditations précédentes</h2>
-      <ul>${list.map(p=>`<li><button data-d="${p.date}" aria-pressed="${archived&&archived.date===p.date}"><span><span class="d">${esc(fmt(p.date))}</span><span class="r">${esc(p.ref)}</span></span></button></li>`).join("")}</ul>
-      ${prev.length>1?`<div class="center"><button class="btn" id="older" aria-expanded="${showOlder}">${showOlder?"Masquer ▴":"Voir toutes les méditations ▾"}</button></div>`:""}</section>
-    <p class="sub">Recevez chaque matin la méditation :<br><a href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">suivez Avel &amp; Lumière sur WhatsApp</a></p>
-    <p class="foot"><span class="g">Gratuit</span><br>Proposé par Avel &amp; Lumière</p>`;
-  const b=$("#back"); if(b) b.onclick=()=>{ archived=null; copied=false; render(); window.scrollTo(0,0); };
+    ${weeklyMessage(archived?archived.date:TODAY)}
+    ${prev.length?`<section class="history-footer" aria-label="Historique des méditations">
+      <div class="daily-history" role="group" aria-label="Navigation entre les jours">
+        <button id="previous-day" aria-label="Méditation précédente" ${index>=prev.length-1?"disabled":""}>‹</button>
+        <span>Revenir sur les jours précédents</span>
+        <button id="next-day" aria-label="Méditation suivante" ${index<0?"disabled":""}>›</button>
+      </div>
+      ${archived?'<button class="daily-reset" id="back">Revenir à aujourd’hui</button>':""}
+      <details class="prev"><summary>Toutes les méditations</summary>
+        <ul>${prev.map(p=>`<li><button data-d="${p.date}" aria-pressed="${archived?.date===p.date}"><span><span class="d">${esc(fmt(p.date))}</span><span class="r">${esc(p.ref)}</span></span></button></li>`).join("")}</ul>
+      </details>
+    </section>`:""}
+    <p class="foot">Proposé par Avel &amp; Lumière</p>`;
+  const showDay=entry=>{
+    archived=entry; copied=false; render(); window.scrollTo(0,0);
+  };
+  const back=$("#back"); if(back) back.onclick=()=>showDay(null);
+  const previous=$("#previous-day"); if(previous) previous.onclick=()=>showDay(prev[index+1]);
+  const next=$("#next-day"); if(next) next.onclick=()=>showDay(prev[index-1]||null);
   $("#share").onclick=share;
-  const o=$("#older"); if(o) o.onclick=()=>{ showOlder=!showOlder; render(); };
-  app.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{ archived=VERSES.find(p=>p.date===x.dataset.d); copied=false; render(); window.scrollTo(0,0); });
+  app.querySelectorAll("[data-d]").forEach(button=>button.onclick=()=>showDay(prev.find(entry=>entry.date===button.dataset.d)));
+
 }
 async function share(){
-  const text=shareLink();
+  const text=archived ? SITE_URL+"?jour="+archived.date : shareLink();
   if(navigator.share){ try{ await navigator.share({url:text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   try{ await navigator.clipboard.writeText(text); }
   catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); }
