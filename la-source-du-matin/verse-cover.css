@@ -1,0 +1,54 @@
+.verse-cover[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  padding: clamp(16px, 4vw, 40px);
+  margin: 0;
+  border: 0;
+  background: linear-gradient(155deg, #f8efd9, #f6e4dc 60%, #e5e8f4);
+  color: #253454;
+}
+
+.verse-cover button {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.verse-cover button:focus-visible {
+  outline: 2px solid #344975;
+  outline-offset: 5px;
+}
+
+.verse-cover img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 1060px);
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px #25345430;
+}
+
+.verse-cover button span {
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: #253454;
+  color: #fff;
+  font: 600 1rem/1.5 system-ui, sans-serif;
+}
