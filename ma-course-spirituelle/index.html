@@ -181,6 +181,18 @@ body.dark .toast{background:var(--sun);color:#26304f}
 .refl,.thought,.prayer p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;word-spacing:.02em}
 .avel-home-prayer{color:#26304f;background:#fffaf2;border-radius:14px;padding:1rem;margin-top:1rem}
 .weekly-message{text-align:center;margin:.8rem 0;padding:.5rem;border-radius:10px;background:#fff5dc;color:#42321c}.weekly-message small{font-size:.85rem}
+.daily-progress{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .85rem;margin:.55rem 0 0;color:var(--soft);font-size:.9rem}
+.daily-progress b{color:var(--sun)}
+.daily-history{display:flex;align-items:center;justify-content:center;gap:.2rem;margin:1rem auto .15rem;color:var(--soft);font-size:.9rem}
+.daily-history button,.daily-reset{min-width:44px;min-height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.daily-history button{font-size:1.55rem}
+.daily-history button:disabled{opacity:.45;cursor:default}
+.daily-reset{display:block;margin:0 auto;color:var(--sun);text-decoration:underline;text-underline-offset:.2em}
+.today{margin-top:1rem;gap:.65rem}
+.today [data-avel-visits]:empty{display:none}
+.today [data-avel-visits]{margin:0}
+.weekly-message{margin:1rem 0 0;background:rgba(255,255,255,.08);color:var(--cream);padding:.65rem}
+.hero .weekly-message{background:#fff5dc;color:#42321c}
 </style>
 </head>
 <body data-avel-site="course">
@@ -352,43 +364,56 @@ const SCENE=`<svg class="scene" viewBox="0 0 360 230" role="img" aria-label="Un 
   </g>
   <g fill="#c9893b" opacity=".8"><path d="M60 60 q4 -3 8 0 q4 -3 8 0" stroke="#8b7fb8" stroke-width="1.6" fill="none"/><path d="M280 48 q3 -2 6 0 q3 -2 6 0" stroke="#8b7fb8" stroke-width="1.4" fill="none"/></g>
 </svg>`;
-let mOpen=false;
+let mOpen=false, selectedDay=TODAY;
 function streak(){ const o=opened(); let n=0; const d=new Date(TODAY+"T12:00:00"); if(!o[TODAY]) d.setDate(d.getDate()-1); while(o[iso(d)]&&n<400){ n++; d.setDate(d.getDate()-1); } return n; }
 function greet(){ const h=new Date().getHours(); return h<12?"Bonjour":h<18?"Bon après-midi":"Bonsoir"; }
 function renderVerset(){
   if(mOpen) return renderMeditation();
   document.body.classList.add("dark");
-  const v=verseFor(TODAY), isOpen=!!opened()[TODAY], st=pState(), n=PARCOURS.jours.length, nd=Object.keys(st.done).length, s=streak(), cur=pCurrent(st);
-  let h=`<div class="hello"><span class="hd">${esc(fmt(TODAY))}</span><span class="hn">${greet()}</span></div>
-    <div class="stats"><div class="stat"><b>${s}</b><span>${s>1?"jours de suite":"jour de suite"}</span></div><div class="stat"><b>${nd}/${n}</b><span>étapes du parcours</span></div></div>`;
-  if(!isOpen){
-    h+=`<button class="gift" id="open">${IC.book}J'ai reçu un verset<small>Touchez pour le découvrir</small></button>
-      <p class="sub">Chaque jour, un verset choisi pour vous,<br>avec une méditation et une prière.</p><p data-avel-visits aria-live="polite"></p>${SCENE}<div id="installBox"></div>`;
-    app.innerHTML=h; drawInstall();
-    $("#open").onclick=()=>{ const o=opened(); o[TODAY]=1; lsSet("mcs_opened",o); renderVerset(); };
-    return;
-  }
+  const days=pastDays();
+  const index=days.indexOf(selectedDay);
+  const historical=selectedDay!==TODAY;
+  const v=verseFor(selectedDay), st=pState(), n=PARCOURS.jours.length, nd=Object.keys(st.done).length, s=streak(), cur=pCurrent(st);
+  let h=`<div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(selectedDay))}</span></div>
+    <p class="daily-progress"><span><b>${s}</b> ${s===1?"jour":"jours"} de suite</span><span><b>${nd}/${n}</b> étapes du parcours</span></p>`;
   let tile;
   if(cur<0) tile=`<a class="tile" href="#parcours"><span class="ti">${IC.crown}</span><span><b>Parcours terminé</b><small>${esc(PARCOURS.titre)}</small></span></a>`;
   else tile=`<a class="tile" href="#parcours"><span class="ti">${IC.path}</span><span><b>Parcours · Jour ${cur+1}</b><small>${pUnlocked(cur,st)?esc(PARCOURS.jours[cur].t):"La prochaine étape s'ouvre demain"}</small></span></a>`;
-  h+=`${weeklyMessage(TODAY)}<section class="today"><span class="tk">Verset du jour</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
-      <button class="cta" id="med">Méditer maintenant ${IC.arrow}</button></section>
+  h+=`<section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
+      <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
+    ${weeklyMessage(selectedDay)}
     
     <section class="prayer avel-home-prayer"><h2>Prière</h2><p>${esc(v.prayer)}</p></section>
-    <div data-avel-reactions="${esc(TODAY)}"></div>
+    <div data-avel-reactions="${esc(selectedDay)}"></div>
     <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
+    <div id="installBox"></div>
+    <div class="daily-history" role="group" aria-label="Historique des méditations">
+      <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
+      <span>Revenir sur les jours précédents</span>
+      <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
+    </div>
+    ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
     <div class="foot">Application gratuite · <button class="link" id="toDon">Soutenir</button></div>`;
   app.innerHTML=h;
-  $("#med").onclick=()=>{ mOpen=true; renderVerset(); window.scrollTo(0,0); };
-  $("#sil").onclick=()=>{ mOpen=true; renderVerset(); const e=$("#silence"); if(e) e.scrollIntoView({block:"center"}); };
+  if(!historical && !opened()[TODAY]) drawInstall();
+  const selectDay=day=>{ selectedDay=day; renderVerset(); window.scrollTo(0,0); };
+  $("#previous-day").onclick=()=>selectDay(days[index+1]);
+  $("#next-day").onclick=()=>selectDay(days[index-1]);
+  if(historical) $("#today-reset").onclick=()=>selectDay(TODAY);
+  const openMeditation=()=>{
+    if(!historical){ const o=opened(); o[TODAY]=1; lsSet("mcs_opened",o); }
+    mOpen=true; renderVerset(); window.scrollTo(0,0);
+  };
+  $("#med").onclick=openMeditation;
+  $("#sil").onclick=()=>{ openMeditation(); $("#silence").scrollIntoView({block:"center"}); };
   $("#toDon").onclick=()=>go("soutenir");
 }
 function renderMeditation(){
   document.body.classList.remove("dark");
-  const v=verseFor(TODAY);
-  app.innerHTML=`<section class="hero"><div class="hbar"><button class="ib" id="back" aria-label="Retour">${IC.back}</button><span class="hd">${esc(fmt(TODAY))}</span><button class="ib" id="shr" aria-label="Partager">${IC.share}</button></div>
-      <p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span>${weeklyMessage(TODAY)}</section>
+  const v=verseFor(selectedDay);
+  app.innerHTML=`<section class="hero"><div class="hbar"><button class="ib" id="back" aria-label="Retour">${IC.back}</button><span class="hd">${esc(fmt(selectedDay))}</span><button class="ib" id="shr" aria-label="Partager">${IC.share}</button></div>
+      <p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span>${weeklyMessage(selectedDay)}</section>
     <h2>Méditation</h2><div class="refl">${paras(v.reflection)}</div>
     ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
     <div class="sig">Méditation proposée par Avel &amp; Lumière</div>
@@ -421,10 +446,10 @@ function renderPrieres(){
 
 /* ---------- Mes notes ---------- */
 function renderNotes(){
-  const v=verseFor(TODAY), n=notes(), cur=(n[TODAY]||{}).text||"";
-  const others=Object.keys(n).filter(d=>d!==TODAY).sort().reverse();
+  const v=verseFor(selectedDay), n=notes(), cur=(n[selectedDay]||{}).text||"";
+  const others=Object.keys(n).filter(d=>d!==selectedDay).sort().reverse();
   app.innerHTML=`<h3 class="t">Mes notes</h3>
-    <section class="box"><div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">${esc(fmt(TODAY))}</div>
+    <section class="box"><div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">${esc(fmt(selectedDay))}</div>
       <div style="font:600 1.1rem var(--serif);color:var(--green)">${esc(refOf(v))}</div>
       <p class="hint">Votre page blanche : ce que ce verset vous inspire, ce que vous voulez confier à Dieu… Vos notes restent sur cet appareil et ne sont lues par personne d'autre.</p>
       <textarea id="note" placeholder="Écrire ici…">${esc(cur)}</textarea>
@@ -432,7 +457,7 @@ function renderNotes(){
     ${others.length?`<h2 style="font-size:1.4rem">Mes notes précédentes</h2>`+others.map(d=>`<div class="item"><div class="d">${esc(fmt(d))}</div><div class="r">${esc(n[d].ref)}</div><div class="n">${esc(n[d].text)}</div>
       <div style="text-align:right;margin-top:6px"><button class="link" data-c="${d}">Copier</button> · <button class="link" data-x="${d}" style="color:#a1442f">Effacer</button></div></div>`).join(""):""}`;
   const ta=$("#note"); let h;
-  ta.oninput=()=>{ clearTimeout(h); $("#saved").textContent="…"; h=setTimeout(()=>{ $("#saved").textContent=saveNote(TODAY,ta.value)?(ta.value.trim()?"Enregistré sur cet appareil":""):"⚠️ Ce navigateur ne garde pas les notes : pensez à les copier."; },500); };
+  ta.oninput=()=>{ clearTimeout(h); $("#saved").textContent="…"; h=setTimeout(()=>{ $("#saved").textContent=saveNote(selectedDay,ta.value)?(ta.value.trim()?"Enregistré sur cet appareil":""):"⚠️ Ce navigateur ne garde pas les notes : pensez à les copier."; },500); };
   $("#cp").onclick=()=>copy(`📖 ${refOf(v)}\n\n✍️ Mes notes\n${ta.value.trim()}`);
   app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ const x=notes()[b.dataset.c]; copy(`📖 ${x.ref}\n\n✍️ Mes notes\n${x.text}`); });
   app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ if(b.dataset.ok){ const m=notes(); delete m[b.dataset.x]; lsSet("mcs_notes",m); renderNotes(); toast("Note effacée"); } else { b.dataset.ok="1"; b.textContent="Toucher encore pour effacer"; } });
@@ -440,7 +465,7 @@ function renderNotes(){
 
 /* ---------- À partager ---------- */
 function renderPartager(){
-  const v=verseFor(TODAY); const parts=lsGet("mcs_share",{med:true,pri:true,notes:false});
+  const v=verseFor(selectedDay); const parts=lsGet("mcs_share",{med:true,pri:true,notes:false});
   app.innerHTML=`<h3 class="t">À partager</h3>
     <section class="box"><p class="hint">Choisissez ce que vous voulez partager, retouchez le texte si besoin, puis copiez-le pour l'envoyer (WhatsApp, SMS…).</p>
       <div class="opts"><label><input type="checkbox" checked disabled> Verset</label>
@@ -452,7 +477,7 @@ function renderPartager(){
   const build=()=>{ const out=[`📖 « ${v.text} » — ${refOf(v)}`];
     if(parts.med) out.push(`🕊️ Méditation\n${v.reflection}`);
     if(parts.pri) out.push(`🙏 Prière\n${v.prayer}`);
-    const n=(notes()[TODAY]||{}).text; if(parts.notes&&n) out.push(`✍️ Mes notes\n${n.trim()}`);
+    const n=(notes()[selectedDay]||{}).text; if(parts.notes&&n) out.push(`✍️ Mes notes\n${n.trim()}`);
     out.push("🌿 Ma course spirituelle — proposé gratuitement par Avel & Lumière\n"+location.origin+location.pathname);
     $("#st").value=out.join("\n\n"); };
   build();
