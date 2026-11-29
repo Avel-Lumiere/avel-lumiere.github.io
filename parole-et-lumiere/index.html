@@ -44,9 +44,8 @@ h2 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radi
 .btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}
 .btn:hover{background:#fff}
 .verse{position:relative;border-radius:26px;background:var(--card);padding:34px 24px 26px;text-align:center;border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 44px -18px rgba(46,58,110,.35)}
-.verse:before{content:"“";position:absolute;top:-6px;left:18px;font:600 5rem/1 "Lora",serif;color:var(--gold);opacity:.35}
+.verse-with-quote::before{content:"“";position:absolute;top:-6px;left:18px;font:600 5rem/1 "Lora",serif;color:var(--gold);opacity:.35}
 .vt{margin:0;font:italic 500 1.28rem/1.55 "Lora",serif;color:var(--ink)}
-.verse-quote{font:normal 600 2.6em/0 "Lora",serif;color:var(--gold);opacity:.68;vertical-align:-.14em}
 .vr{display:inline-block;margin:18px 0 0;padding:4px 14px;border-radius:999px;background:var(--gold-soft);color:#9a6427;font-weight:700;font-size:.85rem;letter-spacing:.03em}
 .verse .actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .card{border-radius:22px;background:rgba(255,255,255,.55);padding:22px 20px;border:1px solid rgba(255,255,255,.8)}
@@ -67,7 +66,6 @@ h2 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radi
 .refl,.thought,.prayer p{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;word-spacing:.02em}
 .weekly-message{text-align:center;margin:.8rem 0;padding:.5rem;border-radius:10px;background:#fff5dc;color:#42321c}.weekly-message small{font-size:.85rem}
 .verse{padding:24px 20px 20px;box-shadow:0 12px 28px -20px rgba(46,58,110,.4)}
-.verse:before{font-size:3.5rem}
 .verse .actions{margin-top:12px;gap:4px 14px}
 .verse .read{display:table;margin:14px auto 0;min-height:44px;padding:7px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
 .verse .secondary,.daily-reset{min-height:44px;display:inline-flex;align-items:center;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
@@ -88,7 +86,7 @@ header .edition{margin:0 0 5px;font:italic 600 1.02rem/1.35 "Lora",serif;color:v
 h1:after{margin-top:8px}
 .kick{margin-top:8px;color:#855423}
 .verse{background:#fffbf0;border-radius:18px;padding:16px 18px}
-.verse:before{display:none}
+.verse.verse-with-quote{padding-top:34px}
 .vr{background:none;margin-top:7px;padding:0}
 .verse .actions{margin-top:5px}
 .verse .secondary{min-height:44px}
@@ -445,7 +443,7 @@ function render(){
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
     </header>
-    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse" aria-label="Verset"><p class="vt"><span class="verse-quote" aria-hidden="true">«</span>&#8239;${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
       <a class="read" href="#meditation/${day}">Méditer</a>
       <div class="actions"><button class="secondary" id="share">${copied?"Lien copié !":"Partager le verset"}</button>
       <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>`}
