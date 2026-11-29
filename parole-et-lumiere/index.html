@@ -76,6 +76,7 @@ h2 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radi
 .daily-history{display:flex;align-items:center;justify-content:center;gap:.15rem;margin:0;color:var(--ink);font-size:.9rem}
 .daily-history button{min-height:44px;min-width:44px;border:0;background:none;color:inherit;font-size:1.55rem;cursor:pointer}
 .daily-history button:disabled{opacity:.45;cursor:default}
+.daily-history .history-back{font:inherit;line-height:1.25;padding:6px 2px}.history-back:not(:disabled):hover{text-decoration:underline}
 .history-footer{text-align:center}
 
 main{background:linear-gradient(180deg,#fbefd7 0%,#fff7e7 55%,#faf0df 100%)}
@@ -420,7 +421,7 @@ function render(){
     ${prev.length?`<div class="history-landscape"><section class="history-footer" aria-label="Historique des méditations">
       <div class="daily-history" role="group" aria-label="Navigation entre les jours">
         <button id="previous-day" aria-label="Méditation précédente" ${index>=prev.length-1?"disabled":""}>‹</button>
-        <span>Revenir sur les jours précédents</span>
+        <button class="history-back" id="history-back" ${index>=prev.length-1?"disabled":""}>Revenir sur les jours précédents</button>
         <button id="next-day" aria-label="Méditation suivante" ${index<0?"disabled":""}>›</button>
       </div>
       ${archived?'<button class="daily-reset" id="back">Revenir à aujourd’hui</button>':""}
@@ -435,7 +436,12 @@ function render(){
     archived=entry; copied=false; render(); window.scrollTo(0,0);
   };
   const back=$("#back"); if(back) back.onclick=()=>showDay(null);
-  const previous=$("#previous-day"); if(previous) previous.onclick=()=>showDay(prev[index+1]);
+  const previous=$("#previous-day");
+  if(previous){
+    const goBack=()=>showDay(prev[index+1]);
+    previous.onclick=goBack;
+    $("#history-back").onclick=goBack;
+  }
   const next=$("#next-day"); if(next) next.onclick=()=>showDay(prev[index-1]||null);
   $("#share").onclick=share;
 
