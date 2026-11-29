@@ -444,7 +444,7 @@ function render(){
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
     </header>
-    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse" aria-label="Verset"><p class="vt">«&#8239;${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
       <a class="read" href="#meditation/${day}">Méditer</a>
       <div class="actions"><button class="secondary" id="share">${copied?"Lien copié !":"Partager le verset"}</button>
       <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>`}
