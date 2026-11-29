@@ -106,6 +106,7 @@ h1:after{margin-top:8px}
   <div class="tint" id="tint" aria-hidden="true"></div>
   <div class="wrap" id="app"></div>
 </main>
+<script src="../versets-du-blog.js"></script>
 <script src="verse-cover.js"></script>
 <script>
 (function(){
@@ -391,28 +392,35 @@ const fmt=s=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month
 // Couleur pastel propre à chaque verset (champ "couleur"), sinon couleur du jour de la semaine.
 const pastel=hex=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},0.5)`;};
 const dayColor=s=>DAY_COLORS[new Date(s+"T12:00:00").getDay()];
-const TODAY=isoOf(new Date());
+const dailyFeed=window.AvelBlogVerses;
+const TODAY=dailyFeed?.parisDay()||isoOf(new Date());
+let journalVerses=dailyFeed?.verses("source")||new Map();
 
-function previousVerses(){ return VERSES.filter(v=>v.date&&v.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date)); }
+function previousVerses(){
+  return [...journalVerses.values(), ...VERSES.filter(v=>!journalVerses.has(v.date))]
+    .filter(v=>v.date&&v.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date));
+}
 function weeklyMessage(day){ return day >= "2026-11-23" && day <= "2026-11-29" ? "<p class=\"weekly-message\"><small>Message de la semaine</small><br><strong>Fortifie-toi et prends courage</strong></p>" : ""; }
 function verseOfDay(){
-  const dated=VERSES.find(v=>v.date===TODAY); if(dated) return dated;
+  const dated=journalVerses.get(TODAY)||VERSES.find(v=>v.date===TODAY); if(dated) return dated;
   const und=VERSES.filter(v=>!v.date);
   if(!und.length){ return previousVerses()[0]||VERSES[0]; }
   const day=Math.floor(Date.now()/86400000); return und[day%und.length];
 }
 function shareLink(){ return OG_DATES.includes(TODAY)? SITE_URL+"j/"+TODAY+"/" : SITE_URL+"?jour="+TODAY; }
 
-let archived=previousVerses().find(v=>v.date===new URL(location.href).searchParams.get("jour"))||null, copied=false;
+let archiveToOpen=new URL(location.href).searchParams.get("jour");
+let archived=previousVerses().find(v=>v.date===archiveToOpen)||null, copied=false;
 
 function render(){
   const prev=previousVerses();
   const route=location.hash.match(/^#meditation(?:\/(\d{4}-\d{2}-\d{2}))?$/);
   if(route?.[1]) archived=prev.find(verse=>verse.date===route[1])||null;
   const v=archived||verseOfDay(), day=archived?.date||TODAY;
+  const waiting=!archived && dailyFeed?.active(TODAY) && !journalVerses.has(TODAY) && !VERSES.some(entry=>entry.date===TODAY&&entry.fromBlog);
   const col=v.couleur?{overlay:pastel(v.couleur)}:dayColor(day);
   $("#tint").style.backgroundColor=col.overlay;
-  if(route){
+  if(route && !waiting){
     app.innerHTML=`<a class="reading-back" href="#accueil">‹ Revenir au verset</a>
       <header class="reading-heading">
         <p class="edition">La Source du matin</p>
@@ -436,10 +444,10 @@ function render(){
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
     </header>
-    <section class="verse" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
       <a class="read" href="#meditation/${day}">Méditer</a>
       <div class="actions"><button class="secondary" id="share">${copied?"Lien copié !":"Partager le verset"}</button>
-      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>
+      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>`}
     ${weeklyMessage(archived?archived.date:TODAY)}
     ${prev.length?`<div class="history-landscape"><section class="history-footer" aria-label="Historique des méditations">
       <div class="daily-history" role="group" aria-label="Navigation entre les jours">
@@ -451,7 +459,7 @@ function render(){
     </section></div>`:'<div class="history-landscape" aria-hidden="true"></div>'}
     <p class="foot">Proposé par Avel &amp; Lumière</p>`;
   const showDay=entry=>{
-    archived=entry; copied=false; render(); window.scrollTo(0,0);
+    archiveToOpen=null; archived=entry; copied=false; render(); window.scrollTo(0,0);
   };
   const back=$("#back"); if(back) back.onclick=()=>showDay(null);
   const previous=$("#previous-day");
@@ -461,7 +469,7 @@ function render(){
     $("#history-back").onclick=goBack;
   }
   const next=$("#next-day"); if(next) next.onclick=()=>showDay(prev[index-1]||null);
-  $("#share").onclick=share;
+  const shareButton=$("#share"); if(shareButton) shareButton.onclick=share;
 
 }
 async function share(){
@@ -473,6 +481,12 @@ async function share(){
 }
 window.addEventListener("hashchange",()=>{ render(); window.scrollTo(0,0); });
 render();
+dailyFeed?.observe(()=>{
+  journalVerses=dailyFeed.verses("source");
+  const date=archived?.date||archiveToOpen;
+  if(date) archived=previousVerses().find(v=>v.date===date)||null;
+  render();
+});
 window.showVerseCover?.(
   VERSES.find(verse => verse.date === TODAY)?.openingImage,
   () => !archived && !location.hash
