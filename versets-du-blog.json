@@ -1,4 +1,26 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "date": "2026-12-01",
+      "source": {
+        "title": "La fidélité renouvelée chaque matin",
+        "reference": "Lamentations 3:22-23",
+        "verse": "Les bontés de l'Éternel ne sont pas épuisées, ses compassions ne sont pas à leur terme; elles se renouvellent chaque matin. Oh! que ta fidélité est grande!",
+        "translation": "LSG 1910",
+        "meditation": "Après une journée difficile, nous pouvons nous demander comment repartir. Ce passage nous rappelle que la bonté de Dieu ne s’épuise pas et que sa compassion se renouvelle chaque matin. Nous n’avons pas à porter seuls le poids d’hier : Dieu nous rejoint aujourd’hui et nous donne la grâce nécessaire pour avancer un pas après l’autre.",
+        "thought": "Ce matin, je reçois la grâce nouvelle de Dieu pour le pas d’aujourd’hui.",
+        "prayer": "Seigneur, merci pour ta fidélité et pour ta compassion qui se renouvellent ce matin. Aide-moi à déposer auprès de toi les inquiétudes d’hier et à accueillir ta paix. Guide mes pas aujourd’hui. Amen."
+      },
+      "course": {
+        "title": "Avancer sans se comparer",
+        "reference": "Philippiens 3:13-14",
+        "verse": "Frères, je ne pense pas l'avoir saisi; mais je fais une chose: oubliant ce qui est en arrière et me portant vers ce qui est en avant, je cours vers le but, pour remporter le prix de la vocation céleste de Dieu en Jésus-Christ.",
+        "translation": "LSG 1910",
+        "meditation": "Paul décrit une course tournée vers l’avant. Il ne prétend pas avoir déjà tout accompli; il choisit de poursuivre le chemin auquel Dieu l’appelle. Notre parcours spirituel n’est pas une compétition avec celui des autres. Nous pouvons confier à Dieu ce qui nous retient, apprendre de notre passé et avancer avec persévérance vers le Christ.",
+        "thought": "Je n’ai pas besoin d’avoir tout parcouru : avec Dieu, je peux faire le prochain pas.",
+        "prayer": "Seigneur Jésus, aide-moi à avancer avec confiance et persévérance. Libère-moi de la comparaison et apprends-moi à te remettre ce qui appartient au passé. Éclaire le prochain pas de ma course avec toi. Amen."
+      }
+    }
+  ]
 }
