@@ -208,11 +208,27 @@ body.dark:has(.daily-progress){background:#102846}
 body.dark:has(.daily-progress) nav{background:#0b213c}
 .daily-feature{
   margin:.5rem -18px 0;
-  padding:clamp(6rem,16vw,8rem) 18px 2rem;
+  padding:.5rem 18px 2rem;
   border-radius:22px;
-  background:linear-gradient(180deg,#10284612,#10284626 45%,#10284680 82%,#102846),
-    url("paysage-accueil.webp") 12% top/cover no-repeat;
+  background:linear-gradient(180deg,rgba(16,40,70,.08),rgba(16,40,70,.2) 32%,rgba(16,40,70,.55) 78%,#102846),
+    url("montagne-accueil.webp") center 48%/cover no-repeat;
 }
+.daily-feature .today{
+  margin:0;
+  padding:16px 4px 20px;
+  border-radius:0;
+  background:transparent;
+  color:#fff8e9;
+}
+.daily-feature .today .tk{color:#f1c988}
+.daily-feature .today .tv{
+  color:#fff8e9;
+  text-shadow:0 2px 8px rgba(8,24,44,.8);
+}
+.daily-feature .today .tr{color:#f1c988}
+.daily-feature .today .cta{box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.daily-feature .daily-history,
+.daily-feature .reactions{position:relative}
 @media (max-width:700px){
   .daily-overview{
     display:flex;
