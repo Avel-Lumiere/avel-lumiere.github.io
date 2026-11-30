@@ -226,6 +226,19 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   text-shadow:0 2px 8px rgba(8,24,44,.8);
 }
 .daily-feature .today .tr{color:#f1c988}
+/* Priorité supérieure à la règle globale .today : le verset doit rester sur la photo. */
+#app:has(.daily-progress) .daily-feature .today{
+  margin:0;
+  padding:16px 4px 20px;
+  border-radius:0;
+  background:transparent;
+  color:#fff8e9;
+  box-shadow:none;
+}
+#app:has(.daily-progress) .daily-feature .today .tv{
+  color:#fff8e9;
+  text-shadow:0 2px 6px rgba(8,24,44,.85);
+}
 .daily-feature .today .cta{box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .daily-feature .daily-history,
 .daily-feature .reactions{position:relative}
