@@ -201,7 +201,7 @@ body.dark:has(.daily-progress){background:#102846}
 #app .edition::after{content:"";display:block;width:40px;height:2px;margin:.45rem auto 0;background:#f1c988}
 #app .edition+.hello{margin-top:.65rem}
 #app .edition+.hello .hd{margin-top:.625rem;font-size:.72rem;letter-spacing:.05em}
-#app:has(.daily-progress) .today{margin-top:3.25rem;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
+#app:has(.daily-progress) .today{margin-top:2.75rem;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
 #app:has(.daily-progress) .tv{line-height:1.45}
 #app:has(.daily-progress) .cta{border-radius:13px;background:#123050;min-height:46px}
 #app:has(.daily-progress) .weekly-message{background:#244365;color:#fff2d9;border-radius:15px}
@@ -372,14 +372,15 @@ function renderMeditation(){
     <h2>Méditation</h2><div class="refl">${paras(v.reflection)}</div>
     ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
     <div class="sig">Méditation proposée par Avel &amp; Lumière</div>
-    <div data-avel-comments></div>
     <section class="prayer"><h2>${IC.hands}Prière</h2><p>${esc(v.prayer)}</p></section>
     
     <section class="silence" id="silence"><div style="font-size:.9rem;color:var(--muted)">Temps de silence avec Dieu</div>
       <div class="clock" id="clock"></div><div class="durs">${[2,5,10].map(m=>`<button data-m="${m}">${m} min</button>`).join("")}</div>
       <button class="pb on" id="tgo" style="font-weight:700"></button></section>
     <div class="acts"><button class="pb on" id="toNotes">Écrire une note</button><button class="pb" id="toShare">Partager</button></div>
-    <div class="foot">Application gratuite · <button class="link" id="toDon">Soutenir</button></div>`;
+    <div class="foot">Application gratuite · <button class="link" id="toDon">Soutenir</button></div>
+    <div data-avel-view-count></div>
+    <div data-avel-comments></div>`;
   tDraw();
   document.querySelectorAll(".durs button").forEach(b=>b.onclick=()=>{ tMin=+b.dataset.m; tLeft=tMin*60; tStop(); tDraw(); });
   $("#tgo").onclick=()=>{ if(tRun){ tStop(); tDraw(); return; } if(tLeft===0) tLeft=tMin*60; tRun=true;
@@ -562,6 +563,6 @@ dailyFeed?.observe(()=>{
 if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
 </script>
-<script src="../avel-engagement.js?v=reactions1" defer></script>
+<script src="../avel-engagement.js?v=comments-order1" defer></script>
 </body>
 </html>

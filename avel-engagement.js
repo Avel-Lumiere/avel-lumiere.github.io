@@ -77,7 +77,8 @@
     if (info) {
       const label = info.total.toLocaleString("fr-FR") + (info.total === 1 ? " vue" : " vues");
       if (count.textContent !== label) count.textContent = label;
-      if (mount.lastElementChild !== count) mount.append(count);
+      const countHost = mount.querySelector("[data-avel-view-count]") || mount;
+      if (count.parentElement !== countHost || countHost.lastElementChild !== count) countHost.append(count);
     }
     const slot = document.querySelector("[data-avel-comments]");
     if (slot && !slot.contains(comments)) slot.append(comments);
