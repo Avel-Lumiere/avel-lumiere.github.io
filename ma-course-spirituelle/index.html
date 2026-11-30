@@ -203,7 +203,7 @@ body.dark:has(.daily-progress){background:#102846}
 #app .edition::after{content:"";display:block;width:40px;height:2px;margin:.45rem auto 0;background:#f1c988}
 #app .edition+.hello{margin-top:.25rem}
 #app .edition+.hello .hd{font-size:.72rem;letter-spacing:.05em}
-#app:has(.daily-progress) .today{margin-top:1.75rem;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
+#app:has(.daily-progress) .today{margin-top:2.5rem;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
 #app:has(.daily-progress) .tv{line-height:1.45}
 #app:has(.daily-progress) .cta{border-radius:13px;background:#123050;min-height:46px}
 #app:has(.daily-progress) .weekly-message{background:#244365;color:#fff2d9;border-radius:15px}
@@ -212,6 +212,16 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 .history-landscape::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#102846,transparent 27%,#091d38e0 98%),linear-gradient(#346dab90,#061b36d9),url("paysage-accueil.webp") center 23%/cover no-repeat;background-blend-mode:normal,color,normal}
 .history-landscape .daily-history{margin:0 auto;color:#fff4de;text-shadow:0 1px 4px #091c35}
 .history-landscape .daily-reset{margin-bottom:4px}
+@media (max-width:700px){
+  .daily-overview{
+    display:flex;
+    flex-direction:column;
+    /* 18 px de marge intérieure en haut et 61 px pour la barre de menu. */
+    min-height:calc(100vh - 79px - env(safe-area-inset-bottom));
+    min-height:calc(100dvh - 79px - env(safe-area-inset-bottom));
+  }
+  .daily-overview .history-landscape{flex-grow:1}
+}
 </style>
 </head>
 <body data-avel-site="course">
@@ -323,7 +333,7 @@ function renderVerset(){
   const index=days.indexOf(selectedDay);
   const historical=selectedDay!==TODAY;
   const v=verseFor(selectedDay), st=pState(), n=PARCOURS.jours.length, nd=Object.keys(st.done).length, s=streak(), cur=pCurrent(st);
-  let h=`<h1 class="edition">Ma course spirituelle</h1><div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(selectedDay))}</span></div>
+  let h=`<div class="daily-overview"><h1 class="edition">Ma course spirituelle</h1><div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(selectedDay))}</span></div>
     <p class="daily-progress"><span><b>${s}</b> ${s===1?"jour":"jours"} de suite</span><span><b>${nd}/${n}</b> étapes du parcours</span></p>`;
   let tile;
   if(cur<0) tile=`<a class="tile" href="#parcours"><span class="ti">${IC.crown}</span><span><b>Parcours terminé</b><small>${esc(PARCOURS.titre)}</small></span></a>`;
@@ -339,6 +349,7 @@ function renderVerset(){
       <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
     </div>
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
+    </div>
     </div>
     <section class="prayer avel-home-prayer"><h2>Prière</h2><p>${esc(v.prayer)}</p></section>
     <div data-avel-reactions="${esc(selectedDay)}"></div>
