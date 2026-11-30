@@ -201,13 +201,18 @@ body.dark:has(.daily-progress){background:#102846}
 #app .edition::after{content:"";display:block;width:40px;height:2px;margin:.45rem auto 0;background:#f1c988}
 #app .edition+.hello{margin-top:.65rem}
 #app .edition+.hello .hd{margin-top:.625rem;font-size:.72rem;letter-spacing:.05em}
-#app:has(.daily-progress) .today{margin-top:2.25rem;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
+#app:has(.daily-progress) .today{margin-top:0;border-radius:18px;padding:17px 18px;background:#fff8e9;gap:.5rem}
 #app:has(.daily-progress) .tv{line-height:1.45}
 #app:has(.daily-progress) .cta{border-radius:13px;background:#123050;min-height:46px}
 #app:has(.daily-progress) .weekly-message{background:#244365;color:#fff2d9;border-radius:15px}
 body.dark:has(.daily-progress) nav{background:#0b213c}
-.history-landscape{position:relative;isolation:isolate;min-height:148px;margin:.75rem 0 0;border-radius:18px;overflow:hidden;background:#102846}
-.history-landscape::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#102846,transparent 27%,#091d38e0 98%),linear-gradient(#346dab90,#061b36d9),url("paysage-accueil.webp") center 23%/cover no-repeat;background-blend-mode:normal,color,normal}
+.daily-feature{
+  margin:.5rem -18px 0;
+  padding:1.75rem 18px 2rem;
+  border-radius:22px;
+  background:linear-gradient(180deg,#10284666,#10284626 45%,#10284680 82%,#102846),
+    url("paysage-accueil.webp") center/cover no-repeat;
+}
 @media (max-width:700px){
   .daily-overview{
     display:flex;
@@ -216,7 +221,7 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
     min-height:calc(100vh - 79px - env(safe-area-inset-bottom));
     min-height:calc(100dvh - 79px - env(safe-area-inset-bottom));
   }
-  .daily-overview .history-landscape{flex-grow:1}
+  .daily-overview .daily-feature{flex-grow:1}
 }
 </style>
 </head>
@@ -334,7 +339,8 @@ function renderVerset(){
   let tile;
   if(cur<0) tile=`<a class="tile" href="#parcours"><span class="ti">${IC.crown}</span><span><b>Parcours terminé</b><small>${esc(PARCOURS.titre)}</small></span></a>`;
   else tile=`<a class="tile" href="#parcours"><span class="ti">${IC.path}</span><span><b>Parcours · Jour ${cur+1}</b><small>${pUnlocked(cur,st)?esc(PARCOURS.jours[cur].t):"La prochaine étape s'ouvre demain"}</small></span></a>`;
-  h+=`<section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
+  h+=`<div class="daily-feature">
+    <section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
       <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
     <div class="daily-history" role="group" aria-label="Historique des méditations">
       <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
@@ -344,7 +350,7 @@ function renderVerset(){
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
     <div data-avel-reactions="${esc(selectedDay)}"></div>
     ${weeklyMessage(selectedDay)}
-    <div class="history-landscape" aria-hidden="true"></div>
+    </div>
     </div>
     <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
