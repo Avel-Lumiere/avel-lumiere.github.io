@@ -179,7 +179,6 @@ body.dark .toast{background:var(--sun);color:#26304f}
 
 /* Lecture agréable : méditation, pensée et prière justifiées, avec coupure des mots en français */
 .refl,.thought,.prayer p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;word-spacing:.02em}
-.avel-home-prayer{color:#26304f;background:#fffaf2;border-radius:14px;padding:1rem;margin-top:1rem}
 .weekly-message{text-align:center;margin:.8rem 0;padding:.5rem;border-radius:10px;background:#fff5dc;color:#42321c}.weekly-message small{font-size:.85rem}
 .daily-progress{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .85rem;margin:1rem 0 0;color:var(--soft);font-size:.9rem}
 .daily-progress b{color:var(--sun)}
@@ -196,7 +195,6 @@ body.dark .toast{background:var(--sun);color:#26304f}
 
 body:has(.daily-progress) .wrap > header{display:none}
 #app:has(.daily-progress){color:#f8efe1}
-#app:has(.daily-progress) .avel-home-prayer h2{color:#26304f}
 #app:has(.daily-progress) .foot .link{color:#f1c988}
 body.dark:has(.daily-progress){background:#102846}
 #app .edition{margin:0 auto .4rem;text-align:center;color:#fbefdd;font:italic 600 clamp(1.45rem,6vw,1.95rem)/1.2 var(--serif)}
@@ -344,11 +342,10 @@ function renderVerset(){
       <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
     </div>
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
+    <div data-avel-reactions="${esc(selectedDay)}"></div>
     ${weeklyMessage(selectedDay)}
     <div class="history-landscape" aria-hidden="true"></div>
     </div>
-    <section class="prayer avel-home-prayer"><h2>Prière</h2><p>${esc(v.prayer)}</p></section>
-    <div data-avel-reactions="${esc(selectedDay)}"></div>
     <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
     <div id="installBox"></div>
