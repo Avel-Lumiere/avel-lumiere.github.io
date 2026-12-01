@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le blog Avel &amp; Lumière</title>
+<meta name="description" content="Chaque jour, un verset, une méditation, une pensée et une prière. Le blog d’Avel &amp; Lumière.">
+<meta property="og:title" content="Le blog Avel &amp; Lumière">
+<meta property="og:description" content="Chaque jour, un verset, une méditation, une pensée et une prière.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avel-lumiere.github.io/blog/">
+<meta property="og:image" content="https://avel-lumiere.github.io/parole-et-lumiere/parole-et-lumiere-pastel.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#fdf6ec">
+<link rel="icon" type="image/png" href="../parole-et-lumiere/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2e3a6e;--text:#26304f;--muted:#5f6680;--gold:#c9893b;--gold-dark:#9a6427;--card:rgba(255,255,255,.82);--line:rgba(46,58,110,.15);--matin:#3f6f57;--course:#7a4f9a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--text);background:#fbeee0 linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 35%,#efe3f1 75%,#e7e8f6 100%)}
+a{color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.site{padding:22px 0 8px;text-align:center}
+.brand{display:inline-block;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font:600 2rem/1.15 "Lora",serif}
+.brand b:after{content:"";display:block;width:52px;height:3px;border-radius:3px;background:var(--gold);margin:10px auto 0}
+.brand small{display:block;margin-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+nav.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 6px;margin:14px 0 6px}
+nav.menu a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink)}
+nav.menu a[aria-current="page"]{background:rgba(46,58,110,.09)}
+main{padding:10px 0 40px}
+h1,h2,h3{font-family:"Lora",serif;color:var(--ink);font-weight:600;line-height:1.25}
+h1{font-size:1.75rem;margin:.3rem 0 .6rem}
+h2{font-size:1.35rem;margin:2rem 0 .8rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:28px 22px 26px;text-align:center;color:#2b2a3f;box-shadow:0 18px 40px -22px rgba(46,58,110,.45)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,246,236,.15) 0%,rgba(253,246,236,.55) 45%,rgba(253,246,236,.94) 75%),url("lever-de-soleil-vallee.webp") center 40%/cover no-repeat}
+.kicker{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
+.hero .date{margin:.2rem 0 6.5rem;font-weight:600;color:#4a4f66;text-transform:capitalize}
+.hero blockquote{margin:0 auto;max-width:34em;font:italic 500 1.2rem/1.55 "Lora",serif;color:var(--ink)}
+.hero .ref{margin:.6rem 0 1rem;font-weight:700;color:var(--gold-dark);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.light{background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;gap:14px}
+@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 12px 34px -18px rgba(46,58,110,.35)}
+a.card:hover{border-color:rgba(46,58,110,.35)}
+.card h3{margin:.35rem 0 .2rem;font-size:1.18rem}
+.card .ref{margin:0;color:var(--gold-dark);font-weight:700;font-size:.9rem}
+.card p.excerpt{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.03em}
+.badge.matin{background:rgba(63,111,87,.12);color:var(--matin)}
+.badge.course{background:rgba(122,79,154,.12);color:var(--course)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;color:var(--muted)}
+.meta time{text-transform:capitalize}
+.theme{font-size:.8rem;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.list li+li{margin-top:12px}
+.apps{display:grid;gap:12px;margin-top:8px}
+@media(min-width:620px){.apps{grid-template-columns:1fr 1fr}}
+.apps a b{display:block;font:600 1.1rem "Lora",serif;color:var(--ink)}
+.apps a span{color:var(--muted);font-size:.92rem}
+.more{text-align:center;margin-top:16px}
+/* Article */
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+article .verse{margin:16px 0 8px;padding:22px 20px;border-radius:20px;background:#fffaf0;border:1px solid rgba(201,137,59,.25);text-align:center}
+article .verse blockquote{margin:0;font:italic 500 1.22rem/1.6 "Lora",serif;color:var(--ink)}
+article .verse .ref{margin:.7rem 0 0;font-weight:700;color:var(--gold-dark)}
+article section{margin-top:22px}
+article section h2{margin:0 0 .4rem;font-size:1.25rem}
+article p{margin:0 0 .8rem}
+.thought{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:#3b4160}
+.prayer{background:rgba(255,255,255,.6);border-radius:18px;padding:16px 18px;font-style:italic}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pager a{flex:1;min-height:44px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-size:.9rem}
+.pager a small{display:block;color:var(--muted)}
+.pager a.next{text-align:right}
+/* Archives */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters select{min-height:40px;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);font:inherit;font-size:.9rem;color:var(--ink)}
+.month{margin:1.6rem 0 .6rem;font-size:1.05rem;text-transform:capitalize}
+.row{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row .d{flex:0 0 3.2em;font-weight:700;color:var(--gold-dark);text-align:center;line-height:1.1}
+.row .d small{display:block;font-weight:600;font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.row b{display:block;font-family:"Lora",serif;color:var(--ink);font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:20px}
+/* Pied */
+footer.site{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;font-size:.88rem;color:var(--muted)}
+footer.site a{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="site wrap">
+  <a class="brand" href="#/"><b>Avel &amp; Lumière</b><small>Le blog</small></a>
+  <nav class="menu" aria-label="Menu du blog">
+    <a href="#/" data-nav="accueil">Accueil</a>
+    <a href="#/archives" data-nav="archives">Archives</a>
+    <a href="#/qui-sommes-nous" data-nav="qui">Qui sommes-nous</a>
+  </nav>
+</header>
+<main class="wrap" id="app" tabindex="-1"><p class="empty">Chargement des méditations…</p></main>
+<footer class="site wrap">
+  <p>Un verset, une méditation, une pensée et une prière chaque jour.</p>
+  <p><a href="../parole-et-lumiere/">La Source du Matin – Parole et Prière</a> · <a href="../ma-course-spirituelle/">Ma course spirituelle</a></p>
+  <p><a href="https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47" target="_blank" rel="noopener">Recevoir chaque matin sur WhatsApp</a></p>
+  <p>Proposé par Avel &amp; Lumière</p>
+</footer>
+<script>
+(() => {
+  const SERIES = {
+    matin: { name: "La Source du Matin – Parole et Prière", short: "La Source du Matin", app: "../parole-et-lumiere/" },
+    course: { name: "Ma course spirituelle", short: "Ma course spirituelle", app: "../ma-course-spirituelle/" }
+  };
+  const SITE = "https://avel-lumiere.github.io/blog/";
+  const app = document.getElementById("app");
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const paras = s => String(s || "").split(/\n+/).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join("");
+  const day = (d, opts) => new Intl.DateTimeFormat("fr-FR", opts).format(new Date(d + "T12:00:00"));
+  const longDate = d => day(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const key = ref => ref.replace(/\(.*?\)/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/^psaumes\b/, "psaume").replace(/^i corinthiens/, "1 corinthiens").replace(/[^a-z0-9:,-]/g, "");
+  const excerpt = s => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > 150 ? t.slice(0, 150).replace(/\s\S*$/, "").replace(/[\s.,;:!?…]+$/, "") + "…" : t; };
+  const titleOf = a => a.title || a.ref;
+
+  let articles = [];
+
+  async function load() {
+    let base = { themes: {}, articles: [] };
+    try { base = await (await fetch("articles.json", { cache: "no-cache" })).json(); } catch {}
+    const map = new Map(base.articles.map(a => [a.id, a]));
+    // Méditations publiées chaque jour pour les applications (flux du blog).
+    try {
+      const feed = await (await fetch("../versets-du-blog.json", { cache: "no-cache" })).json();
+      for (const entry of feed.entries || []) {
+        for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
+          const p = entry[field]; if (!p) continue;
+          const id = `${entry.date}-${serie}`;
+          map.set(id, {
+            id, date: entry.date, serie, title: p.title, ref: p.reference, version: p.translation,
+            verse: p.verse, meditation: p.meditation, thought: p.thought, prayer: p.prayer,
+            theme: (base.themes || {})[key(p.reference)] || map.get(id)?.theme || ""
+          });
+        }
+      }
+    } catch {}
+    articles = [...map.values()].filter(a => a.date <= today)
+      .sort((a, b) => b.date.localeCompare(a.date) || a.serie.localeCompare(b.serie));
+    render();
+  }
+
+  function card(a, withExcerpt = true) {
+    return `<a class="card" href="#/article/${a.id}">
+      <div class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].short)}</span><time datetime="${a.date}">${esc(longDate(a.date))}</time></div>
+      <h3>${esc(titleOf(a))}</h3>
+      <p class="ref">${esc(a.ref)}</p>
+      ${withExcerpt ? `<p class="excerpt">${esc(excerpt(a.meditation))}</p>` : ""}
+    </a>`;
+  }
+
+  function home() {
+    if (!articles.length) return `<p class="empty">Les premières méditations arrivent bientôt.</p>`;
+    const lastDate = articles[0].date;
+    const todays = articles.filter(a => a.date === lastDate);
+    const star = todays.find(a => a.serie === "matin") || todays[0];
+    const recent = articles.filter(a => a.date !== lastDate).slice(0, 6);
+    return `<h1 class="sr">Le blog Avel &amp; Lumière</h1>
+      <section class="hero" aria-labelledby="verset-jour">
+        <p class="kicker" id="verset-jour">${lastDate === today ? "Verset du jour" : "Dernier verset publié"}</p>
+        <p class="date">${esc(longDate(star.date))}</p>
+        <blockquote>« ${esc(star.verse)} »</blockquote>
+        <p class="ref">${esc(star.ref)}</p>
+        <a class="btn" href="#/article/${star.id}">Lire la méditation</a>
+      </section>
+      <h2>Les méditations du jour</h2>
+      <div class="grid two">${todays.map(a => card(a)).join("")}</div>
+      ${recent.length ? `<h2>Articles récents</h2><ul class="list">${recent.map(a => `<li>${card(a)}</li>`).join("")}</ul>
+      <p class="more"><a class="btn light" href="#/archives">Voir toutes les méditations</a></p>` : ""}
+      <h2>Nos applications</h2>
+      <div class="apps">
+        <a class="card" href="${SERIES.matin.app}"><b>🌿 La Source du Matin – Parole et Prière</b><span>Un moment de calme : verset, méditation et prière.</span></a>
+        <a class="card" href="${SERIES.course.app}"><b>🌅 Ma course spirituelle</b><span>Le verset du jour, sa méditation et sa prière, avec votre carnet personnel.</span></a>
+      </div>`;
+  }
+
+  function article(id) {
+    const a = articles.find(x => x.id === id);
+    if (!a) return `<p class="empty">Cette méditation est introuvable.</p><p class="more"><a class="btn light" href="#/archives">Voir toutes les méditations</a></p>`;
+    const same = articles.filter(x => x.serie === a.serie);
+    const i = same.indexOf(a), older = same[i + 1], newer = same[i - 1];
+    document.title = `${titleOf(a)} — Le blog Avel & Lumière`;
+    return `<a class="back" href="#/archives">‹ Toutes les méditations</a>
+      <article>
+        <div class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].name)}</span><time datetime="${a.date}">${esc(longDate(a.date))}</time></div>
+        <h1>${esc(titleOf(a))}</h1>
+        ${a.theme ? `<p class="theme">Thème : ${esc(a.theme)}</p>` : ""}
+        <div class="verse"><blockquote>« ${esc(a.verse)} »</blockquote><p class="ref">${esc(a.ref)}${a.version ? ` (${esc(a.version)})` : ""}</p></div>
+        <section><h2>🕊️ Méditer</h2>${paras(a.meditation)}</section>
+        ${a.thought ? `<section><h2>Pensée du jour</h2><p class="thought">${esc(a.thought)}</p></section>` : ""}
+        <section><h2>🙏 Prier</h2><div class="prayer">${paras(a.prayer)}</div></section>
+        <div class="actions">
+          <button class="btn" id="share">Partager</button>
+          <a class="btn light" href="${SERIES[a.serie].app}">Ouvrir l’application</a>
+        </div>
+        <p class="sr" role="status" id="share-status"></p>
+      </article>
+      <nav class="pager" aria-label="Autres méditations">
+        ${older ? `<a href="#/article/${older.id}"><small>‹ Précédente</small>${esc(titleOf(older))}</a>` : "<span></span>"}
+        ${newer ? `<a class="next" href="#/article/${newer.id}"><small>Suivante ›</small>${esc(titleOf(newer))}</a>` : "<span></span>"}
+      </nav>`;
+  }
+
+  let filter = { serie: "", theme: "" };
+  function archives() {
+    const themes = [...new Set(articles.map(a => a.theme).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+    const shown = articles.filter(a => (!filter.serie || a.serie === filter.serie) && (!filter.theme || a.theme === filter.theme));
+    let month = "", rows = "";
+    for (const a of shown) {
+      const m = day(a.date, { month: "long", year: "numeric" });
+      if (m !== month) { if (month) rows += "</div>"; month = m; rows += `<h2 class="month">${esc(m)}</h2><div>`; }
+      rows += `<a class="row" href="#/article/${a.id}"><span class="d">${day(a.date, { day: "numeric" })}<small>${esc(day(a.date, { weekday: "short" }))}</small></span>
+        <span><b>${esc(titleOf(a))}</b><span class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].short)}</span>${esc(a.ref)}</span></span></a>`;
+    }
+    if (month) rows += "</div>";
+    return `<h1>Toutes les méditations</h1>
+      <div class="filters" role="group" aria-label="Filtrer">
+        <button data-serie="" aria-pressed="${!filter.serie}">Toutes</button>
+        <button data-serie="matin" aria-pressed="${filter.serie === "matin"}">La Source du Matin</button>
+        <button data-serie="course" aria-pressed="${filter.serie === "course"}">Ma course spirituelle</button>
+        <label class="sr" for="theme">Thème</label>
+        <select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${t === filter.theme ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
+      </div>
+      <p class="meta">${shown.length} méditation${shown.length > 1 ? "s" : ""}</p>
+      ${rows || `<p class="empty">Aucune méditation pour ce choix.</p>`}`;
+  }
+
+  function about() {
+    return `<h1>Qui sommes-nous</h1>
+      <div class="card">
+        <p><b>Avel &amp; Lumière</b> partage chaque jour la Parole de Dieu : un verset de la Bible, une méditation, une pensée pour la journée et une prière.</p>
+        <p>Ce blog rassemble toutes les méditations publiées dans nos deux applications gratuites :</p>
+        <p><b>La Source du Matin – Parole et Prière</b>, pour commencer la journée par un moment de calme avec Dieu ;<br>
+        <b>Ma course spirituelle</b>, pour avancer pas à pas dans la foi, avec un carnet personnel.</p>
+        <p>Les versets sont cités dans la Bible Louis Segond 1910, sauf mention contraire.</p>
+        <p>« Courons avec persévérance dans la carrière qui nous est ouverte. » <span class="ref">Hébreux 12:1</span></p>
+      </div>
+      <p class="more"><a class="btn" href="https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47" target="_blank" rel="noopener">Recevoir la méditation chaque matin</a></p>`;
+  }
+
+  function render() {
+    const hash = location.hash.replace(/^#\/?/, "");
+    let page = "accueil", html;
+    document.title = "Le blog Avel & Lumière";
+    if (hash.startsWith("article/")) { page = ""; html = article(decodeURIComponent(hash.slice(8))); }
+    else if (hash === "archives") { page = "archives"; html = archives(); }
+    else if (hash === "qui-sommes-nous") { page = "qui"; html = about(); }
+    else html = home();
+    app.innerHTML = html;
+    document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    app.querySelectorAll("[data-serie]").forEach(b => b.onclick = () => { filter.serie = b.dataset.serie; render(); });
+    const sel = app.querySelector("#theme"); if (sel) sel.onchange = () => { filter.theme = sel.value; render(); };
+    const share = app.querySelector("#share");
+    if (share) share.onclick = async () => {
+      const url = SITE + location.hash;
+      if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+      try { await navigator.clipboard.writeText(url); share.textContent = "Lien copié !"; }
+      catch { location.href = "https://wa.me/?text=" + encodeURIComponent(url); }
+    };
+  }
+
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  load();
+})();
+</script>
+</body>
+</html>
