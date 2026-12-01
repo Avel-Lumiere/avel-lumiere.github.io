@@ -187,6 +187,8 @@ body.dark .toast{background:var(--sun);color:#26304f}
 .daily-history button,.daily-reset{min-width:44px;min-height:44px;border:0;background:none;color:inherit;cursor:pointer}
 .daily-history button{font-size:1.55rem}
 .daily-history button:disabled{opacity:.45;cursor:default}
+.reactions-bottom{margin-top:1.6rem}
+.daily-history-bottom{margin-top:.6rem}
 .daily-reset{display:block;margin:0 auto;color:var(--sun);text-decoration:underline;text-underline-offset:.2em}
 .today{margin-top:1rem;gap:.65rem}
 .today [data-avel-visits]:empty{display:none}
@@ -216,7 +218,7 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 }
 .daily-feature .today{
   margin:0;
-  padding:16px 4px 20px;
+  padding:44px 4px 20px;
   border-radius:0;
   background:transparent;
   color:#fff8e9;
@@ -230,7 +232,7 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 /* Priorité supérieure à la règle globale .today : le verset doit rester sur la photo. */
 #app:has(.daily-progress) .daily-feature .today{
   margin:0;
-  padding:16px 4px 20px;
+  padding:44px 4px 20px;
   border-radius:0;
   background:transparent;
   color:#fff8e9;
@@ -240,7 +242,7 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   color:#fff8e9;
   text-shadow:0 2px 6px rgba(8,24,44,.85);
 }
-.daily-feature .today .cta{box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.daily-feature .today .cta{box-shadow:0 2px 12px rgba(0,0,0,.18);margin-top:70px}
 .daily-feature .daily-history,
 .daily-feature .reactions{position:relative}
 @media (max-width:700px){
@@ -372,19 +374,19 @@ function renderVerset(){
   h+=`<div class="daily-feature">
     <section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
       <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
-    <div class="daily-history" role="group" aria-label="Historique des méditations">
-      <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
-      <span>Revenir sur les jours précédents</span>
-      <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
-    </div>
-    ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
-    <div data-avel-reactions="${esc(selectedDay)}"></div>
     ${weeklyMessage(selectedDay)}
     </div>
     </div>
     <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
     <div id="installBox"></div>
+    <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
+    <div class="daily-history daily-history-bottom" role="group" aria-label="Historique des méditations">
+      <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
+      <span>Revenir sur les jours précédents</span>
+      <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
+    </div>
+    ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
     <div class="foot">Application gratuite · <a class="link" href="#pourquoi">Pourquoi cette course ?</a> · <button class="link" id="toDon">Soutenir</button></div>`;
   app.innerHTML=h;
   if(!historical && !opened()[TODAY]) drawInstall();
