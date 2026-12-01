@@ -101,6 +101,17 @@ h1:after{margin-top:8px}
 .reading-back{display:inline-flex;align-items:center;min-height:44px;width:max-content;margin-top:8px;color:var(--ink);font-weight:700;text-underline-offset:.18em}
 .reading-heading{padding-top:0}
 .reading-heading .date{margin-top:.45rem}
+
+/* Verset fondu dans l'image du lever de soleil */
+.verse.verse-with-quote{background:linear-gradient(180deg,rgba(255,250,238,.45) 0%,rgba(255,250,238,.72) 40%,rgba(255,244,222,.35) 80%,rgba(255,244,222,.1) 100%),url("lever-de-soleil-vallee.webp") center 75%/cover no-repeat;border:0;box-shadow:none;padding-bottom:70px}
+.verse.verse-with-quote .vt{text-shadow:0 1px 10px rgba(255,250,238,.9)}
+.verse.verse-with-quote .secondary{color:var(--ink);text-shadow:0 1px 6px rgba(255,250,238,.95)}
+/* Une seule image : plus de paysage sous le verset */
+.history-landscape{min-height:0;margin-top:6px}
+.history-landscape::before{display:none}
+.history-landscape .history-footer{padding-top:4px}
+.verse.verse-with-quote{padding-top:110px;border-radius:32px}
+.verse.verse-with-quote::before{top:58px}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
