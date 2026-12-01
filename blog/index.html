@@ -64,7 +64,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--ink);line-height
 
 /* Accueil : bannière */
 .hero{position:relative;isolation:isolate;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/lever-de-soleil.webp") center 35%/cover no-repeat;transform:scale(1.04)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/montagne-route.webp") center 62%/cover no-repeat;transform:scale(1.04)}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,33,64,.18) 0%,rgba(29,33,64,.32) 40%,rgba(29,33,64,.82) 100%)}
 .hero .wrap{padding:120px 0 56px}
 .hero .eyebrow{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
@@ -86,7 +86,7 @@ section.block{padding:72px 0 0}
 
 /* Verset du jour */
 .verse-day{display:grid;gap:0;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-.verse-day .pic{min-height:220px;background:url("img/paysage.webp") center/cover}
+.verse-day .pic{min-height:260px;background:url("img/ciel-violet.webp") center 70%/cover}
 .verse-day .txt{padding:30px 26px 32px}
 .verse-day blockquote{margin:0 0 14px;font:400 clamp(1.3rem,3.6vw,1.8rem)/1.35 var(--display);font-style:italic;color:var(--ink)}
 .verse-day .ref{font-weight:700;color:var(--sun);margin:0 0 22px}
@@ -101,16 +101,17 @@ section.block{padding:72px 0 0}
 .uni:hover{transform:translateY(-3px)}
 .uni .num{position:absolute;top:18px;left:22px;font:400 .85rem var(--display);font-style:italic;opacity:.7}
 .uni .ico{position:absolute;top:14px;right:18px;font-size:1.6rem}
-.uni h3{font-size:1.6rem;font-weight:400}
+.uni h3{font-size:1.6rem;font-weight:400;color:inherit}
 .uni p{margin:6px 0 0;font-size:.92rem;opacity:.85}
-.uni.meditations{background:linear-gradient(160deg,#fde6c8,#f6c88f)}
-.uni.livres{background:linear-gradient(160deg,#e4e6f3,#c9cde8)}
-.uni.bien-etre{background:url("img/aquarelle.jpg") center/cover;}
-.uni.ateliers{background:linear-gradient(160deg,#f1ddd2,#e8bfae)}
-.uni.poesie{background:linear-gradient(160deg,#efe6f3,#d8c6e4)}
+.uni.meditations{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0) 30%,rgba(29,33,64,.7)),url("img/lever-de-soleil.webp") center/cover}
+.uni.livres{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0) 30%,rgba(29,33,64,.7)),url("img/paysage.webp") center/cover}
+.uni.bien-etre{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0) 35%,rgba(29,33,64,.72)),url("img/fleurs.webp") center 60%/cover}
+.uni.ateliers{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0) 30%,rgba(29,33,64,.72)),url("img/canal.webp") center/cover}
+.uni.poesie{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0) 30%,rgba(29,33,64,.6)),url("img/ciel-violet.webp") center 30%/cover}
 .uni.talents{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0),rgba(29,33,64,.75)),url("img/montagne.webp") center/cover}
 .uni.boutique{color:#fff;background:linear-gradient(160deg,#2a2f58,#1d2140)}
 .uni.boutique .num,.uni.talents .num{opacity:.85}
+.uni[style],.uni{text-shadow:0 1px 10px rgba(0,0,0,.18)}
 
 /* Cartes articles */
 .mag{display:grid;gap:22px}
@@ -128,10 +129,10 @@ section.block{padding:72px 0 0}
 .chip.ex{background:#fde9c8;color:#8a5a1c}
 .chip.matin{background:var(--sage);color:var(--sage-ink)}
 .chip.course{background:#ece3f3;color:var(--plum)}
-.cv-livres{background:linear-gradient(160deg,#e4e6f3,#c9cde8)}
-.cv-bien-etre{background:url("img/aquarelle.jpg") center/cover}
-.cv-ateliers{background:linear-gradient(160deg,#f1ddd2,#e8bfae)}
-.cv-poesie{background:linear-gradient(160deg,#efe6f3,#d8c6e4)}
+.cv-livres{background:linear-gradient(180deg,rgba(251,247,241,.55),rgba(251,247,241,.82)),url("img/paysage.webp") center/cover}
+.cv-bien-etre{background:url("img/fleurs.webp") center 55%/cover}
+.cv-ateliers{background:url("img/canal.webp") center/cover}
+.cv-poesie{background:linear-gradient(180deg,rgba(29,33,64,.15),rgba(29,33,64,.45)),url("img/ciel-violet.webp") center 30%/cover;color:#fff!important}
 .cv-talents{background:linear-gradient(180deg,rgba(29,33,64,0),rgba(29,33,64,.4)),url("img/montagne.webp") center/cover;color:#fff!important}
 .cv-boutique{background:linear-gradient(160deg,#f3eadf,#e9dccb)}
 .cv-meditations{background:linear-gradient(160deg,#fde6c8,#f6c88f)}
@@ -155,7 +156,7 @@ section.block{padding:72px 0 0}
 .shop-promo p{margin:0;color:#d9d8e6;font-size:.92rem}
 
 /* Communauté */
-.community{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:56px 24px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(29,33,64,.55),rgba(29,33,64,.88)),url("img/montagne.webp") center/cover}
+.community{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:56px 24px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(29,33,64,.45),rgba(29,33,64,.85)),url("img/ciel-violet.webp") center 40%/cover}
 .community h2{color:#fff;font-size:clamp(2rem,6vw,3.6rem);font-weight:400;max-width:13em;margin:0 auto}
 .community h2 em{color:var(--sun-soft);font-style:italic}
 .community p{max-width:36em;margin:16px auto 26px;color:#ecebf4}
@@ -165,12 +166,12 @@ section.block{padding:72px 0 0}
 /* Ateliers */
 .events{display:grid;gap:12px}
 .event{display:flex;gap:18px;align-items:center;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit}
-.event .d{flex:0 0 74px;height:74px;border-radius:16px;display:grid;place-items:center;text-align:center;background:var(--blush);font:400 .82rem/1.2 var(--display);color:var(--ink)}
+.event .d{flex:0 0 74px;height:74px;border-radius:16px;display:grid;place-items:center;text-align:center;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),url("img/canal.webp") center/cover;font-weight:600;font:400 .82rem/1.2 var(--display);color:var(--ink)}
 .event b{display:block;font:400 1.25rem var(--display);color:var(--ink)}
 .event span{font-size:.9rem;color:var(--muted)}
 
 /* Lettre */
-.letter{margin-top:72px;background:linear-gradient(135deg,#fde6c8,#f1ddd2 60%,#e4e6f3);padding:60px 0}
+.letter{margin-top:72px;background:linear-gradient(90deg,rgba(251,247,241,.95) 0%,rgba(251,247,241,.8) 55%,rgba(251,247,241,.35)),url("img/fleurs.webp") center 40%/cover;padding:64px 0}
 .letter .wrap{display:grid;gap:18px;align-items:center}
 @media(min-width:820px){.letter .wrap{grid-template-columns:1.3fr 1fr}}
 .letter h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400}
@@ -358,7 +359,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
       <div class="ticker" aria-hidden="true"><div>${Array(2).fill(site.rubriques.map(r => `<span>${esc(r.nom)}</span>`).join("")).join("")}</div></div>
 
       ${star ? `<section class="block"><div class="wrap">
-        <div class="verse-day"><div class="pic" role="img" aria-label="Paysage au lever du jour"></div><div class="txt">
+        <div class="verse-day"><div class="pic" role="img" aria-label="Ciel rose et violet au coucher du soleil, derrière des arbres"></div><div class="txt">
           <p class="eyebrow">${lastDate === today ? "Le verset du jour" : "Dernier verset publié"} · ${esc(day(star.date, { day: "numeric", month: "long" }))}</p>
           <blockquote>« ${esc(star.verse)} »</blockquote><p class="ref">${esc(star.ref)}</p>
           <a class="btn" href="#/article/${star.id}">Lire la méditation</a></div></div>
