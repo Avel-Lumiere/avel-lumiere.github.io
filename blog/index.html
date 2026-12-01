@@ -199,7 +199,8 @@ article.read .body{white-space:pre-line}
 .thought{border-left:3px solid var(--sun);padding:6px 0 6px 16px;font:italic 400 1.15rem/1.5 var(--display);color:var(--ink)}
 .prayer{padding:20px 22px;border-radius:18px;background:#fff;box-shadow:var(--shadow);font-style:italic}
 .facts{display:grid;gap:6px;margin:16px 0;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 8px}
+.btn{text-align:center}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:26px auto 0}
 .pager a{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;font:400 1rem var(--display);color:var(--ink)}
 .pager a small{display:block;font:500 .78rem var(--sans);color:var(--muted)}
@@ -416,7 +417,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
 
   function rubrique(id) {
     const r = rub(id), list = items(id);
-    const cta = id === "boutique" ? "" : `<p style="margin:0 0 24px"><a class="btn sun" href="#/proposer?rubrique=${id}">${id === "talents" ? "Présenter mon talent" : "Proposer un contenu"}</a></p>`;
+    const cta = id === "boutique" ? "" : `<p style="margin:0 0 24px;text-align:center"><a class="btn sun" href="#/proposer?rubrique=${id}">${id === "talents" ? "Présenter mon talent" : "Proposer un contenu"}</a></p>`;
     const body = !list.length ? `<p class="empty">Les premiers contenus arrivent bientôt.</p>`
       : id === "boutique" ? `<div class="products">${list.map(productCard).join("")}</div><p class="note" style="margin-top:18px">Paiement sécurisé avec HelloAsso. Chaque achat soutient l’association Avel &amp; Lumière.</p>`
       : `<div class="grid3">${list.map(c => postCard(c)).join("")}</div>`;
