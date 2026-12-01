@@ -3,53 +3,137 @@
   "contact": "",
   "boutique": "",
   "rubriques": [
-    { "id": "meditations", "nom": "Méditations", "icone": "🕊️", "texte": "Un verset, une méditation, une pensée et une prière chaque jour." },
-    { "id": "livres", "nom": "Livres", "icone": "📖", "texte": "Nos livres et les lectures qui nous font grandir." },
-    { "id": "bien-etre", "nom": "Santé et bien-être", "icone": "🌿", "texte": "Prendre soin de son corps, de son cœur et de son esprit." },
-    { "id": "ateliers", "nom": "Ateliers", "icone": "🤲", "texte": "Des rencontres pour se ressourcer ensemble." },
-    { "id": "poesie", "nom": "Poésie et partages", "icone": "✍️", "texte": "Poèmes, témoignages et messages de chacun." },
-    { "id": "talents", "nom": "Vos talents", "icone": "✨", "texte": "Chacun a un don à partager. Présentez le vôtre." },
-    { "id": "boutique", "nom": "Boutique", "icone": "🛍️", "texte": "Les créations de la marque Avel & Lumière." }
+    {
+      "id": "meditations",
+      "nom": "Méditations",
+      "icone": "🕊️",
+      "texte": "Un verset, une méditation, une pensée et une prière chaque jour."
+    },
+    {
+      "id": "livres",
+      "nom": "Livres",
+      "icone": "📖",
+      "texte": "Nos livres et les lectures qui nous font grandir."
+    },
+    {
+      "id": "bien-etre",
+      "nom": "Santé et bien-être",
+      "icone": "🌿",
+      "texte": "Prendre soin de son corps, de son cœur et de son esprit."
+    },
+    {
+      "id": "ateliers",
+      "nom": "Ateliers",
+      "icone": "🤲",
+      "texte": "Des rencontres pour se ressourcer ensemble."
+    },
+    {
+      "id": "poesie",
+      "nom": "Poésie et partages",
+      "icone": "✍️",
+      "texte": "Poèmes, témoignages et messages de chacun."
+    },
+    {
+      "id": "talents",
+      "nom": "Vos talents",
+      "icone": "✨",
+      "texte": "Chacun a un don à partager. Présentez le vôtre."
+    },
+    {
+      "id": "boutique",
+      "nom": "Boutique",
+      "icone": "🛍️",
+      "texte": "Les créations de la marque Avel & Lumière."
+    }
   ],
   "contenus": [
     {
-      "id": "livre-de-l-ombre-a-la-lumiere", "rubrique": "livres", "date": "2026-12-01",
-      "titre": "De l’ombre à la lumière", "sous_titre": "Ma rencontre avec Jésus-Christ", "auteur": "Marguerite AVEL",
+      "id": "livre-de-l-ombre-a-la-lumiere",
+      "rubrique": "livres",
+      "date": "2026-12-01",
+      "titre": "De l’ombre à la lumière",
+      "sous_titre": "Ma rencontre avec Jésus-Christ",
+      "auteur": "Marguerite AVEL",
       "etiquette": "À paraître",
       "texte": "Le témoignage d’un chemin parcouru, de l’ombre à la lumière, à la rencontre de Jésus-Christ.\nLa présentation complète du livre sera bientôt disponible ici."
     },
     {
-      "id": "livre-recueil-la-source-du-matin", "rubrique": "livres", "date": "2026-12-01",
-      "titre": "La Source du Matin", "sous_titre": "Recueil de méditations et de prières", "auteur": "Avel & Lumière",
+      "id": "livre-recueil-la-source-du-matin",
+      "rubrique": "livres",
+      "date": "2026-12-01",
+      "titre": "La Source du Matin",
+      "sous_titre": "Recueil de méditations et de prières",
+      "auteur": "Avel & Lumière",
       "etiquette": "En préparation",
       "texte": "Les méditations de La Source du Matin réunies dans un livre, classées par thèmes, pour méditer chaque matin la Parole de Dieu."
     },
     {
-      "id": "exemple-bien-etre", "rubrique": "bien-etre", "date": "2026-12-01", "exemple": true,
-      "titre": "Cinq minutes de calme pour commencer la journée", "auteur": "Avel & Lumière",
+      "id": "exemple-bien-etre",
+      "rubrique": "bien-etre",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "Cinq minutes de calme pour commencer la journée",
+      "auteur": "Avel & Lumière",
       "texte": "Avant de prendre votre téléphone, asseyez-vous quelques instants. Respirez lentement, posez vos pieds au sol et remerciez Dieu pour ce nouveau jour.\nCe petit moment de calme aide le corps à se détendre et le cœur à s’apaiser avant les activités de la journée."
     },
     {
-      "id": "exemple-atelier", "rubrique": "ateliers", "date": "2026-12-01", "exemple": true,
-      "titre": "Atelier respiration et prière", "auteur": "Avel & Lumière",
-      "quand": "Date à venir", "lieu": "Lieu à préciser",
+      "id": "exemple-atelier",
+      "rubrique": "ateliers",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "Atelier respiration et prière",
+      "auteur": "Avel & Lumière",
+      "quand": "Bientôt",
+      "lieu": "Lieu à préciser",
       "texte": "Un temps pour apprendre à respirer calmement, se détendre et prier ensemble. Ouvert à tous, sans expérience nécessaire."
     },
     {
-      "id": "exemple-poesie", "rubrique": "poesie", "date": "2026-12-01", "exemple": true,
-      "titre": "La lumière du matin", "auteur": "Avel & Lumière",
+      "id": "exemple-poesie",
+      "rubrique": "poesie",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "La lumière du matin",
+      "auteur": "Avel & Lumière",
       "texte": "Quand la nuit s’efface doucement,\nUne lumière vient éclairer mes pas.\nElle ne vient pas de moi :\nElle vient de toi, Seigneur, chaque matin."
     },
     {
-      "id": "exemple-talent", "rubrique": "talents", "date": "2026-12-01", "exemple": true,
-      "titre": "Votre talent ici", "auteur": "Votre prénom",
+      "id": "exemple-talent",
+      "rubrique": "talents",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "Votre talent ici",
+      "auteur": "Votre prénom",
       "texte": "Chant, peinture, couture, cuisine, écriture, musique, soins… Présentez ce que vous aimez faire et partagez-le avec la communauté Avel & Lumière."
     },
     {
-      "id": "t-shirt-avel-lumiere", "rubrique": "boutique", "date": "2026-12-01", "exemple": true,
-      "titre": "T-shirt Avel & Lumière", "auteur": "Avel & Lumière",
-      "prix": "Prix à définir", "visuel": "tshirt",
-      "texte": "Le t-shirt de la marque Avel & Lumière, avec son soleil levant doré. Tailles et couleurs à préciser."
+      "id": "t-shirt-avel-lumiere",
+      "rubrique": "boutique",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "T-shirt Lumière — Crème",
+      "auteur": "Avel & Lumière",
+      "prix": "Prix à définir",
+      "texte": "Le t-shirt de la marque Avel & Lumière, couleur crème, avec son soleil levant doré. Tailles à préciser."
+    },
+    {
+      "id": "t-shirt-avel-lumiere-nuit",
+      "rubrique": "boutique",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "T-shirt Lumière — Bleu nuit",
+      "auteur": "Avel & Lumière",
+      "prix": "Prix à définir",
+      "texte": "Le t-shirt Avel & Lumière en bleu nuit, avec le soleil doré. Tailles à préciser."
+    },
+    {
+      "id": "tote-bag-avel-lumiere",
+      "rubrique": "boutique",
+      "date": "2026-12-01",
+      "exemple": true,
+      "titre": "Sac en toile Lumière",
+      "auteur": "Avel & Lumière",
+      "prix": "Prix à définir",
+      "texte": "Un sac en toile naturelle aux couleurs d’Avel & Lumière, pour emporter la lumière partout."
     }
   ]
 }

@@ -3,149 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le blog Avel &amp; Lumière</title>
-<meta name="description" content="Chaque jour, un verset, une méditation, une pensée et une prière. Le blog d’Avel &amp; Lumière.">
-<meta property="og:title" content="Le blog Avel &amp; Lumière">
-<meta property="og:description" content="Chaque jour, un verset, une méditation, une pensée et une prière.">
+<title>Avel &amp; Lumière — Foi, bien-être et créations</title>
+<meta name="description" content="Avel &amp; Lumière : méditations, bien-être, livres, ateliers, talents et la boutique de la marque. Un lieu vivant pour faire entrer la lumière dans votre quotidien.">
+<meta property="og:title" content="Avel &amp; Lumière — Foi, bien-être et créations">
+<meta property="og:description" content="Méditations, bien-être, livres, ateliers, talents et boutique.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://avel-lumiere.github.io/blog/">
 <meta property="og:image" content="https://avel-lumiere.github.io/parole-et-lumiere/parole-et-lumiere-pastel.jpg">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#fdf6ec">
+<meta name="theme-color" content="#fbf7f1">
 <link rel="icon" type="image/png" href="../parole-et-lumiere/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2e3a6e;--text:#26304f;--muted:#5f6680;--gold:#c9893b;--gold-dark:#9a6427;--card:rgba(255,255,255,.82);--line:rgba(46,58,110,.15);--matin:#3f6f57;--course:#7a4f9a}
+:root{
+  --cream:#fbf7f1;--sand:#f3eadf;--blush:#f1ddd2;--sage:#dfe5d6;--sky:#e4e6f3;
+  --ink:#1d2140;--text:#2c2f45;--muted:#6b6c7e;--line:rgba(29,33,64,.12);
+  --sun:#d9823b;--sun-soft:#f6c88f;--sage-ink:#4e6146;--plum:#6c4b82;
+  --radius:22px;--shadow:0 20px 50px -28px rgba(29,33,64,.45);
+  --display:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--text);background:#fbeee0 linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 35%,#efe3f1 75%,#e7e8f6 100%)}
-a{color:var(--ink)}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header.site{padding:22px 0 8px;text-align:center}
-.brand{display:inline-block;text-decoration:none;color:var(--ink)}
-.brand b{display:block;font:600 2rem/1.15 "Lora",serif}
-.brand b:after{content:"";display:block;width:52px;height:3px;border-radius:3px;background:var(--gold);margin:10px auto 0}
-.brand small{display:block;margin-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
-nav.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 6px;margin:14px 0 6px}
-nav.menu a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink)}
-nav.menu a[aria-current="page"]{background:rgba(46,58,110,.09)}
-main{padding:10px 0 40px}
-h1,h2,h3{font-family:"Lora",serif;color:var(--ink);font-weight:600;line-height:1.25}
-h1{font-size:1.75rem;margin:.3rem 0 .6rem}
-h2{font-size:1.35rem;margin:2rem 0 .8rem}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:28px 22px 26px;text-align:center;color:#2b2a3f;box-shadow:0 18px 40px -22px rgba(46,58,110,.45)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(253,246,236,.15) 0%,rgba(253,246,236,.55) 45%,rgba(253,246,236,.94) 75%),url("lever-de-soleil-vallee.webp") center 40%/cover no-repeat}
-.kicker{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)}
-.hero .date{margin:.2rem 0 6.5rem;font-weight:600;color:#4a4f66;text-transform:capitalize}
-.hero blockquote{margin:0 auto;max-width:34em;font:italic 500 1.2rem/1.55 "Lora",serif;color:var(--ink)}
-.hero .ref{margin:.6rem 0 1rem;font-weight:700;color:var(--gold-dark);font-size:.92rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.light{background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line)}
-.grid{display:grid;gap:14px}
-@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
-.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 12px 34px -18px rgba(46,58,110,.35)}
-a.card:hover{border-color:rgba(46,58,110,.35)}
-.card h3{margin:.35rem 0 .2rem;font-size:1.18rem}
-.card .ref{margin:0;color:var(--gold-dark);font-weight:700;font-size:.9rem}
-.card p.excerpt{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.03em}
-.badge.matin{background:rgba(63,111,87,.12);color:var(--matin)}
-.badge.course{background:rgba(122,79,154,.12);color:var(--course)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;color:var(--muted)}
-.meta time{text-transform:capitalize}
-.theme{font-size:.8rem;color:var(--muted)}
-.list{list-style:none;margin:0;padding:0}
-.list li+li{margin-top:12px}
-.apps{display:grid;gap:12px;margin-top:8px}
-@media(min-width:620px){.apps{grid-template-columns:1fr 1fr}}
-.apps a b{display:block;font:600 1.1rem "Lora",serif;color:var(--ink)}
-.apps a span{color:var(--muted);font-size:.92rem}
-.more{text-align:center;margin-top:16px}
-/* Article */
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
-article .verse{margin:16px 0 8px;padding:22px 20px;border-radius:20px;background:#fffaf0;border:1px solid rgba(201,137,59,.25);text-align:center}
-article .verse blockquote{margin:0;font:italic 500 1.22rem/1.6 "Lora",serif;color:var(--ink)}
-article .verse .ref{margin:.7rem 0 0;font-weight:700;color:var(--gold-dark)}
-article section{margin-top:22px}
-article section h2{margin:0 0 .4rem;font-size:1.25rem}
-article p{margin:0 0 .8rem}
-.thought{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:#3b4160}
-.prayer{background:rgba(255,255,255,.6);border-radius:18px;padding:16px 18px;font-style:italic}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.pager a{flex:1;min-height:44px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-size:.9rem}
-.pager a small{display:block;color:var(--muted)}
-.pager a.next{text-align:right}
-/* Archives */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
-.filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.filters select{min-height:40px;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);font:inherit;font-size:.9rem;color:var(--ink)}
-.month{margin:1.6rem 0 .6rem;font-size:1.05rem;text-transform:capitalize}
-.row{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.row .d{flex:0 0 3.2em;font-weight:700;color:var(--gold-dark);text-align:center;line-height:1.1}
-.row .d small{display:block;font-weight:600;font-size:.7rem;color:var(--muted);text-transform:uppercase}
-.row b{display:block;font-family:"Lora",serif;color:var(--ink);font-weight:600}
-.empty{color:var(--muted);text-align:center;padding:20px}
-/* Pied */
-footer.site{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;font-size:.88rem;color:var(--muted)}
-footer.site a{font-weight:700}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--text);font:17px/1.6 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--ink);line-height:1.08;letter-spacing:-.01em;margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
+.eyebrow:before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(29,33,64,.6)}
+.btn.sun{background:var(--sun);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.link{font-weight:700;text-decoration:none;border-bottom:2px solid var(--sun-soft);padding-bottom:2px}
+.link:hover{border-color:var(--sun)}
 
-nav.menu{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:14px -18px 6px;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
-nav.menu::-webkit-scrollbar{display:none}
-nav.menu a{flex:0 0 auto;white-space:nowrap}
-@media(min-width:900px){nav.menu{justify-content:center;flex-wrap:wrap;margin-inline:0;-webkit-mask-image:none}}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tile{display:flex;flex-direction:column;gap:2px;min-height:108px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
-.tile .i{font-size:1.5rem}
-.tile b{font:600 1.02rem/1.25 "Lora",serif;color:var(--ink)}
-.tile span{font-size:.82rem;color:var(--muted);line-height:1.35}
-.invite{margin-top:26px;padding:24px 20px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#2e3a6e,#4b4f8f);color:#fff;box-shadow:0 18px 40px -22px rgba(46,58,110,.6)}
-.invite h2{color:#fff;margin:.2rem 0 .4rem}
-.invite p{margin:0 0 1rem;color:#e9e8f6}
-.invite .btn{background:#f3c27a;color:#2e3a6e}
-.ex{display:inline-block;padding:2px 9px;border-radius:999px;background:#fde9c8;color:#8a5a1c;font-size:.72rem;font-weight:700}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(46,58,110,.08);color:var(--ink);font-size:.72rem;font-weight:700}
-.post p.body{white-space:pre-line}
-.facts{display:grid;gap:6px;margin:12px 0;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.65)}
-.shop{display:grid;gap:14px}
-@media(min-width:620px){.shop{grid-template-columns:1fr 1fr}}
-.product svg{display:block;width:100%;max-width:240px;margin:0 auto 6px}
-.price{font-weight:700;color:var(--gold-dark)}
-form.propose{display:grid;gap:14px}
-form.propose label{display:grid;gap:4px;font-weight:700;font-size:.92rem;color:var(--ink)}
-form.propose input,form.propose select,form.propose textarea{width:100%;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:400;color:var(--text)}
-form.propose textarea{min-height:170px;resize:vertical}
+/* En-tête */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .bar{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fbd9a6 0 35%,var(--sun) 36% 100%);box-shadow:0 0 0 4px rgba(217,130,59,.15)}
+.logo b{font:600 1.28rem var(--display);letter-spacing:-.01em}
+.nav{display:none;gap:4px}
+.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.93rem;color:var(--text)}
+.nav a:hover,.nav a[aria-current="page"]{background:var(--sand);color:var(--ink)}
+.top .btn{min-height:40px;padding:8px 18px;font-size:.88rem}
+.burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.burger span,.burger span:before,.burger span:after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);position:relative}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.drawer{display:none;border-top:1px solid var(--line);padding:10px 0 18px}
+.drawer.open{display:block}
+.drawer a{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;font:500 1.15rem var(--display);color:var(--ink)}
+.drawer a:after{content:"→";color:var(--sun)}
+@media(min-width:1000px){.nav{display:flex}.burger,.drawer,.drawer.open{display:none}}
+
+/* Accueil : bannière */
+.hero{position:relative;isolation:isolate;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/lever-de-soleil.webp") center 35%/cover no-repeat;transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,33,64,.18) 0%,rgba(29,33,64,.32) 40%,rgba(29,33,64,.82) 100%)}
+.hero .wrap{padding:120px 0 56px}
+.hero .eyebrow{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,9vw,5.4rem);max-width:12em;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--sun-soft)}
+.hero p.lead{max-width:34em;margin:18px 0 28px;font-size:clamp(1.02rem,2.6vw,1.2rem);color:#f2eee9}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticker{background:var(--ink);color:#f6efe6;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:38px;padding:14px 0;animation:defile 38s linear infinite;font:400 1.05rem var(--display);font-style:italic}
+.ticker span:before{content:"✦";color:var(--sun);margin-right:38px;font-style:normal}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+section.block{padding:72px 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.head h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:400;max-width:15em}
+.head h2 em{font-style:italic;color:var(--sun)}
+.head p{margin:8px 0 0;color:var(--muted);max-width:32em}
+
+/* Verset du jour */
+.verse-day{display:grid;gap:0;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.verse-day .pic{min-height:220px;background:url("img/paysage.webp") center/cover}
+.verse-day .txt{padding:30px 26px 32px}
+.verse-day blockquote{margin:0 0 14px;font:400 clamp(1.3rem,3.6vw,1.8rem)/1.35 var(--display);font-style:italic;color:var(--ink)}
+.verse-day .ref{font-weight:700;color:var(--sun);margin:0 0 22px}
+@media(min-width:820px){.verse-day{grid-template-columns:1fr 1.25fr}.verse-day .txt{padding:46px 48px}}
+
+/* Univers */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 18px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:700px){.rail{grid-auto-columns:40%}}
+@media(min-width:1000px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}}
+.uni{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:22px;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);scroll-snap-align:start;transition:transform .25s}
+.uni:hover{transform:translateY(-3px)}
+.uni .num{position:absolute;top:18px;left:22px;font:400 .85rem var(--display);font-style:italic;opacity:.7}
+.uni .ico{position:absolute;top:14px;right:18px;font-size:1.6rem}
+.uni h3{font-size:1.6rem;font-weight:400}
+.uni p{margin:6px 0 0;font-size:.92rem;opacity:.85}
+.uni.meditations{background:linear-gradient(160deg,#fde6c8,#f6c88f)}
+.uni.livres{background:linear-gradient(160deg,#e4e6f3,#c9cde8)}
+.uni.bien-etre{background:url("img/aquarelle.jpg") center/cover;}
+.uni.ateliers{background:linear-gradient(160deg,#f1ddd2,#e8bfae)}
+.uni.poesie{background:linear-gradient(160deg,#efe6f3,#d8c6e4)}
+.uni.talents{color:#fff;background:linear-gradient(180deg,rgba(29,33,64,0),rgba(29,33,64,.75)),url("img/montagne.webp") center/cover}
+.uni.boutique{color:#fff;background:linear-gradient(160deg,#2a2f58,#1d2140)}
+.uni.boutique .num,.uni.talents .num{opacity:.85}
+
+/* Cartes articles */
+.mag{display:grid;gap:22px}
+@media(min-width:820px){.mag{grid-template-columns:1.3fr 1fr}.mag .side{display:grid;gap:22px}}
+.post{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s}
+.post:hover{transform:translateY(-3px)}
+.post .cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;font:400 clamp(1.2rem,3vw,1.6rem)/1.3 var(--display);font-style:italic;color:var(--ink);text-align:center;padding:20px}
+.post.big .cover{aspect-ratio:4/3}
+.post .body{padding:20px 22px 24px}
+.post h3{font-size:1.4rem;font-weight:400;margin:8px 0 6px}
+.post.big h3{font-size:clamp(1.6rem,3.6vw,2.2rem)}
+.post p{margin:0;color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--sand);color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.02em}
+.chip.ex{background:#fde9c8;color:#8a5a1c}
+.chip.matin{background:var(--sage);color:var(--sage-ink)}
+.chip.course{background:#ece3f3;color:var(--plum)}
+.cv-livres{background:linear-gradient(160deg,#e4e6f3,#c9cde8)}
+.cv-bien-etre{background:url("img/aquarelle.jpg") center/cover}
+.cv-ateliers{background:linear-gradient(160deg,#f1ddd2,#e8bfae)}
+.cv-poesie{background:linear-gradient(160deg,#efe6f3,#d8c6e4)}
+.cv-talents{background:linear-gradient(180deg,rgba(29,33,64,0),rgba(29,33,64,.4)),url("img/montagne.webp") center/cover;color:#fff!important}
+.cv-boutique{background:linear-gradient(160deg,#f3eadf,#e9dccb)}
+.cv-meditations{background:linear-gradient(160deg,#fde6c8,#f6c88f)}
+.grid3{display:grid;gap:22px}
+@media(min-width:700px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid3{grid-template-columns:repeat(3,1fr)}}
+
+/* Boutique */
+.shop{background:var(--sand);padding:72px 0;margin-top:72px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.products{grid-template-columns:repeat(4,1fr);gap:22px}}
+.product{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.product .ph{position:relative;aspect-ratio:4/5;border-radius:18px;display:grid;place-items:center;padding:18px;transition:transform .25s}
+.product:hover .ph{transform:scale(1.02)}
+.product .ph svg{width:88%}
+.product .ph .chip{position:absolute;top:12px;left:12px}
+.product b{margin-top:12px;font:400 1.1rem var(--display);color:var(--ink)}
+.product span{font-size:.88rem;color:var(--muted)}
+.shop-promo{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px;border-radius:18px;background:var(--ink);color:#fff}
+.shop-promo h3{color:#fff;font-weight:400;font-size:1.5rem}
+.shop-promo p{margin:0;color:#d9d8e6;font-size:.92rem}
+
+/* Communauté */
+.community{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:56px 24px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(29,33,64,.55),rgba(29,33,64,.88)),url("img/montagne.webp") center/cover}
+.community h2{color:#fff;font-size:clamp(2rem,6vw,3.6rem);font-weight:400;max-width:13em;margin:0 auto}
+.community h2 em{color:var(--sun-soft);font-style:italic}
+.community p{max-width:36em;margin:16px auto 26px;color:#ecebf4}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px;max-width:40em}
+.pills span{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:.85rem}
+
+/* Ateliers */
+.events{display:grid;gap:12px}
+.event{display:flex;gap:18px;align-items:center;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit}
+.event .d{flex:0 0 74px;height:74px;border-radius:16px;display:grid;place-items:center;text-align:center;background:var(--blush);font:400 .82rem/1.2 var(--display);color:var(--ink)}
+.event b{display:block;font:400 1.25rem var(--display);color:var(--ink)}
+.event span{font-size:.9rem;color:var(--muted)}
+
+/* Lettre */
+.letter{margin-top:72px;background:linear-gradient(135deg,#fde6c8,#f1ddd2 60%,#e4e6f3);padding:60px 0}
+.letter .wrap{display:grid;gap:18px;align-items:center}
+@media(min-width:820px){.letter .wrap{grid-template-columns:1.3fr 1fr}}
+.letter h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400}
+.letter p{margin:10px 0 0;color:var(--muted)}
+
+/* Pages intérieures */
+.page{padding:40px 0 20px}
+.page-head{padding:44px 0 30px;background:var(--sand)}
+.page-head h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:400}
+.page-head p{margin:12px 0 0;max-width:36em;color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;color:var(--ink)}
+article.read{max-width:720px;margin:0 auto}
+article.read h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:400;margin:12px 0 10px}
+article.read .sub{font:italic 400 1.2rem var(--display);color:var(--sun);margin:0 0 16px}
+article.read .verse{margin:22px 0;padding:30px 26px;border-radius:var(--radius);background:linear-gradient(160deg,#fff7ec,#fde6c8);text-align:center}
+article.read .verse blockquote{margin:0;font:italic 400 clamp(1.25rem,3.4vw,1.6rem)/1.45 var(--display);color:var(--ink)}
+article.read .verse p{margin:12px 0 0;font-weight:700;color:var(--sun)}
+article.read h2{font-size:1.5rem;font-weight:400;margin:30px 0 8px}
+article.read p{margin:0 0 14px}
+article.read .body{white-space:pre-line}
+.thought{border-left:3px solid var(--sun);padding:6px 0 6px 16px;font:italic 400 1.15rem/1.5 var(--display);color:var(--ink)}
+.prayer{padding:20px 22px;border-radius:18px;background:#fff;box-shadow:var(--shadow);font-style:italic}
+.facts{display:grid;gap:6px;margin:16px 0;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:26px auto 0}
+.pager a{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;font:400 1rem var(--display);color:var(--ink)}
+.pager a small{display:block;font:500 .78rem var(--sans);color:var(--muted)}
+.pager a.next{text-align:right}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button,.filters select{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 .9rem var(--sans);color:var(--ink);cursor:pointer;max-width:100%}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.month{margin:28px 0 8px;font-size:1.3rem;font-weight:400;text-transform:capitalize}
+.row{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row .d{flex:0 0 52px;text-align:center;font:400 1.6rem/1 var(--display);color:var(--sun)}
+.row .d small{display:block;margin-top:4px;font:700 .66rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row b{display:block;font:400 1.15rem/1.25 var(--display);color:var(--ink);margin-bottom:4px}
+form.propose{display:grid;gap:16px;max-width:720px;padding:26px 22px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+form.propose label{display:grid;gap:6px;font-weight:700;font-size:.92rem;color:var(--ink)}
+form.propose input,form.propose select,form.propose textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--cream);font:400 1rem var(--sans);color:var(--text)}
+form.propose textarea{min-height:180px;resize:vertical}
 form.propose .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
-form.propose .check input{width:22px;min-height:22px;margin-top:3px}
-.note{font-size:.85rem;color:var(--muted)}
-.ok{padding:16px;border-radius:16px;background:rgba(63,111,87,.12);color:#2c5a43}
+form.propose .check input{width:22px;min-height:22px;margin-top:2px}
+.note{font-size:.86rem;color:var(--muted)}
+.ok{max-width:720px;padding:20px;border-radius:18px;background:var(--sage);color:var(--sage-ink)}
+.empty{padding:30px 0;color:var(--muted)}
+
+/* Pied de page */
+footer.foot{margin-top:80px;background:var(--ink);color:#c9c9da;padding:56px 0 34px;font-size:.92rem}
+footer.foot .cols{display:grid;gap:30px}
+@media(min-width:820px){footer.foot .cols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer.foot b.brand{display:block;font:400 1.6rem var(--display);color:#fff;margin-bottom:8px}
+footer.foot h3{font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sun-soft);margin:0 0 12px}
+footer.foot a{display:block;padding:4px 0;text-decoration:none;color:#ecebf4}
+footer.foot a:hover{color:#fff}
+footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;color:#9a9bb3}
 </style>
 </head>
 <body>
-<header class="site wrap">
-  <a class="brand" href="#/"><b>Avel &amp; Lumière</b><small>Le blog</small></a>
-  <nav class="menu" aria-label="Menu du blog">
-    <a href="#/" data-nav="accueil">Accueil</a>
-    <a href="#/meditations" data-nav="meditations">Méditations</a>
-    <a href="#/rubrique/livres" data-nav="livres">Livres</a>
-    <a href="#/rubrique/bien-etre" data-nav="bien-etre">Bien-être</a>
-    <a href="#/rubrique/ateliers" data-nav="ateliers">Ateliers</a>
-    <a href="#/rubrique/poesie" data-nav="poesie">Poésie</a>
-    <a href="#/rubrique/talents" data-nav="talents">Talents</a>
-    <a href="#/rubrique/boutique" data-nav="boutique">Boutique</a>
-    <a href="#/qui-sommes-nous" data-nav="qui">Qui sommes-nous</a>
-  </nav>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#/" aria-label="Avel &amp; Lumière, accueil"><i aria-hidden="true"></i><b>Avel &amp; Lumière</b></a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="#/meditations" data-nav="meditations">Méditations</a>
+      <a href="#/rubrique/bien-etre" data-nav="bien-etre">Bien-être</a>
+      <a href="#/rubrique/livres" data-nav="livres">Livres</a>
+      <a href="#/rubrique/ateliers" data-nav="ateliers">Ateliers</a>
+      <a href="#/rubrique/poesie" data-nav="poesie">Poésie</a>
+      <a href="#/rubrique/talents" data-nav="talents">Talents</a>
+      <a href="#/qui-sommes-nous" data-nav="qui">À propos</a>
+    </nav>
+    <a class="btn sun" href="#/rubrique/boutique">Boutique</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer"><span></span><b class="sr">Menu</b></button>
+  </div>
+  <div class="drawer wrap" id="drawer">
+    <a href="#/meditations">Méditations</a>
+    <a href="#/rubrique/bien-etre">Santé et bien-être</a>
+    <a href="#/rubrique/livres">Livres</a>
+    <a href="#/rubrique/ateliers">Ateliers</a>
+    <a href="#/rubrique/poesie">Poésie et partages</a>
+    <a href="#/rubrique/talents">Vos talents</a>
+    <a href="#/rubrique/boutique">Boutique</a>
+    <a href="#/proposer">Proposer un article</a>
+    <a href="#/qui-sommes-nous">À propos</a>
+  </div>
 </header>
-<main class="wrap" id="app" tabindex="-1"><p class="empty">Chargement des méditations…</p></main>
-<footer class="site wrap">
-  <p>Un verset, une méditation, une pensée et une prière chaque jour.</p>
-  <p><a href="../parole-et-lumiere/">La Source du Matin – Parole et Prière</a> · <a href="../ma-course-spirituelle/">Ma course spirituelle</a></p>
-  <p><a href="https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47" target="_blank" rel="noopener">Recevoir chaque matin sur WhatsApp</a></p>
-  <p>Proposé par Avel &amp; Lumière</p>
+<main id="app" tabindex="-1"><div class="wrap empty">Chargement…</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><b class="brand">Avel &amp; Lumière</b><p>Foi, bien-être, créations et talents : un lieu vivant pour faire entrer la lumière dans le quotidien.</p>
+        <a class="btn sun" style="display:inline-flex;margin-top:8px" href="#/proposer">Proposer un article</a></div>
+      <div><h3>Explorer</h3><a href="#/meditations">Méditations</a><a href="#/rubrique/bien-etre">Santé et bien-être</a><a href="#/rubrique/livres">Livres</a><a href="#/rubrique/ateliers">Ateliers</a><a href="#/rubrique/poesie">Poésie et partages</a><a href="#/rubrique/talents">Vos talents</a></div>
+      <div><h3>Boutique</h3><a href="#/rubrique/boutique">La collection Lumière</a><a href="#/rubrique/livres">Nos livres</a></div>
+      <div><h3>Nos applications</h3><a href="../parole-et-lumiere/">La Source du Matin – Parole et Prière</a><a href="../ma-course-spirituelle/">Ma course spirituelle</a><a href="https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47" target="_blank" rel="noopener">Chaîne WhatsApp</a></div>
+    </div>
+    <p class="legal">© 2026 Avel &amp; Lumière · <a style="display:inline" href="../confidentialite/">Confidentialité</a></p>
+  </div>
 </footer>
 <script>
 (() => {
@@ -154,177 +276,190 @@ form.propose .check input{width:22px;min-height:22px;margin-top:3px}
     course: { name: "Ma course spirituelle", short: "Ma course spirituelle", app: "../ma-course-spirituelle/" }
   };
   const SITE = "https://avel-lumiere.github.io/blog/";
+  const WHATSAPP = "https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47";
   const app = document.getElementById("app");
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const paras = s => String(s || "").split(/\n+/).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join("");
-  const day = (d, opts) => new Intl.DateTimeFormat("fr-FR", opts).format(new Date(d + "T12:00:00"));
+  const day = (d, o) => new Intl.DateTimeFormat("fr-FR", o).format(new Date(d + "T12:00:00"));
   const longDate = d => day(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const key = ref => ref.replace(/\(.*?\)/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/^psaumes\b/, "psaume").replace(/^i corinthiens/, "1 corinthiens").replace(/[^a-z0-9:,-]/g, "");
-  const excerpt = s => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > 150 ? t.slice(0, 150).replace(/\s\S*$/, "").replace(/[\s.,;:!?…]+$/, "") + "…" : t; };
+  const excerpt = (s, n = 140) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, "").replace(/[\s.,;:!?…]+$/, "") + "…" : t; };
   const titleOf = a => a.title || a.ref;
 
-  let articles = [];
-  let site = { rubriques: [], contenus: [] };
+  let articles = [], site = { rubriques: [], contenus: [] }, filter = { serie: "", theme: "" };
+  const rub = id => site.rubriques.find(r => r.id === id) || { id, nom: id, icone: "", texte: "" };
+  const items = id => site.contenus.filter(c => c.rubrique === id).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const tee = (fill, ink, accent) => `<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M62 14 30 28 6 62l28 16 10-14v104h112V64l10 14 28-16-24-34-32-14c-4 14-20 22-38 22S66 28 62 14Z" fill="${fill}" stroke="${ink}" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="86" r="17" fill="${accent}"/><path d="M74 103h52" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/><text x="100" y="126" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" fill="${ink}">Avel &amp; Lumière</text></svg>`;
+  const tote = `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 60c0-26 60-26 60 0" fill="none" stroke="#1d2140" stroke-opacity=".5" stroke-width="5"/><rect x="40" y="60" width="120" height="124" rx="6" fill="#efe4d2" stroke="#1d2140" stroke-opacity=".2" stroke-width="2"/><circle cx="100" cy="112" r="16" fill="#d9823b"/><text x="100" y="152" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" fill="#1d2140">Avel &amp; Lumière</text></svg>`;
+  const PRODUCT_LOOK = {
+    "t-shirt-avel-lumiere": { bg: "#ffffff", art: tee("#fbf7f1", "#1d2140", "#d9823b") },
+    "t-shirt-avel-lumiere-nuit": { bg: "#e4e6f3", art: tee("#1d2140", "#f6efe6", "#f6c88f") },
+    "tote-bag-avel-lumiere": { bg: "#f1ddd2", art: tote }
+  };
 
   async function load() {
     try { site = await (await fetch("contenus.json", { cache: "no-cache" })).json(); } catch {}
     let base = { themes: {}, articles: [] };
     try { base = await (await fetch("articles.json", { cache: "no-cache" })).json(); } catch {}
     const map = new Map(base.articles.map(a => [a.id, a]));
-    // Méditations publiées chaque jour pour les applications (flux du blog).
     try {
       const feed = await (await fetch("../versets-du-blog.json", { cache: "no-cache" })).json();
-      for (const entry of feed.entries || []) {
-        for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
-          const p = entry[field]; if (!p) continue;
-          const id = `${entry.date}-${serie}`;
-          map.set(id, {
-            id, date: entry.date, serie, title: p.title, ref: p.reference, version: p.translation,
-            verse: p.verse, meditation: p.meditation, thought: p.thought, prayer: p.prayer,
-            theme: (base.themes || {})[key(p.reference)] || map.get(id)?.theme || ""
-          });
-        }
+      for (const entry of feed.entries || []) for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
+        const p = entry[field]; if (!p) continue;
+        const id = `${entry.date}-${serie}`;
+        map.set(id, { id, date: entry.date, serie, title: p.title, ref: p.reference, version: p.translation, verse: p.verse,
+          meditation: p.meditation, thought: p.thought, prayer: p.prayer, theme: (base.themes || {})[key(p.reference)] || map.get(id)?.theme || "" });
       }
     } catch {}
-    articles = [...map.values()].filter(a => a.date <= today)
-      .sort((a, b) => b.date.localeCompare(a.date) || a.serie.localeCompare(b.serie));
+    articles = [...map.values()].filter(a => a.date <= today).sort((a, b) => b.date.localeCompare(a.date) || a.serie.localeCompare(b.serie));
     render();
   }
 
-  function card(a, withExcerpt = true) {
-    return `<a class="card" href="#/article/${a.id}">
-      <div class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].short)}</span><time datetime="${a.date}">${esc(longDate(a.date))}</time></div>
-      <h3>${esc(titleOf(a))}</h3>
-      <p class="ref">${esc(a.ref)}</p>
-      ${withExcerpt ? `<p class="excerpt">${esc(excerpt(a.meditation))}</p>` : ""}
-    </a>`;
-  }
-
-  const rub = id => site.rubriques.find(r => r.id === id) || { id, nom: id, icone: "", texte: "" };
-  const items = id => site.contenus.filter(c => c.rubrique === id).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  const TSHIRT = `<svg viewBox="0 0 200 170" role="img" aria-label="T-shirt Avel &amp; Lumière"><path d="M62 12 30 26 6 60l28 16 10-14v100h112V62l10 14 28-16-24-34-32-14c-4 14-20 22-38 22S66 26 62 12Z" fill="#fffaf0" stroke="#2e3a6e" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="86" r="18" fill="#f3c27a"/><path d="M70 104h60" stroke="#c9893b" stroke-width="3" stroke-linecap="round"/><text x="100" y="128" text-anchor="middle" font-family="Lora,serif" font-size="14" font-weight="600" fill="#2e3a6e">Avel &amp; Lumière</text></svg>`;
-
-  function postCard(c) {
+  // ——— Éléments réutilisables
+  function postCard(c, big = false) {
     const r = rub(c.rubrique);
-    return `<a class="card" href="#/contenu/${c.id}">
-      <div class="meta"><span class="tag">${esc(r.icone)} ${esc(r.nom)}</span>${c.exemple ? '<span class="ex">Exemple</span>' : ""}${c.etiquette ? `<span class="ex">${esc(c.etiquette)}</span>` : ""}</div>
-      ${c.visuel === "tshirt" ? `<div class="product">${TSHIRT}</div>` : ""}
-      <h3>${esc(c.titre)}</h3>
-      ${c.sous_titre ? `<p class="ref">${esc(c.sous_titre)}</p>` : ""}
-      <p class="excerpt">${esc(c.auteur ? c.auteur + " · " : "")}${esc(excerpt(c.texte))}</p>
-      ${c.prix ? `<p class="price">${esc(c.prix)}</p>` : ""}
-    </a>`;
+    return `<a class="post${big ? " big" : ""}" href="#/contenu/${c.id}">
+      <div class="cover cv-${c.rubrique}">${c.rubrique === "poesie" || c.rubrique === "livres" ? esc(c.titre) : ""}</div>
+      <div class="body"><div class="chips"><span class="chip">${esc(r.nom)}</span>${c.exemple ? '<span class="chip ex">Exemple</span>' : ""}${c.etiquette ? `<span class="chip ex">${esc(c.etiquette)}</span>` : ""}</div>
+      <h3>${esc(c.titre)}</h3><p>${esc(c.auteur ? c.auteur + " · " : "")}${esc(excerpt(c.texte))}</p></div></a>`;
+  }
+  function medCard(a) {
+    return `<a class="post" href="#/article/${a.id}">
+      <div class="cover cv-meditations">« ${esc(excerpt(a.verse, 90))} »</div>
+      <div class="body"><div class="chips"><span class="chip ${a.serie}">${esc(SERIES[a.serie].short)}</span><span>${esc(longDate(a.date))}</span></div>
+      <h3>${esc(titleOf(a))}</h3><p>${esc(a.ref)}</p></div></a>`;
+  }
+  function productCard(c) {
+    const look = PRODUCT_LOOK[c.id] || PRODUCT_LOOK["t-shirt-avel-lumiere"];
+    return `<a class="product" href="#/contenu/${c.id}"><div class="ph" style="background:${look.bg}">${c.exemple ? '<span class="chip ex">Bientôt</span>' : ""}${look.art}</div>
+      <b>${esc(c.titre)}</b><span>${esc(c.prix || "")}</span></a>`;
   }
 
+  // ——— Accueil
   function home() {
     const lastDate = articles[0]?.date;
-    const todays = articles.filter(a => a.date === lastDate);
-    const star = todays.find(a => a.serie === "matin") || todays[0];
-    const latest = site.contenus.filter(c => c.rubrique !== "boutique").slice(0, 4);
-    const shop = items("boutique")[0];
-    return `<h1 class="sr">Le blog Avel &amp; Lumière</h1>
-      ${star ? `<section class="hero" aria-labelledby="verset-jour">
-        <p class="kicker" id="verset-jour">${lastDate === today ? "Verset du jour" : "Dernier verset publié"}</p>
-        <p class="date">${esc(longDate(star.date))}</p>
-        <blockquote>« ${esc(star.verse)} »</blockquote>
-        <p class="ref">${esc(star.ref)}</p>
-        <a class="btn" href="#/article/${star.id}">Lire la méditation</a>
-      </section>` : ""}
-      <h2>Découvrir le blog</h2>
-      <div class="tiles">${site.rubriques.map(r => `<a class="tile" href="${r.id === "meditations" ? "#/meditations" : "#/rubrique/" + r.id}"><span class="i" aria-hidden="true">${esc(r.icone)}</span><b>${esc(r.nom)}</b><span>${esc(r.texte)}</span></a>`).join("")}</div>
-      <section class="invite" aria-labelledby="invite-titre">
-        <p class="kicker" style="color:#f3c27a">Ce blog est aussi le vôtre</p>
-        <h2 id="invite-titre">Vous avez un talent, un texte, un témoignage ?</h2>
-        <p>Article, poème, message spirituel, atelier, savoir-faire… Partagez-le avec la communauté Avel &amp; Lumière.</p>
-        <a class="btn" href="#/proposer">Proposer un article</a>
-      </section>
-      ${todays.length ? `<h2>Les méditations du jour</h2><div class="grid two">${todays.map(a => card(a)).join("")}</div>
-      <p class="more"><a class="btn light" href="#/meditations">Toutes les méditations</a></p>` : ""}
-      ${latest.length ? `<h2>À lire sur le blog</h2><div class="grid two">${latest.map(postCard).join("")}</div>` : ""}
-      ${shop ? `<h2>La boutique</h2><div class="shop">${postCard(shop)}<div class="card"><h3>Porter la lumière</h3><p class="excerpt">Les créations de la marque Avel &amp; Lumière soutiennent les actions de l’association.</p><p class="more"><a class="btn" href="#/rubrique/boutique">Voir la boutique</a></p></div></div>` : ""}
-      <h2>Nos applications</h2>
-      <div class="apps">
-        <a class="card" href="${SERIES.matin.app}"><b>🌿 La Source du Matin – Parole et Prière</b><span>Un moment de calme : verset, méditation et prière.</span></a>
-        <a class="card" href="${SERIES.course.app}"><b>🌅 Ma course spirituelle</b><span>Le verset du jour, sa méditation et sa prière, avec votre carnet personnel.</span></a>
-      </div>`;
+    const star = articles.find(a => a.date === lastDate && a.serie === "matin") || articles[0];
+    const univers = site.rubriques.map((r, i) => `<a class="uni ${r.id}" href="${r.id === "meditations" ? "#/meditations" : "#/rubrique/" + r.id}">
+      <span class="num">0${i + 1}</span><span class="ico" aria-hidden="true">${esc(r.icone)}</span><h3>${esc(r.nom)}</h3><p>${esc(r.texte)}</p></a>`).join("");
+    const reads = site.contenus.filter(c => !["boutique", "ateliers", "talents"].includes(c.rubrique));
+    const [first, ...others] = reads;
+    const products = items("boutique").slice(0, 3);
+    const events = items("ateliers").slice(0, 3);
+    const recentMeds = articles.slice(0, 3);
+    return `
+      <section class="hero"><div class="wrap">
+        <p class="eyebrow">Foi · Bien-être · Créations</p>
+        <h1>Faites entrer <em>la lumière</em> dans votre quotidien.</h1>
+        <p class="lead">Méditations, santé et bien-être, livres, ateliers, talents et la collection Avel &amp; Lumière : un lieu vivant, pour grandir et partager ensemble.</p>
+        <div class="cta"><a class="btn sun" href="#/rubrique/boutique">Découvrir la boutique</a><a class="btn ghost" href="#/proposer">Partager mon talent</a></div>
+      </div></section>
+      <div class="ticker" aria-hidden="true"><div>${Array(2).fill(site.rubriques.map(r => `<span>${esc(r.nom)}</span>`).join("")).join("")}</div></div>
+
+      ${star ? `<section class="block"><div class="wrap">
+        <div class="verse-day"><div class="pic" role="img" aria-label="Paysage au lever du jour"></div><div class="txt">
+          <p class="eyebrow">${lastDate === today ? "Le verset du jour" : "Dernier verset publié"} · ${esc(day(star.date, { day: "numeric", month: "long" }))}</p>
+          <blockquote>« ${esc(star.verse)} »</blockquote><p class="ref">${esc(star.ref)}</p>
+          <a class="btn" href="#/article/${star.id}">Lire la méditation</a></div></div>
+      </div></section>` : ""}
+
+      <section class="block"><div class="wrap">
+        <div class="head"><div><p class="eyebrow">Nos univers</p><h2>Un blog pour <em>nourrir</em> le corps, le cœur et l’esprit.</h2></div></div>
+        <div class="rail">${univers}</div>
+      </div></section>
+
+      ${first ? `<section class="block"><div class="wrap">
+        <div class="head"><div><p class="eyebrow">À la une</p><h2>Les dernières <em>inspirations</em></h2></div><a class="link" href="#/proposer">Proposer un article →</a></div>
+        <div class="mag">${postCard(first, true)}<div class="side">${others.slice(0, 2).map(c => postCard(c)).join("")}</div></div>
+      </div></section>` : ""}
+
+      ${products.length ? `<section class="shop"><div class="wrap">
+        <div class="head"><div><p class="eyebrow">La boutique</p><h2>La collection <em>Lumière</em></h2><p>Des créations douces et lumineuses, pour porter le message au quotidien et soutenir l’association.</p></div><a class="link" href="#/rubrique/boutique">Tout voir →</a></div>
+        <div class="products">${products.map(productCard).join("")}
+          <div class="shop-promo"><h3>Chaque achat soutient Avel &amp; Lumière.</h3><p>Paiement sécurisé avec HelloAsso.</p><a class="btn sun" href="#/rubrique/boutique">Voir la boutique</a></div></div>
+      </div></section>` : ""}
+
+      <section class="block"><div class="wrap">
+        <div class="community">
+          <p class="eyebrow" style="color:var(--sun-soft)">La communauté</p>
+          <h2>Votre talent mérite <em>la lumière</em>.</h2>
+          <p>Vous écrivez, chantez, peignez, cuisinez, soignez, animez des ateliers ? Partagez ce que vous aimez faire avec la communauté Avel &amp; Lumière.</p>
+          <div class="pills"><span>Articles</span><span>Poésie</span><span>Témoignages</span><span>Messages spirituels</span><span>Ateliers bien-être</span><span>Savoir-faire</span></div>
+          <a class="btn sun" href="#/proposer">Proposer mon contenu</a>
+        </div>
+      </div></section>
+
+      ${events.length ? `<section class="block"><div class="wrap">
+        <div class="head"><div><p class="eyebrow">Ateliers</p><h2>Se ressourcer <em>ensemble</em></h2></div><a class="link" href="#/rubrique/ateliers">Tous les ateliers →</a></div>
+        <div class="events">${events.map(e => `<a class="event" href="#/contenu/${e.id}"><span class="d">${esc(e.quand || "Bientôt")}</span><span><b>${esc(e.titre)}</b><span>${esc(e.lieu || "")}${e.exemple ? " · Exemple" : ""}</span></span></a>`).join("")}</div>
+      </div></section>` : ""}
+
+      ${recentMeds.length ? `<section class="block"><div class="wrap">
+        <div class="head"><div><p class="eyebrow">Méditations</p><h2>Un verset, une <em>prière</em>, chaque jour.</h2></div><a class="link" href="#/meditations">Toutes les méditations →</a></div>
+        <div class="grid3">${recentMeds.map(medCard).join("")}</div>
+      </div></section>` : ""}
+
+      <section class="letter"><div class="wrap">
+        <div><h2>Recevez la lumière chaque matin.</h2><p>Un verset, une méditation et une prière, directement sur WhatsApp. Gratuit.</p></div>
+        <div><a class="btn" href="${WHATSAPP}" target="_blank" rel="noopener">Rejoindre la chaîne WhatsApp</a></div>
+      </div></section>`;
   }
+
+  // ——— Pages
+  const pageHead = (eyebrow, title, text) => `<div class="page-head"><div class="wrap"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div></div>`;
 
   function rubrique(id) {
     const r = rub(id), list = items(id);
-    const invite = id === "boutique" ? "" : `<p class="more"><a class="btn" href="#/proposer?rubrique=${id}">${id === "talents" ? "Présenter mon talent" : "Proposer un article"}</a></p>`;
-    return `<h1>${esc(r.icone)} ${esc(r.nom)}</h1><p class="note">${esc(r.texte)}</p>
-      ${invite}
-      ${list.length ? `<div class="grid two">${list.map(postCard).join("")}</div>` : `<p class="empty">Les premiers contenus arrivent bientôt.</p>`}`;
+    const cta = id === "boutique" ? "" : `<p style="margin:0 0 24px"><a class="btn sun" href="#/proposer?rubrique=${id}">${id === "talents" ? "Présenter mon talent" : "Proposer un contenu"}</a></p>`;
+    const body = !list.length ? `<p class="empty">Les premiers contenus arrivent bientôt.</p>`
+      : id === "boutique" ? `<div class="products">${list.map(productCard).join("")}</div><p class="note" style="margin-top:18px">Paiement sécurisé avec HelloAsso. Chaque achat soutient l’association Avel &amp; Lumière.</p>`
+      : `<div class="grid3">${list.map(c => postCard(c)).join("")}</div>`;
+    return pageHead(esc(r.icone) + " Rubrique", esc(r.nom), esc(r.texte)) + `<div class="wrap page">${cta}${body}</div>`;
   }
 
   function contenu(id) {
     const c = site.contenus.find(x => x.id === id);
-    if (!c) return `<p class="empty">Ce contenu est introuvable.</p>`;
+    if (!c) return `<div class="wrap page"><p class="empty">Ce contenu est introuvable.</p></div>`;
     const r = rub(c.rubrique);
-    document.title = `${c.titre} — Le blog Avel & Lumière`;
+    document.title = `${c.titre} — Avel & Lumière`;
     const facts = [c.auteur && ["Par", c.auteur], c.quand && ["Quand", c.quand], c.lieu && ["Où", c.lieu], c.prix && ["Prix", c.prix]].filter(Boolean);
     const action = c.rubrique === "boutique"
-      ? (site.boutique ? `<a class="btn" href="${esc(site.boutique)}" target="_blank" rel="noopener">Acheter sur HelloAsso</a>` : `<span class="note">Achat en ligne bientôt disponible (HelloAsso).</span>`)
-      : c.rubrique === "ateliers" ? `<a class="btn" href="#/proposer?rubrique=ateliers">Je souhaite participer</a>` : `<button class="btn" id="share">Partager</button>`;
-    return `<a class="back" href="#/rubrique/${c.rubrique}">‹ ${esc(r.nom)}</a>
-      <article class="post">
-        <div class="meta"><span class="tag">${esc(r.icone)} ${esc(r.nom)}</span>${c.exemple ? '<span class="ex">Exemple à remplacer</span>' : ""}${c.etiquette ? `<span class="ex">${esc(c.etiquette)}</span>` : ""}</div>
-        <h1>${esc(c.titre)}</h1>
-        ${c.sous_titre ? `<p class="ref">${esc(c.sous_titre)}</p>` : ""}
-        ${c.visuel === "tshirt" ? `<div class="product">${TSHIRT}</div>` : ""}
+      ? (site.boutique ? `<a class="btn sun" href="${esc(site.boutique)}" target="_blank" rel="noopener">Acheter sur HelloAsso</a>` : `<span class="btn sun" aria-disabled="true" style="opacity:.6;cursor:default">Bientôt disponible</span>`)
+      : c.rubrique === "ateliers" ? `<a class="btn sun" href="#/proposer?rubrique=ateliers">Je souhaite participer</a>` : `<button class="btn" id="share">Partager</button>`;
+    const look = PRODUCT_LOOK[c.id];
+    return `<div class="wrap page"><a class="back" href="#/rubrique/${c.rubrique}">← ${esc(r.nom)}</a>
+      <article class="read">
+        <div class="chips"><span class="chip">${esc(r.nom)}</span>${c.exemple ? '<span class="chip ex">Exemple à remplacer</span>' : ""}${c.etiquette ? `<span class="chip ex">${esc(c.etiquette)}</span>` : ""}</div>
+        <h1>${esc(c.titre)}</h1>${c.sous_titre ? `<p class="sub">${esc(c.sous_titre)}</p>` : ""}
+        ${look ? `<div class="product"><div class="ph" style="background:${look.bg};max-width:420px">${look.art}</div></div>` : ""}
         ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<span><b>${k} :</b> ${esc(v)}</span>`).join("")}</div>` : ""}
         <p class="body">${esc(c.texte)}</p>
         <div class="actions">${action}</div>
-        <p class="sr" role="status" id="share-status"></p>
-      </article>`;
-  }
-
-  function proposer(pre) {
-    const opts = site.rubriques.filter(r => !["meditations", "boutique"].includes(r.id));
-    return `<h1>Proposer un article</h1>
-      <p>Article, poème, témoignage, message spirituel, atelier ou talent : tout le monde peut participer. Chaque proposition est lue avant d’être publiée.</p>
-      <form class="propose card" id="propose">
-        <label>Votre prénom ou pseudo<input name="prenom" required maxlength="60" autocomplete="given-name"></label>
-        <label>Votre e-mail (pour vous répondre, il ne sera pas publié)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
-        <label>Rubrique<select name="rubrique">${opts.map(r => `<option value="${r.id}" ${r.id === pre ? "selected" : ""}>${esc(r.icone)} ${esc(r.nom)}</option>`).join("")}</select></label>
-        <label>Titre<input name="titre" required maxlength="120"></label>
-        <label>Votre texte<textarea name="texte" required maxlength="8000"></textarea></label>
-        <label class="check"><input type="checkbox" name="accord" required><span>J’accepte que mon texte et mon prénom soient publiés sur le blog Avel &amp; Lumière après relecture.</span></label>
-        <button class="btn" type="submit">Envoyer ma proposition</button>
-        <p class="note">Pour ajouter des photos, vous pourrez les envoyer en réponse au message de confirmation.</p>
-      </form>`;
+      </article></div>`;
   }
 
   function article(id) {
     const a = articles.find(x => x.id === id);
-    if (!a) return `<p class="empty">Cette méditation est introuvable.</p><p class="more"><a class="btn light" href="#/meditations">Voir toutes les méditations</a></p>`;
-    const same = articles.filter(x => x.serie === a.serie);
-    const i = same.indexOf(a), older = same[i + 1], newer = same[i - 1];
-    document.title = `${titleOf(a)} — Le blog Avel & Lumière`;
-    return `<a class="back" href="#/meditations">‹ Toutes les méditations</a>
-      <article>
-        <div class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].name)}</span><time datetime="${a.date}">${esc(longDate(a.date))}</time></div>
-        <h1>${esc(titleOf(a))}</h1>
-        ${a.theme ? `<p class="theme">Thème : ${esc(a.theme)}</p>` : ""}
-        <div class="verse"><blockquote>« ${esc(a.verse)} »</blockquote><p class="ref">${esc(a.ref)}${a.version ? ` (${esc(a.version)})` : ""}</p></div>
-        <section><h2>🕊️ Méditer</h2>${paras(a.meditation)}</section>
-        ${a.thought ? `<section><h2>Pensée du jour</h2><p class="thought">${esc(a.thought)}</p></section>` : ""}
-        <section><h2>🙏 Prier</h2><div class="prayer">${paras(a.prayer)}</div></section>
-        <div class="actions">
-          <button class="btn" id="share">Partager</button>
-          <a class="btn light" href="${SERIES[a.serie].app}">Ouvrir l’application</a>
-        </div>
-        <p class="sr" role="status" id="share-status"></p>
+    if (!a) return `<div class="wrap page"><p class="empty">Cette méditation est introuvable.</p><a class="btn line" href="#/meditations">Toutes les méditations</a></div>`;
+    const same = articles.filter(x => x.serie === a.serie), i = same.indexOf(a), older = same[i + 1], newer = same[i - 1];
+    document.title = `${titleOf(a)} — Avel & Lumière`;
+    return `<div class="wrap page"><a class="back" href="#/meditations">← Toutes les méditations</a>
+      <article class="read">
+        <div class="chips"><span class="chip ${a.serie}">${esc(SERIES[a.serie].name)}</span><span>${esc(longDate(a.date))}</span></div>
+        <h1>${esc(titleOf(a))}</h1>${a.theme ? `<p class="sub">${esc(a.theme)}</p>` : ""}
+        <div class="verse"><blockquote>« ${esc(a.verse)} »</blockquote><p>${esc(a.ref)}${a.version ? ` (${esc(a.version)})` : ""}</p></div>
+        <h2>Méditer</h2>${paras(a.meditation)}
+        ${a.thought ? `<h2>Pensée du jour</h2><p class="thought">${esc(a.thought)}</p>` : ""}
+        <h2>Prier</h2><div class="prayer">${paras(a.prayer)}</div>
+        <div class="actions"><button class="btn" id="share">Partager</button><a class="btn line" href="${SERIES[a.serie].app}">Ouvrir l’application</a></div>
       </article>
       <nav class="pager" aria-label="Autres méditations">
-        ${older ? `<a href="#/article/${older.id}"><small>‹ Précédente</small>${esc(titleOf(older))}</a>` : "<span></span>"}
-        ${newer ? `<a class="next" href="#/article/${newer.id}"><small>Suivante ›</small>${esc(titleOf(newer))}</a>` : "<span></span>"}
-      </nav>`;
+        ${older ? `<a href="#/article/${older.id}"><small>← Précédente</small>${esc(titleOf(older))}</a>` : "<span></span>"}
+        ${newer ? `<a class="next" href="#/article/${newer.id}"><small>Suivante →</small>${esc(titleOf(newer))}</a>` : "<span></span>"}
+      </nav></div>`;
   }
 
-  let filter = { serie: "", theme: "" };
   function archives() {
     const themes = [...new Set(articles.map(a => a.theme).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
     const shown = articles.filter(a => (!filter.serie || a.serie === filter.serie) && (!filter.theme || a.theme === filter.theme));
@@ -333,58 +468,66 @@ form.propose .check input{width:22px;min-height:22px;margin-top:3px}
       const m = day(a.date, { month: "long", year: "numeric" });
       if (m !== month) { if (month) rows += "</div>"; month = m; rows += `<h2 class="month">${esc(m)}</h2><div>`; }
       rows += `<a class="row" href="#/article/${a.id}"><span class="d">${day(a.date, { day: "numeric" })}<small>${esc(day(a.date, { weekday: "short" }))}</small></span>
-        <span><b>${esc(titleOf(a))}</b><span class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].short)}</span>${esc(a.ref)}</span></span></a>`;
+        <span><b>${esc(titleOf(a))}</b><span class="chips"><span class="chip ${a.serie}">${esc(SERIES[a.serie].short)}</span>${esc(a.ref)}</span></span></a>`;
     }
     if (month) rows += "</div>";
-    return `<h1>🕊️ Méditations</h1>
+    return pageHead("🕊️ Rubrique", "Méditations", "Un verset, une méditation, une pensée et une prière chaque jour, publiés dans nos deux applications.") + `<div class="wrap page">
       <div class="filters" role="group" aria-label="Filtrer">
         <button data-serie="" aria-pressed="${!filter.serie}">Toutes</button>
         <button data-serie="matin" aria-pressed="${filter.serie === "matin"}">La Source du Matin</button>
         <button data-serie="course" aria-pressed="${filter.serie === "course"}">Ma course spirituelle</button>
         <label class="sr" for="theme">Thème</label>
         <select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${t === filter.theme ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
-      </div>
-      <p class="meta">${shown.length} méditation${shown.length > 1 ? "s" : ""}</p>
-      ${rows || `<p class="empty">Aucune méditation pour ce choix.</p>`}`;
+      </div><p class="note">${shown.length} méditation${shown.length > 1 ? "s" : ""}</p>${rows || `<p class="empty">Aucune méditation pour ce choix.</p>`}</div>`;
+  }
+
+  function proposer(pre) {
+    const opts = site.rubriques.filter(r => !["meditations", "boutique"].includes(r.id));
+    return pageHead("La communauté", "Partagez votre lumière", "Article, poème, témoignage, message spirituel, atelier ou talent : tout le monde peut participer. Chaque proposition est lue avec attention avant d’être publiée.") + `<div class="wrap page">
+      <form class="propose" id="propose">
+        <label>Votre prénom ou pseudo<input name="prenom" required maxlength="60" autocomplete="given-name"></label>
+        <label>Votre e-mail (pour vous répondre, il ne sera pas publié)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Rubrique<select name="rubrique">${opts.map(r => `<option value="${r.id}" ${r.id === pre ? "selected" : ""}>${esc(r.nom)}</option>`).join("")}</select></label>
+        <label>Titre<input name="titre" required maxlength="120"></label>
+        <label>Votre texte<textarea name="texte" required maxlength="8000"></textarea></label>
+        <label class="check"><input type="checkbox" name="accord" required><span>J’accepte que mon texte et mon prénom soient publiés sur le blog Avel &amp; Lumière après relecture.</span></label>
+        <button class="btn sun" type="submit">Envoyer ma proposition</button>
+        <p class="note">Vous pourrez envoyer vos photos en réponse au message de confirmation.</p>
+      </form></div>`;
   }
 
   function about() {
-    return `<h1>Qui sommes-nous</h1>
-      <div class="card">
-        <p><b>Avel &amp; Lumière</b> partage chaque jour la Parole de Dieu : un verset de la Bible, une méditation, une pensée pour la journée et une prière.</p>
-        <p>Ce blog rassemble toutes les méditations publiées dans nos deux applications gratuites :</p>
-        <p><b>La Source du Matin – Parole et Prière</b>, pour commencer la journée par un moment de calme avec Dieu ;<br>
-        <b>Ma course spirituelle</b>, pour avancer pas à pas dans la foi, avec un carnet personnel.</p>
-        <p>Les versets sont cités dans la Bible Louis Segond 1910, sauf mention contraire.</p>
-        <p>« Courons avec persévérance dans la carrière qui nous est ouverte. » <span class="ref">Hébreux 12:1</span></p>
-      </div>
-      <p class="more"><a class="btn" href="https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47" target="_blank" rel="noopener">Recevoir la méditation chaque matin</a></p>`;
+    return pageHead("À propos", "Avel &amp; Lumière", "Faire entrer la lumière dans le quotidien.") + `<div class="wrap page"><article class="read">
+      <p><b>Avel &amp; Lumière</b> est un lieu vivant où se rencontrent la foi, le bien-être, la création et le partage.</p>
+      <p>Chaque jour, nous partageons un verset de la Bible, une méditation, une pensée et une prière. Mais ce blog est aussi ouvert à tous ceux qui veulent partager un article, un poème, un témoignage, un atelier ou un talent.</p>
+      <p>Avec la collection Avel &amp; Lumière, chacun peut porter le message au quotidien et soutenir les actions de l’association.</p>
+      <div class="verse"><blockquote>« Courons avec persévérance dans la carrière qui nous est ouverte. »</blockquote><p>Hébreux 12:1</p></div>
+      <div class="actions"><a class="btn sun" href="#/proposer">Proposer un contenu</a><a class="btn line" href="${WHATSAPP}" target="_blank" rel="noopener">Rejoindre la chaîne WhatsApp</a></div>
+    </article></div>`;
   }
 
+  // ——— Routeur
   function render() {
     const [hash, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
     let page = "accueil", html;
-    document.title = "Le blog Avel & Lumière";
+    document.title = "Avel & Lumière — Foi, bien-être et créations";
     if (hash.startsWith("article/")) { page = "meditations"; html = article(decodeURIComponent(hash.slice(8))); }
     else if (hash === "meditations") { page = "meditations"; html = archives(); }
     else if (hash.startsWith("rubrique/")) { page = hash.slice(9); html = rubrique(page); }
-    else if (hash.startsWith("contenu/")) { const c = site.contenus.find(x => x.id === hash.slice(8)); page = c?.rubrique || ""; html = contenu(hash.slice(8)); }
+    else if (hash.startsWith("contenu/")) { const id = hash.slice(8); page = site.contenus.find(x => x.id === id)?.rubrique || ""; html = contenu(id); }
     else if (hash === "proposer") { page = ""; html = proposer(new URLSearchParams(query).get("rubrique") || ""); }
     else if (hash === "qui-sommes-nous") { page = "qui"; html = about(); }
     else html = home();
     app.innerHTML = html;
-    document.querySelectorAll("[data-nav]").forEach(a => {
-      if (a.dataset.nav === page) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "center" }); }
-      else a.removeAttribute("aria-current");
-    });
+    document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    drawer.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
     app.querySelectorAll("[data-serie]").forEach(b => b.onclick = () => { filter.serie = b.dataset.serie; render(); });
     const sel = app.querySelector("#theme"); if (sel) sel.onchange = () => { filter.theme = sel.value; render(); };
     const share = app.querySelector("#share");
     if (share) share.onclick = async () => {
       const url = SITE + location.hash;
       if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-      try { await navigator.clipboard.writeText(url); share.textContent = "Lien copié !"; }
-      catch { location.href = "https://wa.me/?text=" + encodeURIComponent(url); }
+      try { await navigator.clipboard.writeText(url); share.textContent = "Lien copié !"; } catch { location.href = "https://wa.me/?text=" + encodeURIComponent(url); }
     };
     const form = app.querySelector("#propose");
     if (form) form.onsubmit = e => {
@@ -396,6 +539,8 @@ form.propose .check input{width:22px;min-height:22px;margin-top:3px}
     };
   }
 
+  const burger = document.getElementById("burger"), drawer = document.getElementById("drawer");
+  burger.onclick = () => { const open = drawer.classList.toggle("open"); burger.setAttribute("aria-expanded", String(open)); };
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   load();
 })();
