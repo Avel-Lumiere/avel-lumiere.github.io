@@ -92,6 +92,37 @@ article p{margin:0 0 .8rem}
 footer.site{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;font-size:.88rem;color:var(--muted)}
 footer.site a{font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+nav.menu{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:14px -18px 6px;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{flex:0 0 auto;white-space:nowrap}
+@media(min-width:900px){nav.menu{justify-content:center;flex-wrap:wrap;margin-inline:0;-webkit-mask-image:none}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;gap:2px;min-height:108px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.tile .i{font-size:1.5rem}
+.tile b{font:600 1.02rem/1.25 "Lora",serif;color:var(--ink)}
+.tile span{font-size:.82rem;color:var(--muted);line-height:1.35}
+.invite{margin-top:26px;padding:24px 20px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#2e3a6e,#4b4f8f);color:#fff;box-shadow:0 18px 40px -22px rgba(46,58,110,.6)}
+.invite h2{color:#fff;margin:.2rem 0 .4rem}
+.invite p{margin:0 0 1rem;color:#e9e8f6}
+.invite .btn{background:#f3c27a;color:#2e3a6e}
+.ex{display:inline-block;padding:2px 9px;border-radius:999px;background:#fde9c8;color:#8a5a1c;font-size:.72rem;font-weight:700}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(46,58,110,.08);color:var(--ink);font-size:.72rem;font-weight:700}
+.post p.body{white-space:pre-line}
+.facts{display:grid;gap:6px;margin:12px 0;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.65)}
+.shop{display:grid;gap:14px}
+@media(min-width:620px){.shop{grid-template-columns:1fr 1fr}}
+.product svg{display:block;width:100%;max-width:240px;margin:0 auto 6px}
+.price{font-weight:700;color:var(--gold-dark)}
+form.propose{display:grid;gap:14px}
+form.propose label{display:grid;gap:4px;font-weight:700;font-size:.92rem;color:var(--ink)}
+form.propose input,form.propose select,form.propose textarea{width:100%;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:400;color:var(--text)}
+form.propose textarea{min-height:170px;resize:vertical}
+form.propose .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+form.propose .check input{width:22px;min-height:22px;margin-top:3px}
+.note{font-size:.85rem;color:var(--muted)}
+.ok{padding:16px;border-radius:16px;background:rgba(63,111,87,.12);color:#2c5a43}
 </style>
 </head>
 <body>
@@ -99,7 +130,13 @@ footer.site a{font-weight:700}
   <a class="brand" href="#/"><b>Avel &amp; Lumière</b><small>Le blog</small></a>
   <nav class="menu" aria-label="Menu du blog">
     <a href="#/" data-nav="accueil">Accueil</a>
-    <a href="#/archives" data-nav="archives">Archives</a>
+    <a href="#/meditations" data-nav="meditations">Méditations</a>
+    <a href="#/rubrique/livres" data-nav="livres">Livres</a>
+    <a href="#/rubrique/bien-etre" data-nav="bien-etre">Bien-être</a>
+    <a href="#/rubrique/ateliers" data-nav="ateliers">Ateliers</a>
+    <a href="#/rubrique/poesie" data-nav="poesie">Poésie</a>
+    <a href="#/rubrique/talents" data-nav="talents">Talents</a>
+    <a href="#/rubrique/boutique" data-nav="boutique">Boutique</a>
     <a href="#/qui-sommes-nous" data-nav="qui">Qui sommes-nous</a>
   </nav>
 </header>
@@ -129,8 +166,10 @@ footer.site a{font-weight:700}
   const titleOf = a => a.title || a.ref;
 
   let articles = [];
+  let site = { rubriques: [], contenus: [] };
 
   async function load() {
+    try { site = await (await fetch("contenus.json", { cache: "no-cache" })).json(); } catch {}
     let base = { themes: {}, articles: [] };
     try { base = await (await fetch("articles.json", { cache: "no-cache" })).json(); } catch {}
     const map = new Map(base.articles.map(a => [a.id, a]));
@@ -163,24 +202,48 @@ footer.site a{font-weight:700}
     </a>`;
   }
 
+  const rub = id => site.rubriques.find(r => r.id === id) || { id, nom: id, icone: "", texte: "" };
+  const items = id => site.contenus.filter(c => c.rubrique === id).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const TSHIRT = `<svg viewBox="0 0 200 170" role="img" aria-label="T-shirt Avel &amp; Lumière"><path d="M62 12 30 26 6 60l28 16 10-14v100h112V62l10 14 28-16-24-34-32-14c-4 14-20 22-38 22S66 26 62 12Z" fill="#fffaf0" stroke="#2e3a6e" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="86" r="18" fill="#f3c27a"/><path d="M70 104h60" stroke="#c9893b" stroke-width="3" stroke-linecap="round"/><text x="100" y="128" text-anchor="middle" font-family="Lora,serif" font-size="14" font-weight="600" fill="#2e3a6e">Avel &amp; Lumière</text></svg>`;
+
+  function postCard(c) {
+    const r = rub(c.rubrique);
+    return `<a class="card" href="#/contenu/${c.id}">
+      <div class="meta"><span class="tag">${esc(r.icone)} ${esc(r.nom)}</span>${c.exemple ? '<span class="ex">Exemple</span>' : ""}${c.etiquette ? `<span class="ex">${esc(c.etiquette)}</span>` : ""}</div>
+      ${c.visuel === "tshirt" ? `<div class="product">${TSHIRT}</div>` : ""}
+      <h3>${esc(c.titre)}</h3>
+      ${c.sous_titre ? `<p class="ref">${esc(c.sous_titre)}</p>` : ""}
+      <p class="excerpt">${esc(c.auteur ? c.auteur + " · " : "")}${esc(excerpt(c.texte))}</p>
+      ${c.prix ? `<p class="price">${esc(c.prix)}</p>` : ""}
+    </a>`;
+  }
+
   function home() {
-    if (!articles.length) return `<p class="empty">Les premières méditations arrivent bientôt.</p>`;
-    const lastDate = articles[0].date;
+    const lastDate = articles[0]?.date;
     const todays = articles.filter(a => a.date === lastDate);
     const star = todays.find(a => a.serie === "matin") || todays[0];
-    const recent = articles.filter(a => a.date !== lastDate).slice(0, 6);
+    const latest = site.contenus.filter(c => c.rubrique !== "boutique").slice(0, 4);
+    const shop = items("boutique")[0];
     return `<h1 class="sr">Le blog Avel &amp; Lumière</h1>
-      <section class="hero" aria-labelledby="verset-jour">
+      ${star ? `<section class="hero" aria-labelledby="verset-jour">
         <p class="kicker" id="verset-jour">${lastDate === today ? "Verset du jour" : "Dernier verset publié"}</p>
         <p class="date">${esc(longDate(star.date))}</p>
         <blockquote>« ${esc(star.verse)} »</blockquote>
         <p class="ref">${esc(star.ref)}</p>
         <a class="btn" href="#/article/${star.id}">Lire la méditation</a>
+      </section>` : ""}
+      <h2>Découvrir le blog</h2>
+      <div class="tiles">${site.rubriques.map(r => `<a class="tile" href="${r.id === "meditations" ? "#/meditations" : "#/rubrique/" + r.id}"><span class="i" aria-hidden="true">${esc(r.icone)}</span><b>${esc(r.nom)}</b><span>${esc(r.texte)}</span></a>`).join("")}</div>
+      <section class="invite" aria-labelledby="invite-titre">
+        <p class="kicker" style="color:#f3c27a">Ce blog est aussi le vôtre</p>
+        <h2 id="invite-titre">Vous avez un talent, un texte, un témoignage ?</h2>
+        <p>Article, poème, message spirituel, atelier, savoir-faire… Partagez-le avec la communauté Avel &amp; Lumière.</p>
+        <a class="btn" href="#/proposer">Proposer un article</a>
       </section>
-      <h2>Les méditations du jour</h2>
-      <div class="grid two">${todays.map(a => card(a)).join("")}</div>
-      ${recent.length ? `<h2>Articles récents</h2><ul class="list">${recent.map(a => `<li>${card(a)}</li>`).join("")}</ul>
-      <p class="more"><a class="btn light" href="#/archives">Voir toutes les méditations</a></p>` : ""}
+      ${todays.length ? `<h2>Les méditations du jour</h2><div class="grid two">${todays.map(a => card(a)).join("")}</div>
+      <p class="more"><a class="btn light" href="#/meditations">Toutes les méditations</a></p>` : ""}
+      ${latest.length ? `<h2>À lire sur le blog</h2><div class="grid two">${latest.map(postCard).join("")}</div>` : ""}
+      ${shop ? `<h2>La boutique</h2><div class="shop">${postCard(shop)}<div class="card"><h3>Porter la lumière</h3><p class="excerpt">Les créations de la marque Avel &amp; Lumière soutiennent les actions de l’association.</p><p class="more"><a class="btn" href="#/rubrique/boutique">Voir la boutique</a></p></div></div>` : ""}
       <h2>Nos applications</h2>
       <div class="apps">
         <a class="card" href="${SERIES.matin.app}"><b>🌿 La Source du Matin – Parole et Prière</b><span>Un moment de calme : verset, méditation et prière.</span></a>
@@ -188,13 +251,59 @@ footer.site a{font-weight:700}
       </div>`;
   }
 
+  function rubrique(id) {
+    const r = rub(id), list = items(id);
+    const invite = id === "boutique" ? "" : `<p class="more"><a class="btn" href="#/proposer?rubrique=${id}">${id === "talents" ? "Présenter mon talent" : "Proposer un article"}</a></p>`;
+    return `<h1>${esc(r.icone)} ${esc(r.nom)}</h1><p class="note">${esc(r.texte)}</p>
+      ${invite}
+      ${list.length ? `<div class="grid two">${list.map(postCard).join("")}</div>` : `<p class="empty">Les premiers contenus arrivent bientôt.</p>`}`;
+  }
+
+  function contenu(id) {
+    const c = site.contenus.find(x => x.id === id);
+    if (!c) return `<p class="empty">Ce contenu est introuvable.</p>`;
+    const r = rub(c.rubrique);
+    document.title = `${c.titre} — Le blog Avel & Lumière`;
+    const facts = [c.auteur && ["Par", c.auteur], c.quand && ["Quand", c.quand], c.lieu && ["Où", c.lieu], c.prix && ["Prix", c.prix]].filter(Boolean);
+    const action = c.rubrique === "boutique"
+      ? (site.boutique ? `<a class="btn" href="${esc(site.boutique)}" target="_blank" rel="noopener">Acheter sur HelloAsso</a>` : `<span class="note">Achat en ligne bientôt disponible (HelloAsso).</span>`)
+      : c.rubrique === "ateliers" ? `<a class="btn" href="#/proposer?rubrique=ateliers">Je souhaite participer</a>` : `<button class="btn" id="share">Partager</button>`;
+    return `<a class="back" href="#/rubrique/${c.rubrique}">‹ ${esc(r.nom)}</a>
+      <article class="post">
+        <div class="meta"><span class="tag">${esc(r.icone)} ${esc(r.nom)}</span>${c.exemple ? '<span class="ex">Exemple à remplacer</span>' : ""}${c.etiquette ? `<span class="ex">${esc(c.etiquette)}</span>` : ""}</div>
+        <h1>${esc(c.titre)}</h1>
+        ${c.sous_titre ? `<p class="ref">${esc(c.sous_titre)}</p>` : ""}
+        ${c.visuel === "tshirt" ? `<div class="product">${TSHIRT}</div>` : ""}
+        ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<span><b>${k} :</b> ${esc(v)}</span>`).join("")}</div>` : ""}
+        <p class="body">${esc(c.texte)}</p>
+        <div class="actions">${action}</div>
+        <p class="sr" role="status" id="share-status"></p>
+      </article>`;
+  }
+
+  function proposer(pre) {
+    const opts = site.rubriques.filter(r => !["meditations", "boutique"].includes(r.id));
+    return `<h1>Proposer un article</h1>
+      <p>Article, poème, témoignage, message spirituel, atelier ou talent : tout le monde peut participer. Chaque proposition est lue avant d’être publiée.</p>
+      <form class="propose card" id="propose">
+        <label>Votre prénom ou pseudo<input name="prenom" required maxlength="60" autocomplete="given-name"></label>
+        <label>Votre e-mail (pour vous répondre, il ne sera pas publié)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Rubrique<select name="rubrique">${opts.map(r => `<option value="${r.id}" ${r.id === pre ? "selected" : ""}>${esc(r.icone)} ${esc(r.nom)}</option>`).join("")}</select></label>
+        <label>Titre<input name="titre" required maxlength="120"></label>
+        <label>Votre texte<textarea name="texte" required maxlength="8000"></textarea></label>
+        <label class="check"><input type="checkbox" name="accord" required><span>J’accepte que mon texte et mon prénom soient publiés sur le blog Avel &amp; Lumière après relecture.</span></label>
+        <button class="btn" type="submit">Envoyer ma proposition</button>
+        <p class="note">Pour ajouter des photos, vous pourrez les envoyer en réponse au message de confirmation.</p>
+      </form>`;
+  }
+
   function article(id) {
     const a = articles.find(x => x.id === id);
-    if (!a) return `<p class="empty">Cette méditation est introuvable.</p><p class="more"><a class="btn light" href="#/archives">Voir toutes les méditations</a></p>`;
+    if (!a) return `<p class="empty">Cette méditation est introuvable.</p><p class="more"><a class="btn light" href="#/meditations">Voir toutes les méditations</a></p>`;
     const same = articles.filter(x => x.serie === a.serie);
     const i = same.indexOf(a), older = same[i + 1], newer = same[i - 1];
     document.title = `${titleOf(a)} — Le blog Avel & Lumière`;
-    return `<a class="back" href="#/archives">‹ Toutes les méditations</a>
+    return `<a class="back" href="#/meditations">‹ Toutes les méditations</a>
       <article>
         <div class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].name)}</span><time datetime="${a.date}">${esc(longDate(a.date))}</time></div>
         <h1>${esc(titleOf(a))}</h1>
@@ -227,7 +336,7 @@ footer.site a{font-weight:700}
         <span><b>${esc(titleOf(a))}</b><span class="meta"><span class="badge ${a.serie}">${esc(SERIES[a.serie].short)}</span>${esc(a.ref)}</span></span></a>`;
     }
     if (month) rows += "</div>";
-    return `<h1>Toutes les méditations</h1>
+    return `<h1>🕊️ Méditations</h1>
       <div class="filters" role="group" aria-label="Filtrer">
         <button data-serie="" aria-pressed="${!filter.serie}">Toutes</button>
         <button data-serie="matin" aria-pressed="${filter.serie === "matin"}">La Source du Matin</button>
@@ -253,15 +362,21 @@ footer.site a{font-weight:700}
   }
 
   function render() {
-    const hash = location.hash.replace(/^#\/?/, "");
+    const [hash, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
     let page = "accueil", html;
     document.title = "Le blog Avel & Lumière";
-    if (hash.startsWith("article/")) { page = ""; html = article(decodeURIComponent(hash.slice(8))); }
-    else if (hash === "archives") { page = "archives"; html = archives(); }
+    if (hash.startsWith("article/")) { page = "meditations"; html = article(decodeURIComponent(hash.slice(8))); }
+    else if (hash === "meditations") { page = "meditations"; html = archives(); }
+    else if (hash.startsWith("rubrique/")) { page = hash.slice(9); html = rubrique(page); }
+    else if (hash.startsWith("contenu/")) { const c = site.contenus.find(x => x.id === hash.slice(8)); page = c?.rubrique || ""; html = contenu(hash.slice(8)); }
+    else if (hash === "proposer") { page = ""; html = proposer(new URLSearchParams(query).get("rubrique") || ""); }
     else if (hash === "qui-sommes-nous") { page = "qui"; html = about(); }
     else html = home();
     app.innerHTML = html;
-    document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll("[data-nav]").forEach(a => {
+      if (a.dataset.nav === page) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "center" }); }
+      else a.removeAttribute("aria-current");
+    });
     app.querySelectorAll("[data-serie]").forEach(b => b.onclick = () => { filter.serie = b.dataset.serie; render(); });
     const sel = app.querySelector("#theme"); if (sel) sel.onchange = () => { filter.theme = sel.value; render(); };
     const share = app.querySelector("#share");
@@ -270,6 +385,14 @@ footer.site a{font-weight:700}
       if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
       try { await navigator.clipboard.writeText(url); share.textContent = "Lien copié !"; }
       catch { location.href = "https://wa.me/?text=" + encodeURIComponent(url); }
+    };
+    const form = app.querySelector("#propose");
+    if (form) form.onsubmit = e => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      const body = `Rubrique : ${rub(f.rubrique).nom}\nPrénom : ${f.prenom}\nE-mail : ${f.email || "-"}\nTitre : ${f.titre}\n\n${f.texte}\n\nAccord de publication : oui`;
+      if (site.contact) location.href = `mailto:${site.contact}?subject=${encodeURIComponent("Proposition pour le blog : " + f.titre)}&body=${encodeURIComponent(body)}`;
+      form.outerHTML = `<div class="ok" role="status"><b>Merci ${esc(f.prenom)} !</b><br>Votre proposition « ${esc(f.titre)} » sera lue avec attention avant sa publication.</div>`;
     };
   }
 
