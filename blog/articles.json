@@ -50,9 +50,25 @@
     "galates2:20": "La croix et la grâce",
     "matthieu22:37,39": "L’amour",
     "1corinthiens12:4": "Servir avec ses dons",
-    "hebreux1:14": "Servir avec ses dons"
+    "hebreux1:14": "Servir avec ses dons",
+    "jean3:16": "L’amour",
+    "romains5:8": "La croix et la grâce",
+    "ephesiens2:8": "La croix et la grâce"
   },
   "articles": [
+    {
+      "id": "2026-12-04-blog",
+      "date": "2026-12-04",
+      "serie": "blog",
+      "title": "Sauvé par grâce",
+      "ref": "Éphésiens 2:8",
+      "version": "LSG 1910",
+      "verse": "Car c’est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c’est le don de Dieu.",
+      "meditation": "Nous essayons souvent de prouver notre valeur, même devant Dieu. Mais le salut n’est pas une récompense : c’est un cadeau. Jésus a tout accompli. Il ne te reste qu’à le recevoir avec confiance, les mains ouvertes.",
+      "thought": "Mon salut est un don : je le reçois en Jésus.",
+      "prayer": "Seigneur, merci pour ta grâce que je ne peux pas mériter. Je reçois ton salut comme un cadeau. Garde mon cœur attaché à Jésus. Amen.",
+      "theme": "La croix et la grâce"
+    },
     {
       "id": "2026-12-03-blog",
       "date": "2026-12-03",
