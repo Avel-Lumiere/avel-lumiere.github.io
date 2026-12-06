@@ -74,6 +74,7 @@ h3.t{font:600 1.35rem var(--serif);color:var(--green);text-align:center;margin:1
 .opts input{accent-color:var(--green);width:18px;height:18px}
 .big{display:inline-block;margin-top:8px;background:var(--green);color:#fff;border-radius:999px;padding:13px 28px;font-weight:600;text-decoration:none}
 .foot{margin-top:16px;text-align:center;font-size:.85rem;color:var(--muted)}
+.daily-footer{text-align:center;width:100%;grid-column:1/-1;margin:0 auto}
 
 header .hl{margin:16px 0 0;font-size:.92rem}
 header .hl a{color:var(--green);font-weight:700;text-decoration:none}
@@ -411,8 +412,8 @@ function renderVerset(){
       <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
     </div>
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
-    <div class="foot">Application gratuite · <a class="link" href="#pourquoi">Pourquoi cette course ?</a> · <button class="link" id="toDon">Soutenir</button></div>
-    </aside>`;
+    </aside>
+    <div class="foot daily-footer">Application gratuite · <a class="link" href="#pourquoi">Pourquoi cette course ?</a> · <button class="link" id="toDon">Soutenir</button></div>`;
   app.innerHTML=h;
   if(!historical && !opened()[TODAY]) drawInstall();
   const selectDay=day=>{ selectedDay=day; renderVerset(); window.scrollTo(0,0); };
