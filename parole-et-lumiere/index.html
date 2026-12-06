@@ -112,6 +112,22 @@ h1:after{margin-top:8px}
 .history-landscape .history-footer{padding-top:4px}
 .verse.verse-with-quote{padding-top:110px;border-radius:32px}
 .verse.verse-with-quote::before{top:58px}
+
+/* Ajustement mobile demandé : rapprocher doucement le verset du guillemet sans déplacer la carte. */
+@media (max-width:700px){
+  .verse.verse-with-quote > .vt,
+  .verse.verse-with-quote > .vr,
+  .verse.verse-with-quote > [data-avel-visits],
+  .verse.verse-with-quote > .read,
+  .verse.verse-with-quote > .actions{
+    position:relative;
+    top:-8px;
+  }
+  .verse.verse-with-quote .secondary{
+    font-size:.94rem;
+    font-weight:600;
+  }
+}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
