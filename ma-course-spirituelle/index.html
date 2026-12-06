@@ -263,6 +263,14 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 @media(max-width:620px){.site-switcher{justify-content:flex-start;border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 10px}}
 @media(min-width:720px){.wrap{max-width:840px;padding:24px 28px 126px}nav#nav{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100vw - 48px));border:1px solid rgba(245,239,230,.18);border-radius:20px;box-shadow:0 14px 40px -24px rgba(0,0,0,.45);padding:8px 10px}nav#nav a{font-size:.8rem;min-height:56px}}
 @media(min-width:900px){.wrap{max-width:1180px;padding:30px 34px 136px}#app:has(.daily-side){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:24px 32px;align-items:start}#app:has(.daily-side)>.daily-overview{grid-column:1;grid-row:1}#app:has(.daily-side)>.daily-side{grid-column:2;align-self:start;margin-top:28px;padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:26px;background:var(--night2);box-shadow:0 22px 55px -34px rgba(0,0,0,.48)}#app:has(.daily-side) .daily-feature{margin:.5rem 0 0;padding:16px;border-radius:26px}#app:has(.daily-side) .daily-side .lk{margin:0 0 12px}#app:has(.daily-side) .daily-side .tile{margin-bottom:10px}#app:has(.daily-side) .daily-side .foot{margin-top:16px}#app:not(:has(.daily-side)){max-width:960px;margin-inline:auto}}
+#app:has(.daily-progress)>.daily-overview{position:relative;isolation:isolate;overflow:hidden;padding:18px;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:linear-gradient(180deg,rgba(16,40,70,.42) 0%,rgba(16,40,70,.58) 45%,rgba(16,40,70,.88) 100%),url("montagne-accueil.webp") center 48%/cover no-repeat;box-shadow:0 24px 60px -34px rgba(0,0,0,.62)}
+#app:has(.daily-progress) .daily-feature{margin:.5rem 0 0;padding:0;border-radius:0;background:none;min-height:0}
+#app:has(.daily-progress) .daily-feature .today{margin:0;padding:24px 4px 12px;border-radius:0;background:transparent;color:#fff8e9;box-shadow:none}
+#app:has(.daily-progress) .daily-feature .today .tv{color:#fff8e9;text-shadow:0 2px 8px rgba(8,24,44,.8)}
+#app:has(.daily-progress) .daily-feature .today .tr{color:#f1c988}
+#app:has(.daily-progress) .daily-feature .weekly-message{margin:0;background:rgba(16,40,70,.48);border:1px solid rgba(255,255,255,.12);color:#fff2d9}
+@media(min-width:900px){#app:has(.daily-side)>.daily-side{margin-top:0}#app:has(.daily-side)>.daily-overview{height:100%;min-height:100%}}
+@media(max-width:719px){#app:has(.daily-progress)>.daily-overview{padding:16px;border-radius:24px}#app:has(.daily-progress) .daily-feature .today{padding:18px 2px 10px}}
 </style>
 </head>
 <body data-avel-site="course">
