@@ -18,8 +18,7 @@ a{color:inherit}
 .wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:25px 0}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(191,129,80,.34);border-radius:50%;background:#fffaf0;color:var(--gold)}
-.brand-mark svg{width:24px;height:24px}
+.brand-logo{display:block;width:92px;height:auto;mix-blend-mode:multiply}
 .brand-name{font:600 1.15rem var(--serif);letter-spacing:.01em}
 .top-note{color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(36px,8vw,100px);padding:clamp(54px,9vw,104px) 0 84px}
@@ -67,7 +66,7 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 <body>
 <header class="wrap topbar">
   <a class="brand" href="/" aria-label="Avel &amp; Lumière, accueil">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M12 3v3M4.6 7.6l2.1 2.1m12.7-2.1-2.1 2.1"/></svg></span>
+    <img class="brand-logo" src="assets/logo-avel-lumiere.png" alt="" width="92" height="67">
     <span class="brand-name">Avel &amp; Lumière</span>
   </a>
   <span class="top-note">Foi · bien-être · créations</span>
