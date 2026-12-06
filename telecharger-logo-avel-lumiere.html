@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>Télécharger le logo Avel &amp; Lumière</title>
+<style>
+:root{color-scheme:light;--ink:#202746;--muted:#666b7d;--gold:#bf8150;--cream:#f7f4ed}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{width:min(100%,520px);padding:36px;border:1px solid rgba(32,39,70,.12);border-radius:24px;background:#fffdfa;text-align:center;box-shadow:0 16px 48px -36px rgba(32,39,70,.4)}
+img{display:block;width:min(78vw,320px);height:auto;margin:0 auto 24px}
+h1{margin:0 0 8px;font:600 1.7rem/1.2 Georgia,serif}
+p{margin:0 0 22px;color:var(--muted)}
+button{border:0;border-radius:999px;padding:13px 22px;background:var(--ink);color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+a.back{display:inline-block;margin-top:18px;color:var(--ink);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img id="logo" src="/assets/avel-lumiere-logo-sans-rayons-v2.svg" alt="Logo Avel &amp; Lumière sans rayons">
+<h1>Logo Avel &amp; Lumière</h1>
+<p>Image carrée en JPEG, fond clair, prête à utiliser sur Telegram et WhatsApp.</p>
+<button id="download" type="button" disabled>Préparation du JPEG…</button>
+<p id="status" role="status" aria-live="polite"></p>
+<a class="back" href="/">Retour à la page d’accueil</a>
+</main>
+<script>
+const image=document.getElementById("logo");
+const button=document.getElementById("download");
+const status=document.getElementById("status");
+image.addEventListener("load",()=>{button.disabled=false;button.textContent="Télécharger le logo en JPEG";});
+image.addEventListener("error",()=>{button.textContent="Logo indisponible";status.textContent="Recharge la page dans quelques instants.";});
+button.addEventListener("click",()=>{
+  const canvas=document.createElement("canvas");
+  canvas.width=1024;canvas.height=1024;
+  const context=canvas.getContext("2d");
+  context.fillStyle="#f7f4ed";
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(image,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob=>{
+    if(!blob){status.textContent="Le JPEG n’a pas pu être préparé.";return;}
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(blob);
+    link.download="avel-lumiere-sans-rayons.jpg";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    status.textContent="Le JPEG est prêt.";
+  },"image/jpeg",0.95);
+});
+</script>
+</body>
+</html>
