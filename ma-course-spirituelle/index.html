@@ -516,11 +516,11 @@ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredP
 window.addEventListener("appinstalled",()=>{ deferredPrompt=null; toast("Application installée ✓"); drawInstall(); });
 function drawInstall(){
   const box=$("#installBox"); if(!box) return;
-  if(isStandalone()){ box.innerHTML=""; return; }
   box.innerHTML=`<div style="text-align:center;margin-top:18px"><button class="pb on" id="instBtn">📲 Installer l'application</button>
     <div id="instHelp" style="display:none;margin-top:12px;font-size:.95rem;color:var(--muted);line-height:1.6"></div></div>`;
   $("#instBtn").onclick=async()=>{
     if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(_){} deferredPrompt=null; return; }
+    if(isStandalone()&&/android/i.test(navigator.userAgent)){ location.href="intent://avel-lumiere.github.io/ma-course-spirituelle/#Intent;scheme=https;package=com.android.chrome;end"; return; }
     const h=$("#instHelp"); h.style.display="block";
     h.innerHTML = isIOS()
       ? "Sur iPhone : touchez le bouton <b>Partager</b> (le carré avec une flèche ↑) en bas de Safari, puis <b>« Sur l'écran d'accueil »</b>."
