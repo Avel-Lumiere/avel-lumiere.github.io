@@ -74,11 +74,13 @@
   function attach() {
     for (const slot of mount.querySelectorAll("[data-avel-reactions]")) mountReactions(slot);
     for (const placeholder of mount.querySelectorAll("[data-avel-visits]")) placeholder.remove();
-    if (info) {
+    if (info && site !== "course") {
       const label = info.total.toLocaleString("fr-FR") + (info.total === 1 ? " vue" : " vues");
       if (count.textContent !== label) count.textContent = label;
       const countHost = mount.querySelector("[data-avel-view-count]") || mount;
       if (count.parentElement !== countHost || countHost.lastElementChild !== count) countHost.append(count);
+    } else {
+      count.remove();
     }
     const slot = document.querySelector("[data-avel-comments]");
     if (slot && !slot.contains(comments)) slot.append(comments);
