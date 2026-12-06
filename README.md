@@ -1,4 +1,4 @@
-<p><img src="assets/logo-avel-lumiere.png" alt="Logo Avel & Lumière" width="180"></p>
+<p><img src="assets/avel-lumiere-logo-sans-rayons-v2.svg" alt="Logo Avel & Lumière" width="180"></p>
 
 # Avel & Lumière
 
