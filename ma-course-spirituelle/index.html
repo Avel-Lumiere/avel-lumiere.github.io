@@ -396,11 +396,11 @@ function renderVerset(){
   else tile=`<a class="tile" href="#parcours"><span class="ti">${IC.path}</span><span><b>Parcours · Jour ${cur+1}</b><small>${pUnlocked(cur,st)?esc(PARCOURS.jours[cur].t):"La prochaine étape s'ouvre demain"}</small></span></a>`;
   h+=`<div class="daily-feature">
     <section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span>
+      <div id="installBox"></div>
       <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
     ${weeklyMessage(selectedDay)}
     </div>
-    <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
-    </div>
+        </div>
     <aside class="daily-side">
       <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
@@ -412,7 +412,7 @@ function renderVerset(){
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
     </aside>
     <div class="foot daily-footer"><a class="link" href="#pourquoi">Pourquoi cette course ?</a><div class="daily-footer-support"><span>Application gratuite</span><span aria-hidden="true">·</span><button class="link" id="toDon">Soutenir</button></div></div>
-    <div id="installBox"></div>`;
+    <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>`;
   app.innerHTML=h;
   drawInstall();
   const selectDay=day=>{ selectedDay=day; renderVerset(); window.scrollTo(0,0); };
@@ -514,7 +514,7 @@ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredP
 window.addEventListener("appinstalled",()=>{ deferredPrompt=null; toast("Application installée ✓"); drawInstall(); });
 function drawInstall(){
   const box=$("#installBox"); if(!box) return;
-  box.innerHTML=`<div style="text-align:center;margin-top:18px"><button class="pb on" id="instBtn">📲 Installer l'application</button>
+  box.innerHTML=`<div style="text-align:center;margin-top:8px"><button class="pb on" id="instBtn">📲 Installer l'application</button>
     <div id="instHelp" style="display:none;margin-top:12px;font-size:.95rem;color:var(--muted);line-height:1.6"></div></div>`;
   $("#instBtn").onclick=async()=>{
     if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(_){} deferredPrompt=null; return; }
