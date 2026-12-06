@@ -133,7 +133,9 @@ nav a.on{color:var(--sun);background:none}
 .tr{font-size:.9rem;font-weight:700;color:#9a6427}
 .today>.tk,.today>.tr{align-self:center;text-align:center}
 .cta{margin-top:6px;min-height:52px;border:0;border-radius:26px;background:var(--green);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.today>#med{margin-top:-10px}
 .lk{margin:24px 0 10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.daily-side .side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.daily-side .side-heading .lk{margin:24px 0 10px}.daily-side .side-heading .avel-view-count{margin:24px 0 10px;text-align:right;font-size:.75rem;white-space:nowrap;opacity:.8}
 .tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.07);border:0;border-radius:18px;padding:14px 16px;margin-bottom:10px;color:#F5EFE6;text-decoration:none;cursor:pointer;font:inherit}
 .tile b{display:block}.tile small{display:block;font-size:.88rem;color:var(--soft)}
 .ti{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(242,194,122,.18);color:var(--sun);display:flex;align-items:center;justify-content:center}
@@ -402,7 +404,7 @@ function renderVerset(){
     </div>
         </div>
     <aside class="daily-side">
-      <div class="lk">Pour aujourd'hui</div>${tile}
+      <div class="side-heading"><div class="lk">Pour aujourd’hui</div><div data-avel-view-count></div></div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
     <div class="daily-history daily-history-bottom" role="group" aria-label="Historique des méditations">
       <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
@@ -626,6 +628,6 @@ dailyFeed?.observe(()=>{
 if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
 </script>
-<script src="../avel-engagement.js?v=course-layout-v2" defer></script>
+<script src="../avel-engagement.js?v=course-layout-v3" defer></script>
 </body>
 </html>
