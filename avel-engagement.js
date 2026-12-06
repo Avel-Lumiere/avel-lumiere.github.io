@@ -77,8 +77,14 @@
     if (info) {
       const label = info.total.toLocaleString("fr-FR") + (info.total === 1 ? " vue" : " vues");
       if (count.textContent !== label) count.textContent = label;
-      const countHost = mount.querySelector("[data-avel-view-count]") || mount;
-      if (count.parentElement !== countHost || countHost.lastElementChild !== count) countHost.append(count);
+      const countHost = mount.querySelector("[data-avel-view-count]");
+      if (countHost) {
+        if (count.parentElement !== countHost || countHost.lastElementChild !== count) countHost.append(count);
+      } else if (site !== "course") {
+        if (count.parentElement !== mount || mount.lastElementChild !== count) mount.append(count);
+      } else {
+        count.remove();
+      }
     }
     const slot = document.querySelector("[data-avel-comments]");
     if (slot && !slot.contains(comments)) slot.append(comments);
