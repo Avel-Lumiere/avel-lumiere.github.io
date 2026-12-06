@@ -399,11 +399,11 @@ function renderVerset(){
       <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
     ${weeklyMessage(selectedDay)}
     </div>
+    <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
     </div>
     <aside class="daily-side">
       <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
-    <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
     <div class="daily-history daily-history-bottom" role="group" aria-label="Historique des méditations">
       <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
       <span>Revenir sur les jours précédents</span>
@@ -442,7 +442,7 @@ function renderMeditation(){
       <button class="pb on" id="tgo" style="font-weight:700"></button></section>
     <div class="acts"><button class="pb on" id="toNotes">Écrire une note</button><button class="pb" id="toShare">Partager</button></div>
     <div class="foot">Application gratuite · <button class="link" id="toDon">Soutenir</button></div>
-    <div data-avel-view-count></div>
+    
     <div data-avel-comments></div>`;
   tDraw();
   document.querySelectorAll(".durs button").forEach(b=>b.onclick=()=>{ tMin=+b.dataset.m; tLeft=tMin*60; tStop(); tDraw(); });
