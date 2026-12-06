@@ -233,6 +233,12 @@ footer.foot h3{font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:u
 footer.foot a{display:block;padding:4px 0;text-decoration:none;color:#ecebf4}
 footer.foot a:hover{color:#fff}
 footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;color:#9a9bb3}
+.site-switcher{position:sticky;top:66px;z-index:19;display:flex;align-items:center;justify-content:center;gap:5px;width:max-content;max-width:calc(100% - 32px);margin:10px auto 16px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(251,247,241,.92);box-shadow:0 10px 24px -20px rgba(29,33,64,.55);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}
+.site-switcher::-webkit-scrollbar{display:none}
+.site-switcher a,.site-switcher span{flex:none;padding:7px 12px;border-radius:999px;color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap;text-decoration:none}
+.site-switcher a:hover{background:var(--sand);color:var(--ink)}
+.site-switcher [aria-current="page"]{background:var(--ink);color:#fff}
+@media(max-width:600px){.site-switcher{justify-content:flex-start;width:calc(100% - 32px);border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 11px}}
 </style>
 </head>
 <body>
@@ -263,6 +269,12 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
     <a href="#/qui-sommes-nous">À propos</a>
   </div>
 </header>
+<div class="site-switcher" role="navigation" aria-label="Navigation Avel &amp; Lumière">
+  <a href="https://avel-lumiere.github.io/">Accueil</a>
+  <a href="https://avel-lumiere.github.io/ma-course-spirituelle/">Ma course spirituelle</a>
+  <a href="https://avel-lumiere.github.io/parole-et-lumiere/">La Source du Matin</a>
+  <span aria-current="page">Blog Avel &amp; Lumière</span>
+</div>
 <main id="app" tabindex="-1"><div class="wrap empty">Chargement…</div></main>
 <footer class="foot">
   <div class="wrap">
