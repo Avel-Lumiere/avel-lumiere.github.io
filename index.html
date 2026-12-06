@@ -3,33 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avel &amp; Lumière</title>
-<meta name="description" content="Chaque matin, un verset, une méditation et une prière. Applications gratuites proposées par Avel &amp; Lumière.">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f7f4ed">
+<title>Avel &amp; Lumière — Foi, bien-être et créations</title>
+<meta name="description" content="Chaque jour, un verset, une méditation et une prière. Découvrez les applications et le blog Avel &amp; Lumière.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light;--ink:#202746;--muted:#666b7d;--gold:#bf8150;--cream:#f7f4ed;--line:rgba(32,39,70,.12);--card:#fffdfa;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:17px/1.6 "Nunito Sans",system-ui,sans-serif;color:#26304f;background:linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 40%,#efe3f1 80%,#e7e8f6 100%);display:flex;align-items:center;justify-content:center;padding:28px 18px}
-.w{max-width:520px;width:100%;text-align:center}
-h1{font:600 2.3rem "Lora",serif;margin:0;color:#2e3a6e}
-h1:after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:#c9893b;margin:12px auto 0}
-.v{font:italic 500 1.1rem/1.6 "Lora",serif;margin:22px 0 6px}
-.r{color:#c9893b;font-weight:700;font-size:.9rem;margin-bottom:26px}
-a.c{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.82);border:1px solid rgba(46,58,110,.15);border-radius:20px;padding:20px 22px;margin:12px 0;text-align:left;box-shadow:0 12px 34px -16px rgba(46,58,110,.35)}
-a.c b{display:block;font:600 1.25rem "Lora",serif;color:#2e3a6e}
-a.c span{color:#6a6f86;font-size:.95rem}
-.f{margin-top:24px;font-size:.85rem;color:#6a6f86}
-.g{display:inline-block;background:rgba(201,137,59,.15);color:#9a6427;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 87% 14%,rgba(226,211,228,.6),transparent 30%),radial-gradient(ellipse at 8% 44%,rgba(237,218,191,.45),transparent 31%),var(--cream);color:var(--ink);font:16px/1.65 var(--sans)}
+a{color:inherit}
+.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:25px 0}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(191,129,80,.34);border-radius:50%;background:#fffaf0;color:var(--gold)}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font:600 1.15rem var(--serif);letter-spacing:.01em}
+.top-note{color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(36px,8vw,100px);padding:clamp(54px,9vw,104px) 0 84px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:680px;margin-bottom:22px;font:500 clamp(2.7rem,6.6vw,5.25rem)/1.04 var(--serif);letter-spacing:-.045em}
+h1 em{color:var(--gold);font-weight:400}
+.lead{max-width:590px;margin-bottom:28px;color:var(--muted);font-size:clamp(1.02rem,2vw,1.15rem)}
+.hero-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none}
+.hero-link span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .2s}
+.hero-link:hover span{transform:translateY(3px)}
+.verse-card{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,4vw,44px);border:1px solid rgba(255,255,255,.32);border-radius:28px;background:linear-gradient(145deg,#283253 0%,#38476c 58%,#665c76 100%);box-shadow:0 28px 65px -36px rgba(32,39,70,.6);color:#fff}
+.verse-card:before{position:absolute;z-index:-1;top:-76px;right:-42px;width:210px;height:210px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);content:""}
+.verse-symbol{display:block;margin-bottom:20px;color:#edc18f;font:500 4rem/.7 var(--serif)}
+.verse-card blockquote{margin:0 0 22px;font:400 clamp(1.35rem,2.4vw,1.8rem)/1.38 var(--serif)}
+.verse-ref{margin:0;color:#e7d4be;font-size:.88rem;font-weight:600;letter-spacing:.04em}
+.spaces{padding:10px 0 96px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}
+.section-head .eyebrow{margin-bottom:8px}
+h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-spacing:-.025em}
+.section-note{max-width:300px;margin:0;color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;padding:25px;border:1px solid var(--line);border-radius:22px;background:rgba(255,253,250,.88);box-shadow:0 12px 35px -28px rgba(32,39,70,.5);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(191,129,80,.45);box-shadow:0 24px 48px -30px rgba(32,39,70,.4)}
+.card:focus-visible,.hero-link:focus-visible,.brand:focus-visible{outline:3px solid #bf8150;outline-offset:4px}
+.card-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:24px;border-radius:16px;background:#f4eadb;color:#9e6940}
+.card:nth-child(2) .card-icon{background:#e8eee5;color:#54725a}
+.card:nth-child(3) .card-icon{background:#ece8f2;color:#6b5b83}
+.card-icon svg{width:25px;height:25px}
+.card-kicker{margin-bottom:8px;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.card h3{margin-bottom:9px;font:600 1.28rem/1.25 var(--serif)}
+.card p{max-width:34ch;margin-bottom:24px;color:var(--muted);font-size:.91rem;line-height:1.55}
+.card-action{display:flex;align-items:center;gap:8px;margin-top:auto;color:var(--gold);font-size:.88rem;font-weight:700}
+.card-action svg{width:16px;height:16px;transition:transform .2s}
+.card:hover .card-action svg{transform:translateX(4px)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.footer p{margin:0}
+.footer a{color:var(--ink);text-decoration-color:rgba(32,39,70,.3);text-underline-offset:3px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding-top:54px}.verse-card{max-width:600px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:span 2;min-height:220px}}
+@media(max-width:560px){.wrap{width:min(100% - 36px,440px)}.topbar{padding:19px 0}.top-note{display:none}.hero{padding:48px 0 64px}h1{font-size:clamp(2.65rem,13vw,4rem)}.verse-card{border-radius:22px}.section-head{display:block}.section-note{margin-top:10px}.cards{grid-template-columns:1fr;gap:13px}.card,.card:last-child{grid-column:auto;min-height:0;padding:22px}.card-icon{margin-bottom:18px}.spaces{padding-bottom:64px}.footer{align-items:flex-start;flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
-  <h1>Avel &amp; Lumière</h1>
-  <p class="v">« Courons avec persévérance dans la carrière qui nous est ouverte. »</p>
-  <div class="r">Hébreux 12:1 (LSG)</div>
-  <a class="c" href="ma-course-spirituelle/"><b>🌅 Ma course spirituelle</b><span>Le verset du jour, sa méditation et sa prière, avec votre carnet de notes personnel.</span></a>
-  <a class="c" href="https://avel-lumiere.github.io/parole-et-lumiere/"><b>🌿 La Source du Matin — Parole &amp; Prière</b><span>Un moment de calme : verset, méditation, temps de silence avec Dieu et prière.</span></a>
-  <a class="c" href="https://avel-lumiere.github.io/blog/"><b>📝 Blog Avel &amp; Lumière</b><span>Méditations, bien-être, livres, ateliers et partages.</span></a>
-  <div class="f"><span class="g">Gratuit</span><br><br>Proposé par Avel &amp; Lumière</div>
-</div>
+<header class="wrap topbar">
+  <a class="brand" href="/" aria-label="Avel &amp; Lumière, accueil">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M12 3v3M4.6 7.6l2.1 2.1m12.7-2.1-2.1 2.1"/></svg></span>
+    <span class="brand-name">Avel &amp; Lumière</span>
+  </a>
+  <span class="top-note">Foi · bien-être · créations</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="main-title">
+    <div>
+      <p class="eyebrow">Un souffle au quotidien</p>
+      <h1 id="main-title">Des mots pour nourrir la foi, <em>la paix et l’élan.</em></h1>
+      <p class="lead">Chaque jour, un verset, une méditation et une prière pour avancer avec la Parole et faire entrer la lumière dans votre quotidien.</p>
+      <a class="hero-link" href="#espaces">Découvrir nos espaces <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="verse-card" aria-label="Verset biblique">
+      <span class="verse-symbol" aria-hidden="true">“</span>
+      <blockquote>« Courons avec persévérance dans la carrière qui nous est ouverte. »</blockquote>
+      <p class="verse-ref">Hébreux 12:1 · LSG</p>
+    </aside>
+  </section>
+  <section class="wrap spaces" id="espaces" aria-labelledby="spaces-title">
+    <div class="section-head">
+      <div><p class="eyebrow">À votre rythme</p><h2 id="spaces-title">Choisissez votre espace</h2></div>
+      <p class="section-note">Des ressources pour méditer, grandir et partager, chaque jour.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://avel-lumiere.github.io/ma-course-spirituelle/">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M12 3v3M4.8 7.4l2.1 2.1m12.3-2.1-2.1 2.1"/></svg></span>
+        <span class="card-kicker">Application mobile</span>
+        <h3>Ma course spirituelle</h3>
+        <p>Un verset, une méditation et une prière pour avancer chaque jour, avec votre carnet personnel.</p>
+        <span class="card-action">Ouvrir l’application <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="https://avel-lumiere.github.io/parole-et-lumiere/">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a7 7 0 1 1 7-7c0 1.4-.4 2.6-1.2 3.6"/><path d="M12 3v2M4.9 5.9l1.4 1.4m12.8-1.4-1.4 1.4M4 13H2m20 0h-2M12 13l4 4"/><path d="M15.5 18.5 12 22"/></svg></span>
+        <span class="card-kicker">Application · Parole &amp; prière</span>
+        <h3>La Source du Matin</h3>
+        <p>Un moment de calme avec un verset, une méditation, un temps de silence et une prière.</p>
+        <span class="card-action">Ouvrir l’application <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card" href="https://avel-lumiere.github.io/blog/">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M16 3v4h4M8 11h8M8 15h8M8 19h5"/></svg></span>
+        <span class="card-kicker">Lectures &amp; inspirations</span>
+        <h3>Blog Avel &amp; Lumière</h3>
+        <p>Méditations, bien-être, livres, ateliers et partages pour nourrir le corps, le cœur et l’esprit.</p>
+        <span class="card-action">Explorer le blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p>© 2026 Avel &amp; Lumière · Proposé avec soin.</p>
+  <a href="https://avel-lumiere.github.io/confidentialite/">Confidentialité</a>
+</footer>
 </body>
 </html>
