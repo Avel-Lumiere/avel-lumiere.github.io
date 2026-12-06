@@ -1,3 +1,5 @@
+<p><img src="assets/logo-avel-lumiere.png" alt="Logo Avel & Lumière" width="180"></p>
+
 # Avel & Lumière
 
 Applications gratuites : un verset, une méditation et une prière chaque jour.
