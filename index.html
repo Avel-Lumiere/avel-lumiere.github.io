@@ -21,16 +21,16 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 87% 14%,rgba(226,211,228,.6),transparent 30%),radial-gradient(ellipse at 8% 44%,rgba(237,218,191,.45),transparent 31%),var(--cream);color:var(--ink);font:16px/1.65 var(--sans)}
 a{color:inherit}
 .wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:25px 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.brand-logo{display:block;width:92px;height:auto;mix-blend-mode:multiply}
+.brand-logo{display:block;width:130px;height:auto;mix-blend-mode:multiply}
 .brand-name{font:600 1.15rem var(--serif);letter-spacing:.01em}
 .top-note{color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(36px,8vw,100px);padding:clamp(54px,9vw,104px) 0 84px}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
 h1,h2,h3,p{margin-top:0}
-h1{max-width:680px;margin-bottom:22px;font:500 clamp(2.7rem,6.6vw,5.25rem)/1.04 var(--serif);letter-spacing:-.045em}
+h1{max-width:680px;margin-bottom:22px;font:500 clamp(2.55rem,6.2vw,4.95rem)/1.06 var(--serif);letter-spacing:-.045em}
 h1 em{color:var(--gold);font-weight:400}
 .lead{max-width:590px;margin-bottom:28px;color:var(--muted);font-size:clamp(1.02rem,2vw,1.15rem)}
 .hero-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none}
@@ -63,15 +63,15 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 .footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .footer p{margin:0}
 .footer a{color:var(--ink);text-decoration-color:rgba(32,39,70,.3);text-underline-offset:3px}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding-top:54px}.verse-card{max-width:600px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:span 2;min-height:220px}}
-@media(max-width:560px){.wrap{width:min(100% - 36px,440px)}.topbar{padding:19px 0}.top-note{display:none}.hero{padding:48px 0 64px}h1{font-size:clamp(2.65rem,13vw,4rem)}.verse-card{border-radius:22px}.section-head{display:block}.section-note{margin-top:10px}.cards{grid-template-columns:1fr;gap:13px}.card,.card:last-child{grid-column:auto;min-height:0;padding:22px}.card-icon{margin-bottom:18px}.spaces{padding-bottom:64px}.footer{align-items:flex-start;flex-direction:column;gap:6px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding-top:24px}.verse-card{max-width:600px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:last-child{grid-column:span 2;min-height:220px}}
+@media(max-width:560px){.wrap{width:min(100% - 36px,440px)}.topbar{padding:11px 0}.top-note{display:none}.hero{padding:24px 0 64px}h1{font-size:clamp(2.5rem,12vw,3.8rem)}.verse-card{border-radius:22px}.section-head{display:block}.section-note{margin-top:10px}.cards{grid-template-columns:1fr;gap:13px}.card,.card:last-child{grid-column:auto;min-height:0;padding:22px}.card-icon{margin-bottom:18px}.spaces{padding-bottom:64px}.footer{align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="wrap topbar">
   <a class="brand" href="/" aria-label="Avel &amp; Lumière, accueil">
-    <img class="brand-logo" src="assets/logo-avel-lumiere.png" alt="" width="92" height="58">
+    <img class="brand-logo" src="assets/logo-avel-lumiere.png" alt="" width="130" height="82">
     <span class="brand-name">Avel &amp; Lumière</span>
   </a>
   <span class="top-note">Foi · bien-être · créations</span>
@@ -86,7 +86,7 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
     </div>
     <aside class="verse-card" aria-label="Verset biblique">
       <span class="verse-symbol" aria-hidden="true">“</span>
-      <blockquote>« Courons avec persévérance dans la carrière qui nous est ouverte. »</blockquote>
+      <blockquote>Courons avec persévérance dans la carrière qui nous est ouverte.</blockquote>
       <p class="verse-ref">Hébreux 12:1 · LSG</p>
     </aside>
   </section>
