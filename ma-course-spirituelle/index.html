@@ -255,6 +255,14 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   }
   .daily-overview .daily-feature{flex-grow:1}
 }
+.site-switcher{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;margin:10px auto 16px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 8px 22px -18px rgba(32,39,70,.5);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}
+.site-switcher::-webkit-scrollbar{display:none}
+.site-switcher a,.site-switcher span{flex:none;padding:7px 11px;border-radius:999px;color:var(--muted);font-size:.77rem;font-weight:700;white-space:nowrap;text-decoration:none}
+.site-switcher a:hover{background:rgba(201,137,59,.14);color:var(--green)}
+.site-switcher [aria-current="page"]{background:var(--green);color:#fff}
+@media(max-width:620px){.site-switcher{justify-content:flex-start;border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 10px}}
+@media(min-width:720px){.wrap{max-width:840px;padding:24px 28px 126px}nav#nav{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100vw - 48px));border:1px solid rgba(245,239,230,.18);border-radius:20px;box-shadow:0 14px 40px -24px rgba(0,0,0,.45);padding:8px 10px}nav#nav a{font-size:.8rem;min-height:56px}}
+@media(min-width:900px){.wrap{max-width:1180px;padding:30px 34px 136px}#app:has(.daily-side){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:24px 32px;align-items:start}#app:has(.daily-side)>.daily-overview{grid-column:1;grid-row:1}#app:has(.daily-side)>.daily-side{grid-column:2;align-self:start;margin-top:28px;padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:26px;background:var(--night2);box-shadow:0 22px 55px -34px rgba(0,0,0,.48)}#app:has(.daily-side) .daily-feature{margin:.5rem 0 0;padding:16px;border-radius:26px}#app:has(.daily-side) .daily-side .lk{margin:0 0 12px}#app:has(.daily-side) .daily-side .tile{margin-bottom:10px}#app:has(.daily-side) .daily-side .foot{margin-top:16px}#app:not(:has(.daily-side)){max-width:960px;margin-inline:auto}}
 </style>
 </head>
 <body data-avel-site="course">
@@ -262,6 +270,12 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   <header>
     <div class="brand">Ma course spirituelle</div>
     <div class="hl"><a href="#pourquoi">Pourquoi cette course ?</a> · <a href="#soutenir">💝 Soutenir</a></div>
+    <div class="site-switcher" role="navigation" aria-label="Navigation Avel &amp; Lumière">
+      <a href="https://avel-lumiere.github.io/">Accueil</a>
+      <span aria-current="page">Ma course spirituelle</span>
+      <a href="https://avel-lumiere.github.io/parole-et-lumiere/">La Source du Matin</a>
+      <a href="https://avel-lumiere.github.io/blog/">Blog</a>
+    </div>
   </header>
   <main id="app"></main>
 </div>
@@ -377,7 +391,8 @@ function renderVerset(){
     ${weeklyMessage(selectedDay)}
     </div>
     </div>
-    <div class="lk">Pour aujourd'hui</div>${tile}
+    <aside class="daily-side">
+      <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
     <div id="installBox"></div>
     <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
@@ -387,7 +402,8 @@ function renderVerset(){
       <button id="next-day" aria-label="Jour suivant" ${index<1?"disabled":""}>›</button>
     </div>
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
-    <div class="foot">Application gratuite · <a class="link" href="#pourquoi">Pourquoi cette course ?</a> · <button class="link" id="toDon">Soutenir</button></div>`;
+    <div class="foot">Application gratuite · <a class="link" href="#pourquoi">Pourquoi cette course ?</a> · <button class="link" id="toDon">Soutenir</button></div>
+    </aside>`;
   app.innerHTML=h;
   if(!historical && !opened()[TODAY]) drawInstall();
   const selectDay=day=>{ selectedDay=day; renderVerset(); window.scrollTo(0,0); };
