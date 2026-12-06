@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Logo Avel &amp; Lumière">
+<circle cx="256" cy="256" r="230" fill="#fbf2e9"/>
+<g transform="translate(-64 -64) scale(1.25)">
+<g fill="none" stroke="#e4a247" stroke-width="5" stroke-linecap="round">
+  <path d="M256 83v48"/><path d="M194 103l24 42"/><path d="M145 145l43 24"/><path d="M318 145l-24 42"/><path d="M367 145l-43 24"/><path d="M163 207h46"/><path d="M349 207h-46"/>
+</g>
+<path d="M184 263a72 72 0 0 1 144 0v12H184z" fill="#e5a044"/>
+<path d="M101 269c43-22 81-27 119-14 40 14 67 31 107 23 32-6 57-22 83-18-35 17-64 30-102 31-42 1-71-17-106-26-33-8-65-3-101 4z" fill="#bd6848"/>
+<path d="M125 292c43-16 78-14 113-2 38 13 73 16 111 4 22-7 39-15 58-16-26 14-50 26-80 30-38 5-70-3-103-14-36-11-67-11-99-2z" fill="#e3a34f"/>
+<path d="M166 313c33-9 58-5 87 4 29 9 58 11 89 2" fill="none" stroke="#e9b86a" stroke-width="5" stroke-linecap="round"/>
+<text x="256" y="383" text-anchor="middle" fill="#bd6848" font-family="Georgia,serif" font-size="29" font-weight="600">Avel &amp; Lumière</text>
+</g>
+</svg>
