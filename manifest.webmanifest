@@ -10,7 +10,7 @@
   "theme_color": "#f7f4ed",
   "icons": [
     {
-      "src": "/assets/avel-lumiere-app-icon.svg",
+      "src": "/assets/avel-lumiere-app-icon-v2.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any"
