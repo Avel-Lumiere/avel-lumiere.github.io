@@ -1,10 +1,12 @@
-const CACHE_NAME = "avel-home-v4";
+const CACHE_NAME = "avel-home-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
   "/assets/avel-lumiere-app-icon.svg",
-  "/assets/logo-avel-lumiere.png"
+  "/assets/logo-avel-lumiere.png",
+  "/la-source-du-matin/icons/icon-192.png",
+  "/ma-course-spirituelle/icons/icon-192.png"
 ];
 
 self.addEventListener("install", event => {
