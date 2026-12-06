@@ -133,6 +133,7 @@ h1:after{margin-top:8px}
 .site-switcher a,.site-switcher span{flex:none;padding:7px 11px;border-radius:999px;color:#596176;font-size:.77rem;font-weight:700;white-space:nowrap;text-decoration:none}
 .site-switcher a:hover{background:#f6e1b8;color:#202e55}
 .site-switcher [aria-current="page"]{background:#2e3a6e;color:#fff}
+.install-box{display:flex;justify-content:center;margin:8px auto 18px;text-align:center}.install-box:empty{display:none}.install-box .install-action{border:0;border-radius:999px;padding:12px 22px;background:#323d7c;color:#fff;font:700 .95rem "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -16px rgba(46,58,110,.75)}.install-box .install-help{max-width:36rem;margin:10px auto 0;color:var(--muted);font-size:.9rem}
 @media(max-width:620px){.site-switcher{justify-content:flex-start;border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 10px}}
 @media(min-width:720px){.wrap{max-width:820px;padding:24px 28px 54px}.site-switcher{align-self:center;width:max-content;max-width:100%}}
 @media(min-width:900px){.wrap{max-width:1120px;padding:30px 36px 64px}#app{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.78fr);gap:22px 30px;align-items:start}#app>header,#app>.foot{grid-column:1/-1}#app>.verse{grid-column:1}#app>.weekly-message,#app>.history-landscape{grid-column:2}#app>.history-landscape{align-self:stretch;min-height:230px}#app>.history-landscape .history-footer{padding:100px 18px 8px}#app:has(.reading-heading){display:block;max-width:880px;margin-inline:auto}#app:has(.reading-heading) .card{padding:30px 34px}#app:has(.reading-heading) .refl,#app:has(.reading-heading) .prayer p{font-size:1.08rem}}
@@ -155,6 +156,7 @@ h1:after{margin-top:8px}
       <a href="https://avel-lumiere.github.io/blog/">Blog</a>
     </div>
     <div id="app"></div>
+    <div id="installBox" class="install-box"></div>
   </div>
 </main>
 <script src="../versets-du-blog.js"></script>
@@ -587,6 +589,30 @@ window.showVerseCover?.(
   VERSES.find(verse => verse.date === TODAY)?.openingImage,
   () => !archived && !location.hash
 );
+
+let deferredInstallPrompt=null;
+const installBox=document.getElementById("installBox");
+const appIsStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function drawInstallButton(){
+  if(!installBox)return;
+  if(appIsStandalone()){installBox.innerHTML="";return;}
+  installBox.innerHTML='<div><button class="install-action" id="installApp" type="button">📲 Installer La Source du Matin</button><p class="install-help" id="installHelp" hidden></p></div>';
+  document.getElementById("installApp").onclick=async()=>{
+    if(deferredInstallPrompt){
+      const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+      try{await promptEvent.prompt();await promptEvent.userChoice;}catch(_){}
+      drawInstallButton();return;
+    }
+    const help=document.getElementById("installHelp");help.hidden=false;
+    help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
+      ?"Sur iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil »."
+      :"Dans Chrome, ouvre le menu ⋮ puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
+  };
+}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;drawInstallButton();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;drawInstallButton();});
+drawInstallButton();
+
 if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
 </script>
