@@ -280,7 +280,8 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
 (() => {
   const SERIES = {
     matin: { name: "La Source du Matin – Parole et Prière", short: "La Source du Matin", app: "https://avel-lumiere.github.io/parole-et-lumiere/" },
-    course: { name: "Ma course spirituelle", short: "Ma course spirituelle", app: "https://avel-lumiere.github.io/ma-course-spirituelle/" }
+    course: { name: "Ma course spirituelle", short: "Ma course spirituelle", app: "https://avel-lumiere.github.io/ma-course-spirituelle/" },
+    blog: { name: "Blog Avel & Lumière", short: "Blog Avel & Lumière", app: "https://avel-lumiere.github.io/blog/" }
   };
   const SITE = "https://avel-lumiere.github.io/blog/";
   const WHATSAPP = "https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47";
@@ -484,6 +485,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
         <button data-serie="" aria-pressed="${!filter.serie}">Toutes</button>
         <button data-serie="matin" aria-pressed="${filter.serie === "matin"}">La Source du Matin</button>
         <button data-serie="course" aria-pressed="${filter.serie === "course"}">Ma course spirituelle</button>
+        <button data-serie="blog" aria-pressed="${filter.serie === "blog"}">Blog Avel &amp; Lumière</button>
         <label class="sr" for="theme">Thème</label>
         <select id="theme"><option value="">Tous les thèmes</option>${themes.map(t => `<option ${t === filter.theme ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
       </div><p class="note">${shown.length} méditation${shown.length > 1 ? "s" : ""}</p>${rows || `<p class="empty">Aucune méditation pour ce choix.</p>`}</div>`;
