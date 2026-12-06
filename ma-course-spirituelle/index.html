@@ -193,8 +193,6 @@ body.dark .toast{background:var(--sun);color:#26304f}
 .daily-history-bottom{margin-top:.6rem}
 .daily-reset{display:block;margin:0 auto;color:var(--sun);text-decoration:underline;text-underline-offset:.2em}
 .today{margin-top:1rem;gap:.65rem}
-.today [data-avel-visits]:empty{display:none}
-.today [data-avel-visits]{margin:0}
 .weekly-message{margin:1rem 0 0;background:rgba(255,255,255,.08);color:var(--cream);padding:.65rem}
 .hero .weekly-message{background:#fff5dc;color:#42321c}
 
@@ -397,7 +395,7 @@ function renderVerset(){
   if(cur<0) tile=`<a class="tile" href="#parcours"><span class="ti">${IC.crown}</span><span><b>Parcours terminé</b><small>${esc(PARCOURS.titre)}</small></span></a>`;
   else tile=`<a class="tile" href="#parcours"><span class="ti">${IC.path}</span><span><b>Parcours · Jour ${cur+1}</b><small>${pUnlocked(cur,st)?esc(PARCOURS.jours[cur].t):"La prochaine étape s'ouvre demain"}</small></span></a>`;
   h+=`<div class="daily-feature">
-    <section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span><p data-avel-visits aria-live="polite"></p>
+    <section class="today"><span class="tk">${historical?"Verset":"Verset du jour"}</span><p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span>
       <button class="cta" id="med">${historical?"Lire la méditation de ce jour":"Méditer maintenant"}</button></section>
     ${weeklyMessage(selectedDay)}
     </div>
@@ -405,7 +403,6 @@ function renderVerset(){
     <aside class="daily-side">
       <div class="lk">Pour aujourd'hui</div>${tile}
     <button class="tile" id="sil"><span class="ti">${IC.timer}</span><span><b>Temps de silence</b><small>Quelques minutes avec Dieu</small></span></button>
-    <div id="installBox"></div>
     <div class="reactions-bottom" data-avel-reactions="${esc(selectedDay)}"></div>
     <div class="daily-history daily-history-bottom" role="group" aria-label="Historique des méditations">
       <button id="previous-day" aria-label="Jour précédent" ${index<0||index>=days.length-1?"disabled":""}>‹</button>
@@ -414,9 +411,10 @@ function renderVerset(){
     </div>
     ${historical?'<button class="daily-reset" id="today-reset">Revenir à aujourd’hui</button>':""}
     </aside>
-    <div class="foot daily-footer"><a class="link" href="#pourquoi">Pourquoi cette course ?</a><div class="daily-footer-support"><span>Application gratuite</span><span aria-hidden="true">·</span><button class="link" id="toDon">Soutenir</button></div></div>`;
+    <div class="foot daily-footer"><a class="link" href="#pourquoi">Pourquoi cette course ?</a><div class="daily-footer-support"><span>Application gratuite</span><span aria-hidden="true">·</span><button class="link" id="toDon">Soutenir</button></div></div>
+    <div id="installBox"></div>`;
   app.innerHTML=h;
-  if(!historical && !opened()[TODAY]) drawInstall();
+  drawInstall();
   const selectDay=day=>{ selectedDay=day; renderVerset(); window.scrollTo(0,0); };
   $("#previous-day").onclick=()=>selectDay(days[index+1]);
   $("#next-day").onclick=()=>selectDay(days[index-1]);
