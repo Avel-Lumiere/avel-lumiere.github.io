@@ -595,7 +595,6 @@ const installBox=document.getElementById("installBox");
 const appIsStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 function drawInstallButton(){
   if(!installBox)return;
-  if(appIsStandalone()){installBox.innerHTML="";return;}
   installBox.innerHTML='<div><button class="install-action" id="installApp" type="button">📲 Installer La Source du Matin</button><p class="install-help" id="installHelp" hidden></p></div>';
   document.getElementById("installApp").onclick=async()=>{
     if(deferredInstallPrompt){
@@ -603,9 +602,13 @@ function drawInstallButton(){
       try{await promptEvent.prompt();await promptEvent.userChoice;}catch(_){}
       drawInstallButton();return;
     }
+    if(appIsStandalone()&&/android/i.test(navigator.userAgent)){
+      location.href="intent://avel-lumiere.github.io/parole-et-lumiere/#Intent;scheme=https;package=com.android.chrome;end";
+      return;
+    }
     const help=document.getElementById("installHelp");help.hidden=false;
     help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
-      ?"Sur iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil »."
+      ?"Sur iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil ». Sur Android, ouvre cette page dans Chrome pour l’installer séparément."
       :"Dans Chrome, ouvre le menu ⋮ puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
   };
 }
