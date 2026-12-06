@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f4ed">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ma-course-spirituelle/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avel &amp; Lumière">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Avel &amp; Lumière — Foi, bien-être et créations</title>
 <meta name="description" content="Chaque jour, un verset, une méditation et une prière. Découvrez les applications et le blog Avel &amp; Lumière.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,5 +124,10 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
   <p>© 2026 Avel &amp; Lumière · Proposé avec soin.</p>
   <a href="https://avel-lumiere.github.io/confidentialite/">Confidentialité</a>
 </footer>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
 </body>
 </html>
