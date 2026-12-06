@@ -1,0 +1,43 @@
+{
+  "name": "Avel & Lumière",
+  "short_name": "Avel & Lumière",
+  "description": "La page d’accueil Avel & Lumière : La Source du Matin, Ma course spirituelle et le blog.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#f7f4ed",
+  "icons": [
+    {
+      "src": "/ma-course-spirituelle/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ma-course-spirituelle/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/parole-et-lumiere/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "La Source du Matin",
+      "short_name": "La Source",
+      "url": "/parole-et-lumiere/"
+    },
+    {
+      "name": "Ma course spirituelle",
+      "short_name": "Ma course",
+      "url": "/ma-course-spirituelle/"
+    }
+  ]
+}
