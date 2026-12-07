@@ -297,6 +297,17 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   #app:has(.daily-side)>.daily-overview{height:100%;min-height:0}
   nav#nav{position:static;left:auto;right:auto;bottom:auto;transform:none;width:min(760px,calc(100% - 48px));margin:26px auto 12px}
 }
+
+/* Garder les actions visibles sans raccourcir la présentation mobile */
+@media(min-width:720px){
+  .daily-feature .today .cta{margin-top:22px}
+}
+@media(min-width:900px){
+  #app:has(.daily-side){row-gap:14px}
+  #app:has(.daily-side)>.daily-footer{gap:4px}
+  #app:has(.daily-side)>.reactions-bottom{margin-top:0}
+  #app:has(.daily-side)>#installBox{margin:0 auto 8px}
+}
 </style>
 </head>
 <body data-avel-site="course">
