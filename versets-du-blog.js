@@ -7,6 +7,12 @@
   const parisTimeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const parisTime = (now = new Date()) => parisTimeFormat.format(now);
   const isVisible = (entry, now = new Date()) => { const day = parisDay(now); return entry.date < day || (entry.date === day && (!entry.publishAt || parisTime(now) >= entry.publishAt)); };
+  const parisInstant = (date, time) => {
+    const [y, m, d] = date.split("-").map(Number), [h, min] = time.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, h, min);
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+    return guess - (Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute) - guess);
+  };
   const active = day => day >= start;
   const fields = ["title", "reference", "verse", "translation", "meditation", "thought", "prayer"];
 
@@ -43,6 +49,17 @@
     let inFlight = false;
     const visibilityState = () => JSON.stringify(entries.filter(entry => entry.date === initialDay).map(entry => [entry.date, entry.publishAt || "", isVisible(entry)]));
     let lastVisibilityState = visibilityState();
+    let publicationTimer;
+    function schedulePublication() {
+      clearTimeout(publicationTimer);
+      const target = entries.filter(entry => entry.date === initialDay && entry.publishAt)
+        .map(entry => parisInstant(entry.date, entry.publishAt)).filter(time => time > Date.now()).sort((a, b) => a - b)[0];
+      if (target) publicationTimer = window.setTimeout(() => {
+        const state = visibilityState();
+        if (state !== lastVisibilityState) { lastVisibilityState = state; update(); }
+      }, Math.max(1000, target - Date.now() + 250));
+    }
+    schedulePublication();
     async function refresh() {
       if (document.visibilityState === "hidden" || inFlight) return;
       if (parisDay() !== initialDay) {
@@ -63,6 +80,7 @@
           entries = next;
           try { localStorage.setItem(storageKey, JSON.stringify(payload)); } catch {}
         }
+        schedulePublication();
         const nextVisibilityState = visibilityState();
         if (changed || nextVisibilityState !== lastVisibilityState) {
           lastVisibilityState = nextVisibilityState;
