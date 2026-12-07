@@ -308,6 +308,28 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   #app:has(.daily-side)>.reactions-bottom{margin-top:0}
   #app:has(.daily-side)>#installBox{margin:0 auto 8px}
 }
+
+/* Équilibre visuel tablette et ordinateur : contenu recentré, navigation contenue, actions réunies. */
+@media(min-width:720px){
+  .site-switcher{width:min(100%,960px);margin-inline:auto}
+  #app:has(.daily-progress)>.daily-overview{text-align:center}
+  #app:has(.daily-progress) .daily-overview .today{align-items:center}
+  #app:has(.daily-progress) .daily-overview .today .tv{width:min(100%,780px);text-align:center}
+  #app:has(.daily-progress) .daily-feature .today .cta{margin-top:22px;align-self:center;width:min(100%,520px);border-radius:999px}
+}
+@media(min-width:900px){
+  .wrap{max-width:1320px;padding:24px 36px 36px}
+  #app:has(.daily-side){max-width:1200px;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px 24px;row-gap:16px}
+  #app:has(.daily-side)>.daily-overview{height:auto;min-height:0;padding:24px}
+  #app:has(.daily-side) .daily-feature{margin:.5rem 0 0;padding:14px 18px 18px}
+  #app:has(.daily-side) .daily-overview .today .tv{font-size:clamp(1.35rem,1.7vw,1.65rem);line-height:1.5}
+  #app:has(.daily-side) .daily-overview .today .tr{align-self:center;text-align:center}
+  #app:has(.daily-side) .daily-feature .today .cta{margin-top:22px;width:min(100%,500px)}
+  #app:has(.daily-side)>.daily-footer{flex-direction:row;justify-content:center;gap:20px;margin-top:2px}
+  #app:has(.daily-side)>.reactions-bottom{margin-top:0;padding:8px 14px;border:1px solid rgba(245,239,230,.12);border-radius:18px;background:rgba(255,255,255,.05)}
+  #app:has(.daily-side)>#installBox{margin:0 auto 10px}
+  nav#nav{width:min(760px,calc(100% - 48px));margin:22px auto 10px}
+}
 </style>
 </head>
 <body data-avel-site="course">
