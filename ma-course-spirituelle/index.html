@@ -277,6 +277,26 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 @media(max-width:700px){.vt{font-size:1.16rem;line-height:1.48}}
 
 @media(max-width:700px){#app:has(.daily-progress) .daily-feature .today .tv{margin-top:6px}#app:has(.daily-progress) .daily-feature .today #med{margin-top:6px;top:10px}}
+
+/* Mise en page dédiée aux tablettes et aux ordinateurs */
+@media(min-width:720px) and (max-width:899px){
+  .wrap{max-width:980px;padding:26px 28px 36px}
+  #app:has(.daily-side){display:flex;flex-direction:column;align-items:stretch;gap:22px;max-width:780px;margin:0 auto}
+  #app:has(.daily-side)>.daily-overview,#app:has(.daily-side)>.daily-side{width:100%}
+  #app:has(.daily-side)>.daily-side{margin:0;padding:24px}
+  #app:has(.daily-side)>.daily-footer,#app:has(.daily-side)>.reactions-bottom,#app:has(.daily-side)>#installBox{width:100%}
+  nav#nav{position:static;left:auto;right:auto;bottom:auto;transform:none;width:min(760px,calc(100% - 48px));margin:24px auto 16px}
+}
+@media(min-width:900px){
+  .wrap{max-width:1440px;padding:28px clamp(36px,4.2vw,64px) 40px}
+  #app:has(.daily-side){grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:28px;max-width:1360px;margin:0 auto}
+  #app:has(.daily-side)>.daily-footer,#app:has(.daily-side)>.reactions-bottom,#app:has(.daily-side)>#installBox{grid-column:1/-1;justify-self:center;width:100%}
+  #app:has(.daily-side)>.daily-footer{margin-top:0}
+  #app:has(.daily-side)>.reactions-bottom{margin-top:0}
+  #app:has(.daily-side)>#installBox{margin:0 auto 12px}
+  #app:has(.daily-side)>.daily-overview{height:100%;min-height:0}
+  nav#nav{position:static;left:auto;right:auto;bottom:auto;transform:none;width:min(760px,calc(100% - 48px));margin:26px auto 12px}
+}
 </style>
 </head>
 <body data-avel-site="course">
