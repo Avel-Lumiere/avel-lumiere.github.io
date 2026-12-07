@@ -330,6 +330,14 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   #app:has(.daily-side)>#installBox{margin:0 auto 10px}
   nav#nav{width:min(760px,calc(100% - 48px));margin:22px auto 10px}
 }
+
+@media(min-width:900px){
+  #app:has(.daily-side)>.daily-side{align-self:stretch;display:flex;flex-direction:column}
+  #app:has(.daily-side)>.daily-side .side-heading{align-items:center;margin-bottom:16px}
+  #app:has(.daily-side)>.daily-side .side-heading .lk,
+  #app:has(.daily-side)>.daily-side .side-heading .avel-view-count{margin:0}
+  #app:has(.daily-side)>.daily-side .daily-history-bottom{margin-top:auto;padding-top:20px}
+}
 </style>
 </head>
 <body data-avel-site="course">
