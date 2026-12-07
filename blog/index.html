@@ -299,7 +299,17 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
   const WHATSAPP = "https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47";
   const TELEGRAM = "https://t.me/AvelLumiere";
   const app = document.getElementById("app");
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" }).format(new Date());
+  const parisDateFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" });
+  const parisTimeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const today = () => parisDateFormat.format(new Date());
+  const currentParisTime = () => parisTimeFormat.format(new Date());
+  const parisInstant = (date, time) => {
+    const [y, m, d] = date.split("-").map(Number), [h, min] = time.split(":").map(Number);
+    const guess = Date.UTC(y, m - 1, d, h, min);
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+    return guess - (Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute) - guess);
+  };
+  let publicationTimer;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const paras = s => String(s || "").split(/\n+/).filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join("");
   const day = (d, o) => new Intl.DateTimeFormat("fr-FR", o).format(new Date(d + "T12:00:00"));
@@ -320,22 +330,32 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
     "tote-bag-avel-lumiere": { bg: "#f1ddd2", art: tote }
   };
 
+  function schedulePublication(entries) {
+    clearTimeout(publicationTimer);
+    const next = entries.filter(e => e.publishAt && /^\\d{2}:\\d{2}$/.test(e.publishAt)).map(e => parisInstant(e.date, e.publishAt)).filter(t => t > Date.now()).sort((a, b) => a - b)[0];
+    if (next) publicationTimer = setTimeout(() => load(), Math.max(1000, next - Date.now() + 500));
+  }
+
   async function load() {
     try { site = await (await fetch("contenus.json", { cache: "no-cache" })).json(); } catch {}
     let base = { themes: {}, articles: [] };
     try { base = await (await fetch("articles.json", { cache: "no-cache" })).json(); } catch {}
     const map = new Map(base.articles.map(a => [a.id, a]));
+    let feedEntries = [];
     try {
       const feed = await (await fetch("../versets-du-blog.json", { cache: "no-cache" })).json();
-      for (const entry of feed.entries || []) for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
+      feedEntries = feed.entries || [];
+      for (const entry of feedEntries) for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
         const p = entry[field]; if (!p) continue;
         const id = `${entry.date}-${serie}`;
-        map.set(id, { id, date: entry.date, serie, title: p.title, ref: p.reference, version: p.translation, verse: p.verse,
+        map.set(id, { id, date: entry.date, publishAt: entry.publishAt || "", serie, title: p.title, ref: p.reference, version: p.translation, verse: p.verse,
           meditation: p.meditation, thought: p.thought, prayer: p.prayer, theme: (base.themes || {})[key(p.reference)] || map.get(id)?.theme || "" });
       }
     } catch {}
-    articles = [...map.values()].filter(a => a.date <= today).sort((a, b) => b.date.localeCompare(a.date) || a.serie.localeCompare(b.serie));
+    const day = today(), time = currentParisTime();
+    articles = [...map.values()].filter(a => a.date < day || (a.date === day && (!a.publishAt || time >= a.publishAt))).sort((a, b) => b.date.localeCompare(a.date) || a.serie.localeCompare(b.serie));
     render();
+    schedulePublication(feedEntries);
   }
 
   // ——— Éléments réutilisables
@@ -380,7 +400,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
 
       ${star ? `<section class="block"><div class="wrap">
         <div class="verse-day"><div class="pic" role="img" aria-label="Ciel rose et violet au coucher du soleil, derrière des arbres"></div><div class="txt">
-          <p class="eyebrow">${lastDate === today ? "Le verset du jour" : "Dernier verset publié"} · ${esc(day(star.date, { day: "numeric", month: "long" }))}</p>
+          <p class="eyebrow">${lastDate === today() ? "Le verset du jour" : "Dernier verset publié"} · ${esc(day(star.date, { day: "numeric", month: "long" }))}</p>
           <blockquote>« ${esc(star.verse)} »</blockquote><p class="ref">${esc(star.ref)}</p>
           <a class="btn" href="#/article/${star.id}">Lire la méditation</a></div></div>
       </div></section>` : ""}
