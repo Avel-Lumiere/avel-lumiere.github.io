@@ -4,6 +4,9 @@
   const storageKey = "avel-journal-versets-v1";
   const parisFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" });
   const parisDay = (now = new Date()) => parisFormat.format(now);
+  const parisTimeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const parisTime = (now = new Date()) => parisTimeFormat.format(now);
+  const isVisible = (entry, now = new Date()) => { const day = parisDay(now); return entry.date < day || (entry.date === day && (!entry.publishAt || parisTime(now) >= entry.publishAt)); };
   const active = day => day >= start;
   const fields = ["title", "reference", "verse", "translation", "meditation", "thought", "prayer"];
 
@@ -25,7 +28,7 @@
   } catch {}
 
   function verses(series) {
-    return new Map(entries.filter(entry => entry.date <= parisDay()).map(entry => {
+    return new Map(entries.filter(entry => isVisible(entry)).map(entry => {
       const post = entry[series];
       return [entry.date, {
         date: entry.date, ref: post.reference, version: post.translation,
@@ -38,6 +41,8 @@
   function observe(update) {
     const initialDay = parisDay();
     let inFlight = false;
+    const visibilityState = () => JSON.stringify(entries.filter(entry => entry.date === initialDay).map(entry => [entry.date, entry.publishAt || "", isVisible(entry)]));
+    let lastVisibilityState = visibilityState();
     async function refresh() {
       if (document.visibilityState === "hidden" || inFlight) return;
       if (parisDay() !== initialDay) {
@@ -52,10 +57,17 @@
         if (!response.ok) return;
         const payload = await response.json();
         const next = load(payload);
-        if (!next || JSON.stringify(next) === JSON.stringify(entries)) return;
-        entries = next;
-        try { localStorage.setItem(storageKey, JSON.stringify(payload)); } catch {}
-        update();
+        if (!next) return;
+        const changed = JSON.stringify(next) !== JSON.stringify(entries);
+        if (changed) {
+          entries = next;
+          try { localStorage.setItem(storageKey, JSON.stringify(payload)); } catch {}
+        }
+        const nextVisibilityState = visibilityState();
+        if (changed || nextVisibilityState !== lastVisibilityState) {
+          lastVisibilityState = nextVisibilityState;
+          update();
+        }
       } catch {
         // Les lectures déjà reçues restent accessibles hors connexion.
       } finally {
