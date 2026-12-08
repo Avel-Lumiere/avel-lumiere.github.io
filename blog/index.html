@@ -345,7 +345,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
     try {
       const feed = await (await fetch("../versets-du-blog.json", { cache: "no-cache" })).json();
       feedEntries = feed.entries || [];
-      for (const entry of feedEntries) for (const [serie, field] of [["matin", "source"], ["course", "course"]]) {
+      for (const entry of feedEntries) for (const [serie, field] of [["matin", "source"], ["course", "course"], ["blog", "blog"]]) {
         const p = entry[field]; if (!p) continue;
         const id = `${entry.date}-${serie}`;
         map.set(id, { id, date: entry.date, publishAt: entry.publishAt || "", serie, title: p.title, ref: p.reference, version: p.translation, verse: p.verse,
@@ -512,7 +512,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
         <span><b>${esc(titleOf(a))}</b><span class="chips"><span class="chip ${a.serie}">${esc(SERIES[a.serie].short)}</span>${esc(a.ref)}</span></span></a>`;
     }
     if (month) rows += "</div>";
-    return pageHead("🕊️ Rubrique", "Méditations", "Un verset, une méditation, une pensée et une prière chaque jour, publiés dans nos deux applications.") + `<div class="wrap page">
+    return pageHead("🕊️ Rubrique", "Méditations", "Un verset, une méditation, une pensée et une prière chaque jour, dans nos deux applications et sur le blog.") + `<div class="wrap page">
       <div class="filters" role="group" aria-label="Filtrer">
         <button data-serie="" aria-pressed="${!filter.serie}">Toutes</button>
         <button data-serie="matin" aria-pressed="${filter.serie === "matin"}">La Source du Matin</button>
