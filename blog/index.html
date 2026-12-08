@@ -240,8 +240,25 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
 .site-switcher [aria-current="page"]{background:var(--ink);color:#fff}
 @media(max-width:600px){.site-switcher{justify-content:flex-start;width:calc(100% - 32px);border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 11px}}
 </style>
+
+<style>
+body[data-blog-mode="construction"] header,
+body[data-blog-mode="construction"] footer{display:none!important}
+body[data-blog-mode="construction"] #app{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:32px 18px}
+.construction-page{width:min(100%,760px);padding:clamp(28px,6vw,58px);border:1px solid rgba(46,58,110,.12);border-radius:28px;background:linear-gradient(145deg,#fffaf2,#f3e7df);color:#29345f;text-align:center;box-shadow:0 24px 60px -38px rgba(32,39,70,.45)}
+.construction-label{margin:0 0 12px;color:#a86d31;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.construction-page h1{margin:0;font:600 clamp(2rem,5vw,3rem)/1.15 Georgia,serif;color:#29345f}
+.construction-page>p:not(.construction-label){max-width:560px;margin:18px auto 0;color:#626a80;font-size:1.05rem;line-height:1.7}
+.construction-page .construction-note{font-size:.95rem!important}
+.construction-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px auto 0}
+.construction-links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;background:#2e3a6e;color:#fff;font-weight:700;text-decoration:none}
+.construction-links a:hover{background:#202b59}
+.construction-home{display:inline-block;margin-top:24px;color:#2e3a6e;font-weight:700;text-underline-offset:3px}
+@media(max-width:520px){body[data-blog-mode="construction"] #app{min-height:calc(100vh - 78px);padding:22px 14px}.construction-page{padding:30px 20px;border-radius:22px}.construction-links{flex-direction:column}.construction-links a{width:100%}}
+</style>
+
 </head>
-<body>
+<body data-blog-mode="construction">
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="#/" aria-label="Avel &amp; Lumière, accueil"><i aria-hidden="true"></i><b>Avel &amp; Lumière</b></a>
@@ -275,7 +292,19 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
   <a href="https://avel-lumiere.github.io/ma-course-spirituelle/">Ma course spirituelle</a>
   <span aria-current="page">Blog Avel &amp; Lumière</span>
 </div>
-<main id="app" tabindex="-1"><div class="wrap empty">Chargement…</div></main>
+<main id="app" tabindex="-1">
+  <section class="construction-page">
+    <p class="construction-label">Blog Avel &amp; Lumière</p>
+    <h1>Le blog est en construction</h1>
+    <p>Nous préparons les prochaines publications. Pour le moment, il n’y a pas de nouvel article à publier.</p>
+    <p class="construction-note">Les méditations quotidiennes restent disponibles dans nos deux applications.</p>
+    <div class="construction-links">
+      <a href="https://avel-lumiere.github.io/parole-et-lumiere/">La Source du Matin</a>
+      <a href="https://avel-lumiere.github.io/ma-course-spirituelle/">Ma course spirituelle</a>
+    </div>
+    <a class="construction-home" href="https://avel-lumiere.github.io/">Retour à l’accueil Avel &amp; Lumière</a>
+  </section>
+</main>
 <footer class="foot">
   <div class="wrap">
     <div class="cols">
@@ -299,6 +328,7 @@ footer.foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(25
   const WHATSAPP = "https://whatsapp.com/channel/0029VbDYUq02kNFm2aootG47";
   const TELEGRAM = "https://t.me/AvelLumiere";
   const app = document.getElementById("app");
+  if (document.body.dataset.blogMode === "construction") return;
   const parisDateFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" });
   const parisTimeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const today = () => parisDateFormat.format(new Date());
