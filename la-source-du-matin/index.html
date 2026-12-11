@@ -62,6 +62,32 @@ h2{font:500 1.75rem var(--serif);margin:30px 0 6px}
 .big{display:inline-block;margin-top:10px;background:var(--green);color:#fff;border-radius:999px;padding:13px 28px;font-weight:600;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* Identité visuelle modernisée — ivoire, or doux et argent */
+:root{--ink:#37352f;--muted:#77736a;--green:#9a7a43;--card:rgba(255,255,255,.88);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Karla",system-ui,sans-serif}
+body{background-color:#f5f1e8;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),rgba(245,241,232,.88) 58%,rgba(232,226,214,.92))}
+.wrap{max-width:720px;padding:26px 20px 90px}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 22px;text-align:left}
+.brand-mark{width:48px;height:48px;flex:0 0 48px;color:#b18b4e}
+.brand-name{font:600 1.65rem/1.05 var(--serif);letter-spacing:.015em;color:#48443d}
+.brand-sub{font:500 .68rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#89847a;margin-top:5px}
+.kick{font-size:.76rem;letter-spacing:.2em;color:#9a7a43}
+.day{font-size:1rem;color:#817b70;margin:5px 0 16px}
+h1{font-size:2rem;color:#4a463e;margin:0 0 18px}
+.vcard,.notes,.don,.item{border:1px solid rgba(177,139,78,.16);box-shadow:0 14px 38px rgba(89,76,52,.08);backdrop-filter:blur(8px)}
+.vt{font-size:1.55rem;line-height:1.55}
+.vr{color:#987643}
+.pb{border-color:rgba(177,139,78,.4);transition:transform .18s,background .18s}
+.pb:active{transform:scale(.98)}
+.pb.on,.durs button.on,.big{background:#9a7a43;border-color:#9a7a43;color:#fff}
+.silence{background:rgba(231,226,216,.82);border:1px solid rgba(177,139,78,.12)}
+.thought,.prayer{border-color:#b18b4e}
+.notes textarea{border-color:rgba(177,139,78,.25)}
+.foot a,.link{color:#927342}
+.chip{background:rgba(255,255,255,.82);border:1px solid rgba(177,139,78,.16)}
+.toast{background:#48443d}
+@media(max-width:480px){.wrap{padding:20px 15px 76px}.brand{margin-bottom:18px}.brand-mark{width:42px;height:42px;flex-basis:42px}.brand-name{font-size:1.48rem}.vt{font-size:1.38rem}}
+
 </style>
 </head>
 <body data-avel-site="matin">
@@ -128,6 +154,7 @@ function drawInstall(){
 function renderDay(){
   const now=new Date(), day=iso(now), v=verseOfDay(now), note=(allNotes()[day]||{}).text||"";
   app.innerHTML=`
+    <header class="brand" aria-label="La Source du Matin — Parole et prière"><svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 49C29 46 43 34 49 12C28 14 15 26 13 49Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 49C23 37 33 29 47 17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M30 34L28 22M37 27L48 28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><div class="brand-name">La Source du Matin</div><div class="brand-sub">Parole &amp; Prière</div></div></header>
     <div class="kick">Verset du jour</div><div class="day">${esc(fmt(day))}</div>
     <h1>Parole &amp; Prière</h1>
     <section class="vcard"><div class="vt">« ${esc(v.text)} »</div><div class="vr">${esc(refOf(v))}</div>
@@ -153,7 +180,7 @@ function renderDay(){
   document.querySelectorAll(".durs button").forEach(b=>b.onclick=()=>{ tMin=+b.dataset.m; tLeft=tMin*60; tStop(); tDraw(); });
   $("#tgo").onclick=()=>{ if(tRun){ tStop(); tDraw(); return; } if(tLeft===0) tLeft=tMin*60; tRun=true;
     tId=setInterval(()=>{ tLeft=Math.max(0,tLeft-1); if(tLeft===0) tStop(); tDraw(); },1000); tDraw(); };
-  $("#share").onclick=()=>copy(`📖 « ${v.text} » — ${refOf(v)}\n\n🌿 Méditez-le avec La Source du Matin :\n${PAGE_URL}`);
+  $("#share").onclick=async()=>{ const message=`📖 « ${v.text} » — ${refOf(v)}\n\n🌿 Méditez-le avec La Source du Matin :\n${PAGE_URL}`; if(navigator.share){ try{ await navigator.share({title:"La Source du Matin — Parole & Prière",text:message,url:PAGE_URL}); }catch(e){ if(e.name!=="AbortError") copy(message); } } else copy(message); };
   const ta=$("#note"); let h;
   ta.oninput=()=>{ clearTimeout(h); $("#saved").textContent="…"; h=setTimeout(()=>{ $("#saved").textContent = saveNote(day,refOf(v),ta.value) ? (ta.value.trim()?"Enregistré sur cet appareil":"") : "⚠️ Ce navigateur ne peut pas garder vos notes : pensez à les copier."; },500); };
   $("#copyNote").onclick=()=>copy(`📖 « ${v.text} » — ${refOf(v)}\n\n✍️ Mes notes\n${ta.value.trim()}`);
