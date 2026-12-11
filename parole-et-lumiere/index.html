@@ -165,6 +165,27 @@ body[data-avel-site="matin"] #app .foot{color:#958675}
 body[data-avel-site="matin"] .install-box{border-radius:20px}
 @media(max-width:600px){body[data-avel-site="matin"] .site-switcher{border-radius:18px}body[data-avel-site="matin"] #app>header{padding-top:24px}}
 
+
+/* Corrections d'affichage mobile — contraste et boutons */
+body[data-avel-site="matin"] .site-switcher [aria-current="page"]{color:#fff;background:#2e3a6e}
+body[data-avel-site="matin"] #app .verse .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;width:100%;margin:16px auto 0}
+body[data-avel-site="matin"] #app .verse .secondary{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto;max-width:min(100%,290px);min-height:48px;
+  padding:11px 22px;margin:0;
+  border:1px solid #a87943;border-radius:999px;
+  background:#a87943;color:#fff;
+  font:600 1rem/1.25 "Nunito Sans",system-ui,sans-serif;
+  text-align:center;text-decoration:none;text-underline-offset:0;
+  white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+  text-shadow:none;
+}
+body[data-avel-site="matin"] #app .verse .secondary:hover{background:#89663d;color:#fff}
+@media(max-width:420px){
+ body[data-avel-site="matin"] #app .verse .actions{flex-direction:column;gap:10px}
+ body[data-avel-site="matin"] #app .verse .secondary{width:min(100%,280px);max-width:100%;padding:12px 18px;font-size:.95rem}
+}
+
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
