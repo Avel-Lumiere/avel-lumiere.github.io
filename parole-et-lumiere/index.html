@@ -144,6 +144,27 @@ h1:after{margin-top:8px}
 @media(max-width:700px){.verse.verse-with-quote::before{top:23px}.verse.verse-with-quote>*{transform:translateY(-8px)}}
 
 @media(max-width:700px){.verse.verse-with-quote>.vt{font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.55}}
+
+/* Modernisation La Source du Matin — Avel & Lumière */
+:root{--ink:#463c35;--muted:#817467;--gold:#bd8748;--cream:#f7f1e7;--card:#fffdf9}
+body[data-avel-site="matin"]{background:radial-gradient(ellipse at 50% 0%,rgba(232,196,145,.24),transparent 42%),linear-gradient(180deg,#f8f3e9,#f2e9dc);color:var(--ink)}
+body[data-avel-site="matin"] .site-switcher{border-color:rgba(160,119,70,.2);background:rgba(255,253,248,.72);border-radius:999px}
+body[data-avel-site="matin"] .site-switcher a,body[data-avel-site="matin"] .site-switcher span{color:#80674b}
+body[data-avel-site="matin"] #app>header{padding:34px 20px 24px;text-align:center}
+body[data-avel-site="matin"] #app>header .edition{color:#a87943;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+body[data-avel-site="matin"] #app>header h1{color:#493d34;font-family:Georgia,serif;font-weight:500;letter-spacing:.01em}
+body[data-avel-site="matin"] #app>header .kick{color:#9a754c;letter-spacing:.12em;text-transform:uppercase}
+body[data-avel-site="matin"] #app>header .sun{width:62px;height:62px;margin:12px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f9dfaa,#d99c50 72%);box-shadow:0 0 0 12px rgba(217,156,80,.1),0 0 42px rgba(217,156,80,.2)}
+body[data-avel-site="matin"] #app .verse,body[data-avel-site="matin"] #app .card{border:1px solid rgba(169,130,83,.2);border-radius:24px;background:rgba(255,253,249,.88);box-shadow:0 18px 48px rgba(92,70,43,.08)}
+body[data-avel-site="matin"] #app .vt{color:#514238;font-family:Georgia,serif}
+body[data-avel-site="matin"] #app .vr,body[data-avel-site="matin"] #app .sig{color:#a87943}
+body[data-avel-site="matin"] #app .read,body[data-avel-site="matin"] #app .secondary{border-radius:999px;background:#a87943;color:#fff;border:1px solid #a87943}
+body[data-avel-site="matin"] #app .read:hover,body[data-avel-site="matin"] #app .secondary:hover{background:#89663d}
+body[data-avel-site="matin"] #app .history-footer{color:#786957}
+body[data-avel-site="matin"] #app .foot{color:#958675}
+body[data-avel-site="matin"] .install-box{border-radius:20px}
+@media(max-width:600px){body[data-avel-site="matin"] .site-switcher{border-radius:18px}body[data-avel-site="matin"] #app>header{padding-top:24px}}
+
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
@@ -555,7 +576,7 @@ function render(){
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
     </header>
-    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" id="verse-card" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
       <a class="read" href="#meditation/${day}">Méditer</a>
       <div class="actions"><button class="secondary" id="share">${copied?"Lien copié !":"Partager le verset"}</button>
       <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a></div></section>`}
