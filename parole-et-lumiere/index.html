@@ -186,6 +186,26 @@ body[data-avel-site="matin"] #app .verse .secondary:hover{background:#89663d;col
  body[data-avel-site="matin"] #app .verse .secondary{width:min(100%,280px);max-width:100%;padding:12px 18px;font-size:.95rem}
 }
 
+
+/* Correction demandée : deux liens d'action sur une seule ligne, noirs et sans encadrement */
+body[data-avel-site="matin"] #app .verse .actions{
+  display:flex;flex-direction:row;flex-wrap:nowrap;
+  align-items:center;justify-content:center;gap:clamp(8px,3vw,22px);
+  width:100%;margin:16px auto 0;
+}
+body[data-avel-site="matin"] #app .verse .actions .secondary{
+  display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;
+  width:auto;max-width:none;min-width:0;min-height:44px;
+  margin:0;padding:6px 2px;
+  border:0;border-radius:0;background:transparent;
+  color:#24211e;font:600 clamp(.72rem,3.3vw,.92rem)/1.25 "Nunito Sans",system-ui,sans-serif;
+  text-align:center;text-decoration:none;text-shadow:none;
+  white-space:nowrap;box-shadow:none;
+}
+body[data-avel-site="matin"] #app .verse .actions .secondary:hover{
+  border:0;background:transparent;color:#24211e;text-decoration:underline;
+}
+
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
