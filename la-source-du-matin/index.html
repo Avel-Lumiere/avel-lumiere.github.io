@@ -88,6 +88,40 @@ h1{font-size:2rem;color:#4a463e;margin:0 0 18px}
 .toast{background:#48443d}
 @media(max-width:480px){.wrap{padding:20px 15px 76px}.brand{margin-bottom:18px}.brand-mark{width:42px;height:42px;flex-basis:42px}.brand-name{font-size:1.48rem}.vt{font-size:1.38rem}}
 
+
+/* Accueil Avel & Lumière — déclinaison validée */
+:root{--ink:#4b2118;--muted:#80665b;--green:#a66a25;--card:rgba(255,250,242,.94)}
+body{color:var(--ink);background-color:#f8efe2;background-image:radial-gradient(ellipse at 82% 24%,rgba(255,207,111,.58),transparent 28%),radial-gradient(ellipse at 12% 2%,rgba(224,238,188,.55),transparent 25%),linear-gradient(180deg,#fff8ef 0%,#f8e6ca 48%,#f7efe5 100%)}
+.wrap{max-width:760px;padding:22px 18px 90px}
+.brand{display:flex;flex-direction:column;gap:0;margin:0 auto 8px;text-align:center}
+.brand-mark{width:190px;height:86px;flex:auto;color:#b66b31;margin-bottom:0}
+.brand-kicker{font:600 1.12rem/1.1 var(--serif);color:#a94f32;margin:0 0 4px}
+.brand-name{font:600 clamp(2rem,7vw,3.2rem)/.98 var(--serif);color:#4b2118;letter-spacing:-.025em}
+.brand-sub{font:600 1.25rem/1.2 var(--serif);letter-spacing:.02em;text-transform:none;color:#4b2118;margin-top:5px}
+.welcome{text-align:center;padding:18px 8px 26px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,218,153,.22));border-radius:26px 26px 0 0}
+.welcome .day{display:inline-block;border:2px solid #d99a32;border-radius:999px;padding:7px 20px;margin:0 0 12px;color:#633322;background:rgba(255,250,241,.72)}
+.welcome h1{font:italic 600 clamp(1.7rem,5.4vw,2.55rem)/1.08 var(--serif);color:#54251b;margin:4px 0 10px}
+.welcome-rule{width:38%;height:8px;margin:14px auto 0;border-top:4px solid #d99a32;border-radius:50%;transform:rotate(-2deg)}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.quick{min-height:104px;display:grid;grid-template-columns:58px 1fr 22px;align-items:center;gap:8px;text-align:left;padding:14px;border:2px solid rgba(255,255,255,.96);border-radius:24px;background:linear-gradient(145deg,#fffdf8,#f9e6c9);box-shadow:0 8px 18px rgba(111,72,35,.12);font:600 1.35rem/1.02 var(--serif);color:#4b2118;cursor:pointer}
+.quick-icon{font:2.5rem/1 var(--serif);color:#c78319;text-align:center}
+.quick b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4c66e;color:#54251b;font:700 1.5rem var(--sans)}
+.vcard{position:relative;margin-top:0;padding:48px 22px 24px;border:2px solid rgba(255,255,255,.98);border-radius:28px;background:linear-gradient(115deg,rgba(255,248,235,.96),rgba(255,255,255,.9));box-shadow:0 12px 28px rgba(111,72,35,.13)}
+.verse-label{position:absolute;top:0;left:50%;transform:translate(-50%,-2px);padding:5px 28px;border-radius:0 0 22px 22px;background:#d99212;color:white;font:600 1.2rem var(--serif);white-space:nowrap}
+.vt{font:italic 600 clamp(1.35rem,4.7vw,1.9rem)/1.22 var(--serif);color:#4b2118}
+.vr{display:inline-block;margin-top:14px;padding:6px 20px;border-radius:999px;background:#ffe0a2;color:#54251b;font:600 1rem var(--serif)}
+.acts .pb{background:#fff8ed;color:#75471e;border-color:#d9a24e}
+.acts .pb.on,.pb.on,.durs button.on,.big{background:#a96b24;border-color:#a96b24;color:#fff}
+h2{color:#57291d}
+.refl,.thought,.prayer p{color:#745c50}
+.thought{background:rgba(255,249,238,.8);border-left-color:#d49a3e;border-radius:0 14px 14px 0;padding:12px 15px}
+.silence{background:rgba(244,229,205,.9);border-color:rgba(211,158,76,.22)}
+.prayer{border-left-color:#d49a3e}
+.notes,.don,.item{background:rgba(255,252,246,.92);border-color:rgba(211,158,76,.2)}
+.foot a,.link{color:#98601f}
+.chip{color:#6b3924}
+@media(max-width:480px){.wrap{padding:16px 13px 76px}.brand-mark{width:164px;height:74px}.brand-name{font-size:2.25rem}.brand-sub{font-size:1.12rem}.quick{min-height:92px;padding:10px;font-size:1.2rem;grid-template-columns:42px 1fr 20px}.quick-icon{font-size:2rem}.welcome{padding:14px 6px 20px}.vcard{padding-left:16px;padding-right:16px}}
+
 </style>
 </head>
 <body data-avel-site="matin">
@@ -154,18 +188,18 @@ function drawInstall(){
 function renderDay(){
   const now=new Date(), day=iso(now), v=verseOfDay(now), note=(allNotes()[day]||{}).text||"";
   app.innerHTML=`
-    <header class="brand" aria-label="La Source du Matin — Parole et prière"><svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 49C29 46 43 34 49 12C28 14 15 26 13 49Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 49C23 37 33 29 47 17" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M30 34L28 22M37 27L48 28" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><div class="brand-name">La Source du Matin</div><div class="brand-sub">Parole &amp; Prière</div></div></header>
-    <div class="kick">Verset du jour</div><div class="day">${esc(fmt(day))}</div>
-    <h1>Parole &amp; Prière</h1>
-    <section class="vcard"><div class="vt">« ${esc(v.text)} »</div><div class="vr">${esc(refOf(v))}</div>
+    <header class="brand" aria-label="Avel & Lumière — La Source du Matin"><svg class="brand-mark" viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="110" cy="35" r="25" fill="#E8A33D"/><path d="M12 52C48 34 72 43 108 55C145 68 174 59 208 43" stroke="#A94F32" stroke-width="7" stroke-linecap="round"/><path d="M18 67C58 52 79 58 110 68C143 79 174 71 203 59" stroke="#C8892D" stroke-width="5" stroke-linecap="round"/><path d="M43 81C76 71 93 75 113 81C137 88 159 84 179 77" stroke="#E8B85D" stroke-width="4" stroke-linecap="round"/></svg><div><div class="brand-kicker">Avel &amp; Lumière</div><div class="brand-name">La Source du Matin</div><div class="brand-sub">Parole &amp; Prière</div></div></header>
+    <section class="welcome"><div class="day">${esc(fmt(day))}</div><h1>Commencer la journée<br>avec la Parole de Dieu</h1><div class="welcome-rule"></div></section>
+    <nav class="quick-grid" aria-label="Accès rapides"><button class="quick" data-jump="vcard"><span class="quick-icon">▱</span><span>Verset<br>du jour</span><b>›</b></button><button class="quick" data-jump="meditation"><span class="quick-icon">♧</span><span>Méditation</span><b>›</b></button><button class="quick" data-jump="thought"><span class="quick-icon">☼</span><span>Pensée<br>du jour</span><b>›</b></button><button class="quick" data-jump="prayer"><span class="quick-icon">♧</span><span>Prière</span><b>›</b></button></nav>
+    <section class="vcard" id="vcard"><div class="verse-label">Verset du jour</div><div class="vt">« ${esc(v.text)} »</div><div class="vr">${esc(refOf(v))}</div>
       <div class="acts"><button class="pb" id="share">📖 Partager le verset</button></div></section>
-    <h2>Méditer</h2><p class="refl">${esc(v.reflection)}</p>
-    ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
+    <h2 id="meditation">Méditation</h2><p class="refl">${esc(v.reflection)}</p>
+    ${v.thought?`<p class="thought" id="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
     <div class="by">Méditation proposée par Avel &amp; Lumière</div>
     <section class="silence"><div style="font-size:.9rem;color:var(--muted)">Temps de silence avec Dieu</div>
       <div class="clock" id="clock"></div><div class="durs">${[2,5,10].map(m=>`<button data-m="${m}">${m} min</button>`).join("")}</div>
       <button class="pb on" id="tgo" style="padding:12px 30px;font-weight:600"></button></section>
-    <section class="prayer"><h2>Prière</h2><p>${esc(v.prayer)}</p></section>
+    <section class="prayer" id="prayer"><h2>Prière</h2><p>${esc(v.prayer)}</p></section>
     <section class="notes"><h2>Mes notes</h2>
       <p class="hint">Votre page blanche : ce que ce verset vous inspire, ce que vous voulez confier à Dieu… Vos notes restent sur cet appareil et ne sont lues par personne d'autre.</p>
       <textarea id="note" placeholder="Écrire ici…">${esc(note)}</textarea>
