@@ -33,7 +33,7 @@ body{margin:0;font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--fg);
 main{position:relative;min-height:100vh;padding:0 0 40px;background:linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 30%,#f3e4ee 65%,#e7e8f6 100%)}
 .tint{position:fixed;inset:0;pointer-events:none;transition:background-color .6s;z-index:0}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:16px}
-header{text-align:center;padding:20px 0 0;position:relative}
+header{text-align:center;padding:20px 0 0;position:relative}\n.app-opening-logo{display:block;width:92px;height:92px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
 .sun{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#ffe2a8 0%,#f6c27a 55%,rgba(246,194,122,0) 72%);box-shadow:0 0 60px 18px rgba(246,194,122,.35)}
 h1{margin:0;font:600 clamp(1.8rem,6.5vw,2.15rem)/1.1 "Lora",serif;color:var(--ink)}
 h1:after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin:12px auto 0}
@@ -596,6 +596,7 @@ function render(){
   if(route && !waiting){
     app.innerHTML=`<a class="reading-back" href="#accueil">‹ Revenir au verset</a>
       <header class="reading-heading">
+        <img class="app-opening-logo" src="icons/icon-192.png" alt="Logo La Source du Matin" width="92" height="92">
         <p class="edition">La Source du matin</p>
         <h1>Parole &amp; Lumière</h1>
         <p class="date">${esc(fmt(day))}</p>
