@@ -1,0 +1,14 @@
+{
+  "id": "/blog/",
+  "name": "Le Blog — Avel & Lumière",
+  "short_name": "Le Blog",
+  "description": "Méditations, bien-être, livres, ateliers, talents et partages.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf7f1",
+  "theme_color": "#fbf7f1",
+  "icons": [{ "src": "icons/blog-avel-lumiere.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
