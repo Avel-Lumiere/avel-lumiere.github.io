@@ -41,6 +41,18 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Le Blog",
+      "short_name": "Le Blog",
+      "url": "/blog/",
+      "icons": [
+        {
+          "src": "/blog/icons/blog-avel-lumiere.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
