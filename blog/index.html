@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avel &amp; Lumière — Foi, bien-être et créations</title>
+<title>Le Blog — Avel &amp; Lumière</title>
 <meta name="description" content="Avel &amp; Lumière : méditations, bien-être, livres, ateliers, talents et la boutique de la marque. Un lieu vivant pour faire entrer la lumière dans votre quotidien.">
 <meta property="og:title" content="Avel &amp; Lumière — Foi, bien-être et créations">
 <meta property="og:description" content="Méditations, bien-être, livres, ateliers, talents et boutique.">
@@ -12,7 +12,10 @@
 <meta property="og:image" content="https://avel-lumiere.github.io/parole-et-lumiere/parole-et-lumiere-pastel.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#fbf7f1">
-<link rel="icon" type="image/png" href="../parole-et-lumiere/icons/icon-192.png">
+<meta name="application-name" content="Le Blog">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/blog-avel-lumiere.svg">
+<link rel="apple-touch-icon" href="icons/blog-avel-lumiere.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -617,6 +620,11 @@ body[data-blog-mode="construction"] #app{min-height:calc(100vh - 90px);display:g
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   load();
 })();
+
+// Le Blog possède son propre périmètre PWA et son cache indépendant.
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+}
 </script>
 </body>
 </html>
