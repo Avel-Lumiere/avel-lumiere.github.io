@@ -11,10 +11,16 @@
   "theme_color": "#f7f4ed",
   "icons": [
     {
-      "src": "/assets/logo-avel-lumiere.png",
-      "sizes": "192x192 512x512",
-      "type": "image/png",
+      "src": "/assets/avel-lumiere-logo-sans-rayons-v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/avel-lumiere-logo-sans-rayons-v2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
