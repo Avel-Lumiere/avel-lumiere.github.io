@@ -86,6 +86,7 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 </style>
 </head>
 <body>
+<div class="app-opening" id="home-opening" role="status" aria-label="Ouverture de Avel &amp; Lumière"><div class="app-opening-content"><img src="/assets/avel-lumiere-logo-sans-rayons-v2.svg" alt="Logo officiel Avel &amp; Lumière"><div class="app-opening-copy"><strong>Avel &amp; Lumière</strong><span>Un instant de lumière</span></div></div></div>
 
 <header class="wrap topbar">
   <a class="brand" href="/" aria-label="Avel &amp; Lumière, accueil">
@@ -144,13 +145,14 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 <script>
 const homeOpening = document.getElementById("home-opening");
 const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-const launchAlreadyShown = sessionStorage.getItem("avel-launch-shown") === "1";
 if (homeOpening) {
-  if (!isInstalledApp || launchAlreadyShown) {
+  if (!isInstalledApp) {
     homeOpening.remove();
   } else {
-    sessionStorage.setItem("avel-launch-shown", "1");
-    window.setTimeout(() => homeOpening.remove(), 1450);
+    window.setTimeout(() => {
+      homeOpening.style.opacity = "0";
+      window.setTimeout(() => homeOpening.remove(), 350);
+    }, 1400);
   }
 }
 
