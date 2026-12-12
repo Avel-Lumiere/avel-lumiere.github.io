@@ -359,9 +359,17 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 
 @media(max-width:700px){#app:has(.daily-progress) .daily-overview .daily-feature{padding-bottom:34px}
   #app:has(.daily-progress) .daily-feature .today{position:static;margin-top:8px}}
+
+/* Écran de lancement : logo officiel de l'application */
+#app-launch-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#fdf6ec;opacity:1;transition:opacity .35s ease}
+#app-launch-screen img{display:block;width:min(64vw,280px);height:min(64vw,280px);object-fit:contain;border-radius:50%}
+#app-launch-screen.is-hidden{opacity:0;pointer-events:none}
 </style>
 </head>
 <body data-avel-site="course">
+<div id="app-launch-screen" role="status" aria-label="Ouverture de Ma course spirituelle"><img src="icons/icon-512.png" alt="Logo officiel rond de Ma course spirituelle"></div>
+<script>(function(){const screen=document.getElementById("app-launch-screen");const installed=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(!installed){screen.remove();return;}window.setTimeout(()=>{screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),400);},1250);})();</script>
+
 <div class="wrap">
   <header>
     <img class="app-opening-logo" src="icons/icon-192.png" alt="Logo Ma course spirituelle" width="92" height="92">
