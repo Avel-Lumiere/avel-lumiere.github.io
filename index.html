@@ -111,14 +111,14 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
       <p class="section-note">Des ressources pour méditer, grandir et partager, chaque jour.</p>
     </div>
     <div class="cards">
-      <a class="card" data-app-opening="La Source du Matin" data-app-logo="/parole-et-lumiere/icons/icon-source-du-matin.webp?v=official-20261212" href="https://avel-lumiere.github.io/parole-et-lumiere/">
+      <a class="card" href="https://avel-lumiere.github.io/parole-et-lumiere/">
         <img class="app-logo" src="/parole-et-lumiere/icons/icon-source-du-matin.webp?v=official-20261212" alt="" aria-hidden="true" width="48" height="48">
         <span class="card-kicker">Application · Parole &amp; prière</span>
         <h3>La Source du Matin</h3>
         <p>Un moment de calme avec un verset, une méditation, un temps de silence et une prière.</p>
         <span class="card-action">Ouvrir l’application <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="card" data-app-opening="Ma course spirituelle" data-app-logo="/ma-course-spirituelle/icons/icon-192.png" href="https://avel-lumiere.github.io/ma-course-spirituelle/">
+      <a class="card" href="https://avel-lumiere.github.io/ma-course-spirituelle/">
         <img class="app-logo" src="/ma-course-spirituelle/icons/icon-192.png" alt="" aria-hidden="true" width="48" height="48">
         <span class="card-kicker">Application mobile</span>
         <h3>Ma course spirituelle</h3>
@@ -143,26 +143,6 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 const homeOpening = document.getElementById("home-opening");
 if (homeOpening) window.setTimeout(() => homeOpening.remove(), 1450);
 
-document.querySelectorAll("[data-app-opening]").forEach(card => {
-  card.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const destination = card.href;
-    const name = card.dataset.appOpening;
-    const logo = card.dataset.appLogo;
-    const screen = document.createElement("div");
-    screen.className = "app-opening";
-    screen.setAttribute("role", "status");
-    screen.setAttribute("aria-live", "polite");
-    screen.innerHTML = '<div class="app-opening-content"><img alt=""><div class="app-opening-copy"><strong></strong><span>Un instant de lumière</span></div></div>';
-    const image = screen.querySelector("img");
-    image.src = logo;
-    image.alt = "Logo " + name;
-    screen.querySelector("strong").textContent = name;
-    document.body.appendChild(screen);
-    window.setTimeout(() => { window.location.href = destination; }, 1350);
-  });
-});
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
