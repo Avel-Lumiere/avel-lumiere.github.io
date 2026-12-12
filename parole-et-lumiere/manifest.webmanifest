@@ -1,7 +1,7 @@
 {
-  "name": "La Source du Matin — Parole & Prière",
+  "name": "La Source du Matin — Parole & Lumière",
   "short_name": "La Source du Matin",
-  "description": "Versets à méditer, réflexions et prières quotidiennes. Proposé par Avel & Lumière.",
+  "description": "Un verset, une méditation et une prière chaque jour.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -11,22 +11,10 @@
   "theme_color": "#fdf6ec",
   "icons": [
     {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "icons/icon-source-du-matin.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
