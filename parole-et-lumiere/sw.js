@@ -1,10 +1,54 @@
-// La Source du Matin – fonctionnement hors ligne (réseau d'abord, sinon la copie gardée)
-const CACHE = "pel-v15";
-const FILES = ["./", "./index.html", "../versets-du-blog.js", "./manifest.webmanifest", "./icons/icon-source-du-matin.svg", "./icons/icon-source-du-matin.webp", "./icons/icon-192.png", "./icons/icon-512.png", "./fond-meditation.jpg"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(CACHE.split("-")[0]+"-") && k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  if (new URL(e.request.url).pathname.endsWith("/versets-du-blog.json")) return;
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html"))));
+// La Source du Matin — service worker autonome et tolérant aux ressources optionnelles.
+const CACHE = "pel-v16";
+const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
+const OPTIONAL_FILES = [
+  "../versets-du-blog.js",
+  "./icons/icon-source-du-matin.svg",
+  "./icons/icon-source-du-matin.webp",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./fond-meditation.jpg"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(CORE_FILES.map(async file => {
+      try { await cache.add(file); } catch (error) { console.warn("Ressource principale non mise en cache :", file, error); }
+    }));
+    await Promise.all(OPTIONAL_FILES.map(async file => {
+      try { await cache.add(file); } catch (error) { console.warn("Ressource facultative ignorée :", file, error); }
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("pel-") && key !== CACHE).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/versets-du-blog.json")) return;
+  if (!url.pathname.startsWith("/parole-et-lumiere/")) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request, { cache: "no-cache" });
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE);
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (error) {
+      return (await caches.match(request)) || (await caches.match("./index.html")) || Response.error();
+    }
+  })());
 });
