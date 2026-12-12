@@ -680,19 +680,31 @@ function drawInstallButton(){
   if(!installBox)return;
   installBox.innerHTML='<div><button class="install-action" id="installApp" type="button">📲 Installer La Source du Matin</button><p class="install-help" id="installHelp" hidden></p></div>';
   document.getElementById("installApp").onclick=async()=>{
-    if(deferredInstallPrompt){
-      const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
-      try{await promptEvent.prompt();await promptEvent.userChoice;}catch(_){}
-      drawInstallButton();return;
-    }
-    if(appIsStandalone()&&/android/i.test(navigator.userAgent)){
-      location.href="intent://avel-lumiere.github.io/parole-et-lumiere/#Intent;scheme=https;package=com.android.chrome;end";
+    const help=document.getElementById("installHelp");
+    help.hidden=false;
+    if(appIsStandalone()){
+      help.textContent="La Source du Matin est déjà ouverte comme application installée sur cet appareil.";
       return;
     }
-    const help=document.getElementById("installHelp");help.hidden=false;
+    if(deferredInstallPrompt){
+      const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+      try{
+        await promptEvent.prompt();
+        const choice=await promptEvent.userChoice;
+        help.textContent=choice&&choice.outcome==="accepted"
+          ?"Installation acceptée. L’application va être ajoutée à votre écran d’accueil."
+          :"Installation annulée. Vous pouvez réessayer depuis le menu de Chrome.";
+      }catch(_){
+        help.textContent="Chrome n’a pas pu lancer l’installation. Ouvrez le menu ⋮ de Chrome puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
+      }
+      drawInstallButton();
+      const refreshedHelp=document.getElementById("installHelp");
+      if(refreshedHelp){refreshedHelp.hidden=false;refreshedHelp.textContent=help.textContent;}
+      return;
+    }
     help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
-      ?"Sur iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil ». Sur Android, ouvre cette page dans Chrome pour l’installer séparément."
-      :"Dans Chrome, ouvre le menu ⋮ puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
+      ?"Sur iPhone : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil »."
+      :"Pour installer : ouvrez cette page directement dans Google Chrome, touchez le menu ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si cette option n’apparaît pas, Chrome ne propose pas encore l’installation pour cette page.";
   };
 }
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;drawInstallButton();});
