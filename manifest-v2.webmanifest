@@ -11,9 +11,9 @@
   "theme_color": "#f7f4ed",
   "icons": [
     {
-      "src": "/assets/avel-lumiere-logo-sans-rayons-v2.svg",
+      "src": "/assets/logo-avel-lumiere.png",
       "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ],
