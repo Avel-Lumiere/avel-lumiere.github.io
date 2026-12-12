@@ -81,6 +81,8 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 @keyframes opening-in{to{opacity:1}}@keyframes opening-logo{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes opening-rays{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.app-opening:before{animation:none}.app-opening-content{animation:none}}
 
+/* Accueil : aucun rayon lumineux sur l’écran d’ouverture */
+.app-opening:before{display:none!important;content:none!important;background:none!important;animation:none!important}
 </style>
 </head>
 <body>
