@@ -141,7 +141,16 @@ h2{margin-bottom:0;font:500 clamp(1.8rem,4vw,2.65rem)/1.15 var(--serif);letter-s
 </footer>
 <script>
 const homeOpening = document.getElementById("home-opening");
-if (homeOpening) window.setTimeout(() => homeOpening.remove(), 1450);
+const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const launchAlreadyShown = sessionStorage.getItem("avel-launch-shown") === "1";
+if (homeOpening) {
+  if (!isInstalledApp || launchAlreadyShown) {
+    homeOpening.remove();
+  } else {
+    sessionStorage.setItem("avel-launch-shown", "1");
+    window.setTimeout(() => homeOpening.remove(), 1450);
+  }
+}
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
