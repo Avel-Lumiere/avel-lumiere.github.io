@@ -1,6 +1,6 @@
 // Ma Course Spirituelle — service worker autonome.
 const CACHE_PREFIX = "mcs-";
-const CACHE = "mcs-v40";
+const CACHE = "mcs-v41";
 const APP_PATH = new URL(self.registration.scope).pathname;
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 const OPTIONAL_FILES = [
