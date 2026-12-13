@@ -1,7 +1,7 @@
 // La Source du Matin — fonctionnement hors ligne
 // Cache strictement limité à cette application.
 const CACHE_PREFIX = "sdm-";
-const CACHE = "sdm-v5";
+const CACHE = "sdm-v6";
 const APP_PATH = new URL(self.registration.scope).pathname;
 const FILES = [
   "./",
