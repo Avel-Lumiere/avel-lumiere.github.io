@@ -625,7 +625,7 @@ function render(){
   const index=archived?prev.findIndex(entry=>entry.date===archived.date):-1;
   app.innerHTML=`<header>
       <p class="edition">La Source du matin</p>
-      <div class="sun" aria-hidden="true"></div>
+      
       <h1>Parole et Prière</h1>
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
