@@ -362,14 +362,18 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 @media(max-width:700px){#app:has(.daily-progress) .daily-overview .daily-feature{padding-bottom:34px}
   #app:has(.daily-progress) .daily-feature .today{position:static;margin-top:8px}}
 
-/* Écran de lancement : logo officiel de l'application */
-#app-launch-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#fdf6ec;opacity:1;transition:opacity .35s ease}
-#app-launch-screen img{display:block;width:min(64vw,280px);height:min(64vw,280px);object-fit:contain;border-radius:50%}
+/* Écran de lancement lumineux : rayons dorés et logo parfaitement rond */
+#app-launch-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.92) 0 13%,rgba(255,250,239,.7) 30%,transparent 62%),repeating-conic-gradient(from -8deg at 50% 48%,rgba(239,204,153,.34) 0deg 8deg,rgba(255,250,239,.12) 8deg 16deg),#fffaf1;opacity:1;transition:opacity .45s ease}
+#app-launch-screen .launch-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;transform:translateY(-1vh);padding:24px}
+#app-launch-screen img{display:block;width:min(58vw,236px);height:min(58vw,236px);object-fit:cover;border-radius:50%;clip-path:circle(50%);box-shadow:0 12px 42px rgba(104,76,48,.16)}
+#app-launch-screen .launch-title{margin:28px 0 0;color:#8b6249;font:600 clamp(1.45rem,6vw,2rem)/1.2 "Lora",Georgia,serif}
+#app-launch-screen .launch-tagline{margin:34px 0 0;color:#8b8178;font:500 .9rem/1.4 "Nunito Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #app-launch-screen.is-hidden{opacity:0;pointer-events:none}
+@media(max-width:380px){#app-launch-screen img{width:56vw;height:56vw}#app-launch-screen .launch-title{font-size:1.4rem}}
 </style>
 </head>
 <body data-avel-site="course">
-<div id="app-launch-screen" role="status" aria-label="Ouverture de Ma course spirituelle"><img src="icons/icon-512.png" alt="Logo officiel rond de Ma course spirituelle"></div>
+<div id="app-launch-screen" role="status" aria-label="Ouverture de Ma course spirituelle"><div class="launch-content"><img src="icons/icon-512.png" alt="Logo rond de Ma course spirituelle"><div class="launch-title">Ma course spirituelle</div><div class="launch-tagline">Un instant de lumière</div></div></div>
 <script>(function(){const screen=document.getElementById("app-launch-screen");const installed=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(!installed){screen.remove();return;}window.setTimeout(()=>{screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),400);},1250);})();</script>
 
 <div class="wrap">
