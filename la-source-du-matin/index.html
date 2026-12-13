@@ -233,7 +233,6 @@ body[data-avel-site="matin"] #app .verse .actions .secondary:hover{
       <a href="https://avel-lumiere.github.io/blog/">Blog</a>
     </div>
     <div id="app"></div>
-    <div id="installBox" class="install-box"></div>
   </div>
 </main>
 <script src="../versets-du-blog.js?v=publication-20261208-0715-v2"></script>
@@ -677,44 +676,6 @@ window.showVerseCover?.(
   VERSES.find(verse => verse.date === TODAY)?.openingImage,
   () => !archived && !location.hash
 );
-
-let deferredInstallPrompt=null;
-const installBox=document.getElementById("installBox");
-const appIsStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-function drawInstallButton(){
-  if(!installBox)return;
-  installBox.innerHTML='<div><button class="install-action" id="installApp" type="button">📲 Installer La Source du Matin</button><p class="install-help" id="installHelp" hidden></p></div>';
-  document.getElementById("installApp").onclick=async()=>{
-    const help=document.getElementById("installHelp");
-    help.hidden=false;
-    if(appIsStandalone()&&!deferredInstallPrompt){
-      help.textContent="Si tu as choisi « Installer l’application », cherche La Source du Matin dans le tiroir d’applications de ton téléphone. Elle ne se trouve pas dans Téléchargements.";
-      return;
-    }
-    if(deferredInstallPrompt){
-      const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
-      try{
-        await promptEvent.prompt();
-        const choice=await promptEvent.userChoice;
-        help.textContent=choice&&choice.outcome==="accepted"
-          ?"Installation acceptée. L’application va être ajoutée à votre écran d’accueil."
-          :"Installation annulée. Vous pouvez réessayer depuis le menu de Chrome.";
-      }catch(_){
-        help.textContent="Chrome n’a pas pu lancer l’installation. Ouvrez le menu ⋮ de Chrome puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
-      }
-      drawInstallButton();
-      const refreshedHelp=document.getElementById("installHelp");
-      if(refreshedHelp){refreshedHelp.hidden=false;refreshedHelp.textContent=help.textContent;}
-      return;
-    }
-    help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
-      ?"Sur iPhone : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Cela ajoute une icône sur l’écran d’accueil ; aucun fichier n’apparaîtra dans Téléchargements."
-      :"Dans Chrome, touchez le menu ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Cela ajoute une icône à vos applications ; aucun fichier n’apparaîtra dans Téléchargements. Si ces options sont absentes, Chrome ne propose pas l’installation sur cet appareil pour le moment.";
-  };
-}
-window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;drawInstallButton();});
-window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;drawInstallButton();});
-drawInstallButton();
 
 if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
