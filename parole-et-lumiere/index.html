@@ -688,7 +688,7 @@ function drawInstallButton(){
     const help=document.getElementById("installHelp");
     help.hidden=false;
     if(appIsStandalone()&&!deferredInstallPrompt){
-      help.textContent="Cette page est ouverte en mode plein écran, mais cela ne confirme pas que l’application est installée. Pour ajouter son icône, ouvre le menu ⋮ de Chrome et cherche « Installer l’application » ou « Ajouter à l’écran d’accueil ».";
+      help.textContent="La Source du Matin est déjà ouverte en mode application. Sur Android, cela indique généralement qu’elle est installée. Revenez à l’écran d’accueil et cherchez « La Source du Matin » dans la liste de vos applications. Pour placer son icône sur l’écran d’accueil, maintenez l’icône appuyée. Si vous ne la trouvez pas, ouvrez cette page dans un onglet Chrome puis utilisez ⋮ > Installer l’application.";
       return;
     }
     if(deferredInstallPrompt){
