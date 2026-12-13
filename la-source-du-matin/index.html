@@ -112,7 +112,7 @@ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredP
 window.addEventListener("appinstalled",()=>{ deferredPrompt=null; toast("Application installée ✓"); drawInstall(); });
 function drawInstall(){
   const box=$("#installBox"); if(!box) return;
-  if(isStandalone()){ box.innerHTML=""; return; }
+  if(isStandalone()){ box.innerHTML="<p style=\"text-align:center;margin-top:8px;font-size:.95rem;color:var(--muted)\">La Source du Matin est déjà ouverte en mode application. Cherchez son icône dans la liste de vos applications, puis maintenez-la appuyée pour l’ajouter à l’écran d’accueil.</p>"; return; }
   box.innerHTML=`<div style="text-align:center;margin-top:8px"><button class="pb on" id="instBtn">📲 Installer l'application</button>
     <div id="instHelp" style="display:none;margin-top:12px;font-size:.95rem;color:var(--muted);line-height:1.6"></div></div>`;
   $("#instBtn").onclick=async()=>{
