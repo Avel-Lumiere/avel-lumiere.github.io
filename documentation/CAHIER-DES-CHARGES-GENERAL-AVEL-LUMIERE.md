@@ -1,6 +1,6 @@
 # Cahier des charges général — Avel & Lumière
 
-**Version :** 0.2 — intégration du fonds éditorial et de la bibliothèque numérique  
+**Version :** 0.3 — confidentialité des livres et visibilité publique des applications  
 **Périmètre :** organisation Avel & Lumière, site vitrine, administration centrale, blog et applications  
 **Statut :** base de travail à valider avec la responsable du projet
 
@@ -46,22 +46,14 @@ Les textes définitifs, statuts juridiques, coordonnées officielles, responsabl
 
 #### 3.1.1 Livres, recueils et bibliothèque numérique
 
-Les livres et recueils constituent un volet à part entière d'Avel & Lumière. Le système doit distinguer le catalogue public des manuscrits et documents de travail privés.
+Les livres et recueils constituent un volet à part entière d'Avel & Lumière. À ce stade, **tous les livres, recueils et manuscrits restent strictement privés**. Aucun catalogue public, extrait, couverture, résumé ou lien de vente ne doit être affiché sur le site, le blog ou les applications. Une éventuelle ouverture au public fera l'objet d'une décision et d'une validation ultérieures.
 
-**Catalogue public — Livres et recueils**
-- présenter les ouvrages dont la publication a été expressément validée ;
-- afficher couverture, titre, sous-titre, auteur, résumé, catégorie ou collection ;
-- préciser les formats disponibles (papier, PDF, EPUB ou autre) ;
-- proposer un extrait lorsque les droits le permettent ;
-- indiquer une date de publication, un ISBN ou un prix uniquement si ces informations sont confirmées ;
-- fournir des liens de lecture ou d'achat uniquement après vérification ;
-- permettre le classement par thème, collection et statut éditorial.
-
-**Bibliothèque numérique**
-- organiser les ouvrages et ressources numériques autorisés à la consultation ;
-- permettre la recherche et le classement par titre, auteur, thème et collection ;
-- distinguer les ressources publiques des documents accessibles uniquement aux personnes autorisées ;
-- définir les droits de consultation, téléchargement et partage selon les autorisations de chaque document.
+**Fonds documentaire privé — livres et recueils**
+- conserver les ouvrages, recueils et fichiers sources dans un espace privé réservé aux personnes autorisées ;
+- permettre leur recherche et leur classement par titre, auteur, thème, collection et statut ;
+- gérer les droits d'accès, de consultation, de téléchargement et de modification ;
+- ne rendre aucun élément visible publiquement à ce stade ;
+- prévoir une option d'ouverture publique future, désactivée par défaut et soumise à validation explicite.
 
 **Espace privé — Manuscrits et préparation éditoriale**
 - conserver les manuscrits et fichiers sources non publiés ;
@@ -75,9 +67,10 @@ Les livres et recueils constituent un volet à part entière d'Avel & Lumière. 
 Titre, sous-titre, auteur, résumé, couverture, collection, thème, langue, formats, nombre de pages, ISBN, statut éditorial, date de publication, droits et autorisations, extrait public et liens de diffusion. Les champs inconnus restent non renseignés jusqu'à validation.
 
 **Règles impératives**
-- Les manuscrits sont privés par défaut.
-- Aucun manuscrit ne devient public automatiquement.
-- Toute publication ou mise en vente exige une validation explicite.
+- Tous les livres, recueils et manuscrits sont privés pour le moment.
+- Aucun titre, couverture, résumé, extrait ou fichier ne doit apparaître sur le site public, le blog ou dans les applications.
+- Aucune publication ou mise en vente n'est autorisée à ce stade.
+- Toute évolution vers une diffusion publique exigera une décision et une validation explicites.
 - Les droits d'auteur, licences bibliques, illustrations et autorisations doivent être vérifiés avant diffusion.
 - Les fichiers sources sont conservés séparément des fichiers destinés au public.
 
@@ -95,7 +88,7 @@ Fonctions attendues :
 - page d'accueil présentant Avel & Lumière ;
 - présentation de l'organisation ;
 - présentation distincte des deux applications ;
-- rubrique publique « Livres et recueils » reliée au catalogue validé ;
+- aucune rubrique publique de livres pour le moment ; les livres restent dans l'espace documentaire privé ;
 - accès au blog ;
 - actualités et mises en avant éditoriales ;
 - page contact ;
@@ -120,8 +113,8 @@ Fonctions à prévoir :
 - tableau de bord des contenus et publications ;
 - création, modification, prévisualisation et archivage des contenus ;
 - gestion des images et autres médias ;
-- gestion du catalogue de livres, des fiches d'ouvrages, des couvertures et des extraits autorisés ;
-- espace privé de gestion des manuscrits, versions et étapes éditoriales ;
+- espace documentaire privé pour les livres, recueils, couvertures, fichiers sources et fiches descriptives ;
+- gestion des versions, étapes éditoriales et droits d'accès ;
 - programmation des dates de publication ;
 - choix des canaux de diffusion : site, blog, La Source du Matin ou Ma Course Spirituelle selon le type de contenu ;
 - historique des modifications ;
@@ -147,8 +140,8 @@ Fonctions attendues :
 - date de publication et auteur ou signature éditoriale ;
 - images d'illustration avec textes alternatifs ;
 - partage d'un article ;
-- liens vers les applications, livres et ressources pertinentes ;
-- annonces éditoriales autour des ouvrages, si souhaité ;
+- liens vers les deux applications publiques et les ressources publiques pertinentes ;
+- aucune annonce ni lien public relatif aux livres tant que leur diffusion n'est pas autorisée ;
 - archivage et conservation des articles.
 
 Gestion éditoriale :
@@ -399,8 +392,7 @@ Le développement doit être progressif et traçable.
 - maquettes des principaux écrans ;
 - site vitrine ;
 - blog administrable ;
-- catalogue public et bibliothèque numérique ;
-- espace privé de gestion des livres et manuscrits ;
+- espace documentaire privé de gestion des livres, recueils et manuscrits ;
 - administration Avel Admin ;
 - La Source du Matin raccordée au système éditorial ;
 - Ma Course Spirituelle avec comptes et synchronisation sécurisée ;
