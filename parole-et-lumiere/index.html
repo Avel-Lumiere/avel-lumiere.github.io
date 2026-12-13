@@ -708,8 +708,8 @@ function drawInstallButton(){
       return;
     }
     help.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
-      ?"Sur iPhone : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil »."
-      :"Pour installer : ouvrez cette page directement dans Google Chrome, touchez le menu ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si cette option n’apparaît pas, Chrome ne propose pas encore l’installation pour cette page.";
+      ?"Sur iPhone : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Cela ajoute une icône sur l’écran d’accueil ; aucun fichier n’apparaîtra dans Téléchargements."
+      :"Dans Chrome, touchez le menu ⋮ en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Cela ajoute une icône à vos applications ; aucun fichier n’apparaîtra dans Téléchargements. Si ces options sont absentes, Chrome ne propose pas l’installation sur cet appareil pour le moment.";
   };
 }
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;drawInstallButton();});

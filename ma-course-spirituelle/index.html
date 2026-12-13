@@ -385,7 +385,7 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
   </header>
   <div class="site-switcher" role="navigation" aria-label="Navigation Avel &amp; Lumière">
       <a href="https://avel-lumiere.github.io/">Accueil</a>
-      <a href="https://avel-lumiere.github.io/parole-et-lumiere/">La Source du Matin</a>
+      <a href="https://avel-lumiere.github.io/la-source-du-matin/">La Source du Matin</a>
       <span aria-current="page">Ma course spirituelle</span>
       <a href="https://avel-lumiere.github.io/blog/">Blog</a>
     </div>
@@ -617,15 +617,33 @@ window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredP
 window.addEventListener("appinstalled",()=>{ deferredPrompt=null; toast("Application installée ✓"); drawInstall(); });
 function drawInstall(){
   const box=$("#installBox"); if(!box) return;
+  if(isStandalone()){
+    box.innerHTML="<p style=\"text-align:center;margin-top:8px;font-size:.95rem;color:var(--muted)\">Ma Course Spirituelle est déjà ouverte en mode application. Cherchez son icône dans la liste de vos applications, puis maintenez-la appuyée pour l’ajouter à l’écran d’accueil.</p>";
+    return;
+  }
   box.innerHTML=`<div style="text-align:center;margin-top:8px"><button class="pb on" id="instBtn">📲 Installer l'application</button>
     <div id="instHelp" style="display:none;margin-top:12px;font-size:.95rem;color:var(--muted);line-height:1.6"></div></div>`;
   $("#instBtn").onclick=async()=>{
-    if(deferredPrompt){ deferredPrompt.prompt(); try{ await deferredPrompt.userChoice; }catch(_){} deferredPrompt=null; return; }
+    if(deferredPrompt){
+      const promptEvent=deferredPrompt;
+      deferredPrompt=null;
+      const h=$("#instHelp"); h.style.display="block";
+      try{
+        await promptEvent.prompt();
+        const choice=await promptEvent.userChoice;
+        h.textContent=choice&&choice.outcome==="accepted"
+          ? "Installation acceptée. L'icône sera ajoutée à vos applications ou à l'écran d'accueil, pas dans Téléchargements."
+          : "Installation annulée. Vous pouvez réessayer depuis le menu de Chrome.";
+      }catch(_){
+        h.textContent="Le navigateur n'a pas pu lancer l'installation. Ouvrez le menu ⋮ de Chrome puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».";
+      }
+      return;
+    }
     if(isStandalone()&&/android/i.test(navigator.userAgent)){ location.href="intent://avel-lumiere.github.io/ma-course-spirituelle/#Intent;scheme=https;package=com.android.chrome;end"; return; }
     const h=$("#instHelp"); h.style.display="block";
     h.innerHTML = isIOS()
-      ? "Sur iPhone : touchez le bouton <b>Partager</b> (le carré avec une flèche ↑) en bas de Safari, puis <b>« Sur l'écran d'accueil »</b>."
-      : "Ouvrez cette page dans <b>Chrome</b>, touchez <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
+      ? "Sur iPhone : ouvrez cette page dans <b>Safari</b>, touchez <b>Partager</b>, puis <b>« Sur l'écran d'accueil »</b>. L'icône apparaîtra sur l'écran d'accueil, pas dans Téléchargements."
+      : "Dans Chrome, touchez <b>⋮</b> en haut à droite, puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>. L'installation ajoute une icône à vos applications ; elle ne télécharge pas de fichier. Si ces options sont absentes, Chrome ne propose pas l'installation sur cet appareil pour le moment.";
   };
 }
 

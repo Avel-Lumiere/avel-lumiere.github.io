@@ -1,5 +1,7 @@
 // Ma Course Spirituelle — service worker autonome.
-const CACHE = "mcs-v39";
+const CACHE_PREFIX = "mcs-";
+const CACHE = "mcs-v41";
+const APP_PATH = new URL(self.registration.scope).pathname;
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 const OPTIONAL_FILES = [
   "../versets-du-blog.js",
@@ -27,7 +29,7 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter(key => key.startsWith("mcs-") && key !== CACHE)
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
       .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -35,22 +37,24 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   const request = event.request;
+  if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (!url.pathname.startsWith("/ma-course-spirituelle/")) return;
+  if (url.origin !== self.location.origin) return;
+  if (!url.pathname.startsWith(APP_PATH)) return;
+  // Le flux éditorial partagé reste piloté par son propre mécanisme.
   if (url.pathname.endsWith("/versets-du-blog.json")) return;
 
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
     try {
       const response = await fetch(request, { cache: "no-cache" });
       if (response && response.ok) {
-        const cache = await caches.open(CACHE);
-        cache.put(request, response.clone()).catch(() => {});
+        await cache.put(request, response.clone()).catch(() => {});
       }
       return response;
     } catch (error) {
-      return (await caches.match(request))
-        || (await caches.match("./index.html"))
+      return (await cache.match(request))
+        || (request.mode === "navigate" ? await cache.match("./index.html") : null)
         || Response.error();
     }
   })());
