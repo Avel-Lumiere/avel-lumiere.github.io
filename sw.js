@@ -1,4 +1,4 @@
-const CACHE_NAME = "avel-home-v17";
+const CACHE_NAME = "avel-home-v18";
 const APP_SHELL = [
   "/",
   "/index.html",
