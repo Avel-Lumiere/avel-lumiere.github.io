@@ -1,6 +1,6 @@
 # Cahier des charges général — Avel & Lumière
 
-**Version :** 0.1 — document de cadrage initial  
+**Version :** 0.2 — intégration du fonds éditorial et de la bibliothèque numérique  
 **Périmètre :** organisation Avel & Lumière, site vitrine, administration centrale, blog et applications  
 **Statut :** base de travail à valider avec la responsable du projet
 
@@ -14,6 +14,7 @@ Le projet doit fournir :
 - une présence publique claire pour présenter l'organisation et ses ressources ;
 - un espace privé pour administrer les contenus et les publications ;
 - un blog éditorial ;
+- un fonds de livres, recueils et manuscrits avec bibliothèque numérique ;
 - deux applications autonomes : **La Source du Matin** et **Ma Course Spirituelle** ;
 - une infrastructure commune, sécurisée, maintenable et évolutive.
 
@@ -43,6 +44,49 @@ L'espace organisation doit permettre de présenter :
 
 Les textes définitifs, statuts juridiques, coordonnées officielles, responsables, mentions institutionnelles et éventuelles modalités d'adhésion ou de soutien devront être fournis et validés par la responsable du projet. Aucune information juridique ou institutionnelle ne devra être inventée.
 
+#### 3.1.1 Livres, recueils et bibliothèque numérique
+
+Les livres et recueils constituent un volet à part entière d'Avel & Lumière. Le système doit distinguer le catalogue public des manuscrits et documents de travail privés.
+
+**Catalogue public — Livres et recueils**
+- présenter les ouvrages dont la publication a été expressément validée ;
+- afficher couverture, titre, sous-titre, auteur, résumé, catégorie ou collection ;
+- préciser les formats disponibles (papier, PDF, EPUB ou autre) ;
+- proposer un extrait lorsque les droits le permettent ;
+- indiquer une date de publication, un ISBN ou un prix uniquement si ces informations sont confirmées ;
+- fournir des liens de lecture ou d'achat uniquement après vérification ;
+- permettre le classement par thème, collection et statut éditorial.
+
+**Bibliothèque numérique**
+- organiser les ouvrages et ressources numériques autorisés à la consultation ;
+- permettre la recherche et le classement par titre, auteur, thème et collection ;
+- distinguer les ressources publiques des documents accessibles uniquement aux personnes autorisées ;
+- définir les droits de consultation, téléchargement et partage selon les autorisations de chaque document.
+
+**Espace privé — Manuscrits et préparation éditoriale**
+- conserver les manuscrits et fichiers sources non publiés ;
+- gérer les versions successives et l'historique des corrections ;
+- joindre couvertures, annexes, illustrations et éléments de mise en page ;
+- suivre les étapes : idée, rédaction, réécriture, relecture, correction, mise en page, validation et publication ;
+- préparer les exports nécessaires à l'impression et à l'édition numérique ;
+- limiter l'accès aux personnes explicitement autorisées.
+
+**Fiches d'ouvrage — champs prévus**
+Titre, sous-titre, auteur, résumé, couverture, collection, thème, langue, formats, nombre de pages, ISBN, statut éditorial, date de publication, droits et autorisations, extrait public et liens de diffusion. Les champs inconnus restent non renseignés jusqu'à validation.
+
+**Règles impératives**
+- Les manuscrits sont privés par défaut.
+- Aucun manuscrit ne devient public automatiquement.
+- Toute publication ou mise en vente exige une validation explicite.
+- Les droits d'auteur, licences bibliques, illustrations et autorisations doivent être vérifiés avant diffusion.
+- Les fichiers sources sont conservés séparément des fichiers destinés au public.
+
+Ouvrages et projets déjà identifiés dans le contexte du projet, à confirmer lors de l'inventaire documentaire :
+- **De l'ombre à la lumière — Ma rencontre avec Jésus-Christ** : projet autobiographique en réécriture.
+- **La Source du Matin — Recueil de méditations** : projet de recueil de versets, méditations, pensées et prières.
+
+Cette liste n'est pas considérée comme l'inventaire exhaustif du fonds Avel & Lumière.
+
 ### 3.2 Site vitrine public
 
 Le site public est la porte d'entrée de l'écosystème.
@@ -51,6 +95,7 @@ Fonctions attendues :
 - page d'accueil présentant Avel & Lumière ;
 - présentation de l'organisation ;
 - présentation distincte des deux applications ;
+- rubrique publique « Livres et recueils » reliée au catalogue validé ;
 - accès au blog ;
 - actualités et mises en avant éditoriales ;
 - page contact ;
@@ -75,6 +120,8 @@ Fonctions à prévoir :
 - tableau de bord des contenus et publications ;
 - création, modification, prévisualisation et archivage des contenus ;
 - gestion des images et autres médias ;
+- gestion du catalogue de livres, des fiches d'ouvrages, des couvertures et des extraits autorisés ;
+- espace privé de gestion des manuscrits, versions et étapes éditoriales ;
 - programmation des dates de publication ;
 - choix des canaux de diffusion : site, blog, La Source du Matin ou Ma Course Spirituelle selon le type de contenu ;
 - historique des modifications ;
@@ -100,7 +147,8 @@ Fonctions attendues :
 - date de publication et auteur ou signature éditoriale ;
 - images d'illustration avec textes alternatifs ;
 - partage d'un article ;
-- liens vers les applications et ressources pertinentes ;
+- liens vers les applications, livres et ressources pertinentes ;
+- annonces éditoriales autour des ouvrages, si souhaité ;
 - archivage et conservation des articles.
 
 Gestion éditoriale :
@@ -314,7 +362,7 @@ Le développement doit être progressif et traçable.
 - API versionnée ;
 - authentification ;
 - administration privée ;
-- gestion des contenus, médias et publications ;
+- gestion des contenus, médias, livres, manuscrits et publications ;
 - sauvegardes et journalisation.
 
 ### Phase 3 — Blog et site vitrine
@@ -351,6 +399,8 @@ Le développement doit être progressif et traçable.
 - maquettes des principaux écrans ;
 - site vitrine ;
 - blog administrable ;
+- catalogue public et bibliothèque numérique ;
+- espace privé de gestion des livres et manuscrits ;
 - administration Avel Admin ;
 - La Source du Matin raccordée au système éditorial ;
 - Ma Course Spirituelle avec comptes et synchronisation sécurisée ;
@@ -365,6 +415,8 @@ Les éléments suivants ne doivent pas être considérés comme décidés tant q
 - rubriques et catégories définitives du blog ;
 - personnes autorisées à administrer ou rédiger ;
 - modalités de contact, d'adhésion, de don ou de soutien, si ces fonctions sont souhaitées ;
+- inventaire complet des livres, recueils, manuscrits et ressources documentaires ;
+- droits de consultation, téléchargement et diffusion de chaque ouvrage ;
 - règles de modération des commentaires, si les commentaires sont activés ;
 - fournisseurs d'hébergement, d'authentification, de base de données et de stockage ;
 - durée de conservation des données ;
