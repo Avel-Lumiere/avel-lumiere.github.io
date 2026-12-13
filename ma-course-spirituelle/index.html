@@ -107,7 +107,8 @@ header .hl a{color:var(--green);font-weight:700;text-decoration:none}
 body{background:var(--cream)}
 body:before{display:none}
 body.dark{background:var(--night);color:#F5EFE6}
-header{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:2px 0 6px}\n.app-opening-logo{display:block;width:92px;height:92px;object-fit:contain;border-radius:50%;margin:0 auto 8px}
+header{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:2px 0 6px}
+.app-opening-logo{display:block;width:92px;height:92px;object-fit:cover;border-radius:50%;overflow:hidden;clip-path:circle(50%);margin:0 auto 8px}
 header .brand{font:600 1.35rem var(--serif);color:var(--green)}
 header .hl{margin-top:0;font-size:.8rem}
 body.dark header .brand{color:#F5EFE6}
@@ -199,6 +200,7 @@ body.dark .toast{background:var(--sun);color:#26304f}
 .hero .weekly-message{background:#fff5dc;color:#42321c}
 
 body:has(.daily-progress) .wrap > header{display:none}
+body:has(.daily-progress) .wrap > header{display:flex}
 #app:has(.daily-progress){color:#f8efe1}
 #app:has(.daily-progress) .foot .link{color:#f1c988}
 body.dark:has(.daily-progress){background:#102846}
