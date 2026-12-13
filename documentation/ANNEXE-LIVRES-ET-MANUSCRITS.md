@@ -1,4 +1,4 @@
-# Annexe au cahier des charges — Livres et manuscrits Avel & Lumière
+# Annexe au cahier des charges — Fonds privé de livres et manuscrits Avel & Lumière
 
 Cette annexe complète le cahier des charges général. Les livres et recueils constituent un volet à part entière de l'organisation Avel & Lumière ; ils ne doivent pas être oubliés au profit du site, du blog ou des applications.
 
@@ -14,16 +14,18 @@ Les ouvrages et projets suivants ont été associés à l'espace documentaire :
 
 Les statuts ci-dessus reprennent les informations déjà identifiées ; ils ne signifient pas que les ouvrages sont publiés ou disponibles à la vente.
 
-## 2. Rubrique Livres dans l'organisation
+## 2. Espace documentaire privé
 
-Prévoir dans Avel & Lumière une rubrique **Livres et recueils** permettant de :
-- présenter les ouvrages validés pour diffusion publique ;
-- distinguer clairement livres publiés, recueils en préparation et manuscrits privés ;
-- afficher pour chaque ouvrage sa couverture, son titre, son résumé, son auteur, son statut et, si applicable, ses formats ;
-- proposer un extrait ou une présentation lorsque les droits le permettent ;
-- renvoyer vers une page de lecture, un éditeur ou une plateforme de vente uniquement lorsque le lien est vérifié ;
-- classer les ouvrages par collection, thème ou statut ;
-- administrer les fiches et les visuels depuis l'espace privé.
+Pour le moment, les livres, recueils et manuscrits sont **strictement privés**. Ils ne doivent pas apparaître dans une rubrique publique du site, du blog ou des applications.
+
+L'espace privé Avel Admin doit permettre de :
+- conserver les ouvrages et recueils ;
+- classer les documents par collection, thème, auteur et statut ;
+- consulter les fiches descriptives et les couvertures en accès réservé ;
+- contrôler les droits de consultation, téléchargement et modification ;
+- préparer les fichiers de travail sans les diffuser publiquement.
+
+Une éventuelle présentation publique des livres sera étudiée ultérieurement et nécessitera une autorisation explicite.
 
 ## 3. Gestion privée des manuscrits
 
@@ -60,7 +62,8 @@ Les champs inconnus restent vides jusqu'à validation ; aucune date, ISBN, dispo
 ## 5. Règles de confidentialité et de publication
 
 - Les manuscrits et documents de travail sont privés par défaut.
-- Le catalogue public ne contient que les ouvrages explicitement approuvés.
+- Aucun catalogue public de livres n'est activé pour le moment.
+- Aucun extrait, couverture, résumé ou lien commercial relatif aux livres ne doit être publié.
 - Les fichiers sources doivent être conservés séparément des versions de diffusion.
 - Les droits d'auteur, licences bibliques, illustrations et autorisations doivent être vérifiés avant publication.
 - Les sauvegardes et accès aux manuscrits doivent être protégés.
@@ -68,11 +71,6 @@ Les champs inconnus restent vides jusqu'à validation ; aucune date, ISBN, dispo
 
 ## 6. Intégration dans le projet global
 
-La rubrique Livres et recueils doit être reliée à :
-- la vitrine Avel & Lumière pour présenter les ouvrages publics ;
-- l'administration centrale pour gérer les fiches, fichiers et statuts ;
-- le blog pour publier, si souhaité, des annonces ou articles autour des ouvrages ;
-- La Source du Matin pour les recueils éditoriaux validés, sans exposer les manuscrits privés ;
-- les outils de publication et d'archivage pour préparer les formats de diffusion.
+Le fonds privé de livres et recueils doit être relié uniquement à l'administration centrale et aux outils privés de gestion documentaire. Les deux applications, **La Source du Matin** et **Ma Course Spirituelle**, restent des applications publiques accessibles à leurs utilisateurs. Elles ne doivent pas exposer les livres ou manuscrits privés.
 
-Cette annexe devra être fusionnée dans la prochaine version du cahier des charges général après audit de l'arborescence documentaire et validation de l'inventaire complet des livres.
+Cette annexe complète le cahier des charges général. Le statut privé des livres reste applicable jusqu'à une nouvelle décision explicite.
