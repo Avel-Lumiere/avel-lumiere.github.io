@@ -480,8 +480,7 @@ function greet(){ const h=new Date().getHours(); return h<12?"Bonjour":h<18?"Bon
 function renderVerset(){
   if(selectedDay===TODAY && dailyFeed?.active(TODAY) && !journalVerses.has(TODAY) && !VERSES.some(entry=>entry.date===TODAY)) {
     document.body.classList.add("dark");
-    app.innerHTML=`<h1 class="edition">Ma course spirituelle</h1>
-      <div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(TODAY))}</span></div>
+    app.innerHTML=`<div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(TODAY))}</span></div>
       <section class="today"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p>
       <button class="cta" id="read-previous">Relire la méditation précédente</button></section>`;
     $("#read-previous").onclick=()=>{ selectedDay=pastDays()[1]; renderVerset(); };
@@ -493,7 +492,7 @@ function renderVerset(){
   const index=days.indexOf(selectedDay);
   const historical=selectedDay!==TODAY;
   const v=verseFor(selectedDay), st=pState(), n=PARCOURS.jours.length, nd=Object.keys(st.done).length, s=streak(), cur=pCurrent(st);
-  let h=`<div class="daily-overview"><h1 class="edition">Ma course spirituelle</h1><div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(selectedDay))}</span></div>
+  let h=`<div class="daily-overview"><div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(selectedDay))}</span></div>
     <p class="daily-progress"><span><b>${s}</b> ${s===1?"jour":"jours"} de suite</span><span><b>${nd}/${n}</b> étapes du parcours</span></p>`;
   let tile;
   if(cur<0) tile=`<a class="tile" href="#parcours"><span class="ti">${IC.crown}</span><span><b>Parcours terminé</b><small>${esc(PARCOURS.titre)}</small></span></a>`;
