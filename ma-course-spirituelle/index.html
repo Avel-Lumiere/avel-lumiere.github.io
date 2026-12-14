@@ -478,7 +478,7 @@ let mOpen=false, selectedDay=TODAY;
 function streak(){ const o=opened(); let n=0; const d=new Date(TODAY+"T12:00:00"); if(!o[TODAY]) d.setDate(d.getDate()-1); while(o[iso(d)]&&n<400){ n++; d.setDate(d.getDate()-1); } return n; }
 function greet(){ const h=new Date().getHours(); return h<12?"Bonjour":h<18?"Bon après-midi":"Bonsoir"; }
 function renderVerset(){
-  if(selectedDay===TODAY && dailyFeed?.active(TODAY) && !journalVerses.has(TODAY) && !VERSES.some(entry=>entry.date===TODAY&&entry.fromBlog)) {
+  if(selectedDay===TODAY && dailyFeed?.active(TODAY) && !journalVerses.has(TODAY) && !VERSES.some(entry=>entry.date===TODAY)) {
     document.body.classList.add("dark");
     app.innerHTML=`<h1 class="edition">Ma course spirituelle</h1>
       <div class="hello"><span class="hn">${greet()}</span><span class="hd">${esc(fmt(TODAY))}</span></div>
