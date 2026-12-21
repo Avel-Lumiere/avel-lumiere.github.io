@@ -282,6 +282,19 @@ body[data-avel-site="matin"] #app .card h2{color:#493753}
  body[data-avel-site="matin"] #app>.weekly-message{margin:0!important;border-radius:0 0 24px 24px!important}
 }
 @media(max-width:380px){body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.22rem!important}}
+
+/* Un seul panneau mobile : le titre et le verset partagent le même fond et le même contour. */
+@media(max-width:700px){
+ body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;gap:0!important;width:100%;margin:0 auto;border:1px solid rgba(201,150,79,.32);border-radius:26px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 14px 36px rgba(71,55,43,.1);overflow:hidden}
+ body[data-avel-site="matin"] #app>header,body[data-avel-site="matin"] #app>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ body[data-avel-site="matin"] #app>header{padding:22px 16px 3px!important}
+ body[data-avel-site="matin"] #app>header:before{display:none}
+ body[data-avel-site="matin"] #app>.verse{padding:18px 18px 25px!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote{padding-top:16px!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{margin-bottom:13px!important}
+ body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ body[data-avel-site="matin"] #app>.foot{padding:0 12px 14px}
+}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
