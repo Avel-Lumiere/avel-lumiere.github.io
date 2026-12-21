@@ -266,6 +266,22 @@ body[data-avel-site="matin"] #app .card h2{color:#493753}
  body[data-avel-site="matin"] #app>.verse.verse-with-quote>.actions{position:static!important;top:auto!important;transform:none!important;margin:8px auto 0!important}
 }
 @media(max-width:380px){body[data-avel-site="matin"] #app>.verse.verse-with-quote{padding-right:14px;padding-left:14px}body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vt{font-size:1.04rem;line-height:1.46}}
+
+/* Téléphone : un seul panneau continu, avec le verset plus lisible. */
+@media(max-width:700px){
+ body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;gap:0!important;width:100%;margin:0 auto}
+ body[data-avel-site="matin"] #app>header{margin:0!important;padding:20px 17px 5px!important;border:1px solid rgba(201,150,79,.3)!important;border-bottom:0!important;border-radius:24px 24px 0 0!important;background:rgba(255,255,255,.91)!important;box-shadow:none!important}
+ body[data-avel-site="matin"] #app>header h1{font-size:clamp(1.7rem,7.2vw,2.2rem)!important}
+ body[data-avel-site="matin"] #app>.verse{margin:0!important;padding:20px 18px 24px!important;border:1px solid rgba(201,150,79,.3)!important;border-top:0!important;border-radius:0 0 24px 24px!important;background:rgba(255,255,255,.91)!important;box-shadow:0 14px 34px rgba(71,55,43,.1)!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;padding-top:18px!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:36px;height:36px;margin:0 auto 15px!important}
+ body[data-avel-site="matin"] #app>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.32rem,6.1vw,1.72rem)!important;line-height:1.48!important;text-align:center;overflow-wrap:break-word}
+ body[data-avel-site="matin"] #app>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important;font-size:1rem}
+ body[data-avel-site="matin"] #app>.verse>.read{position:static!important;transform:none!important;margin:17px auto 0!important}
+ body[data-avel-site="matin"] #app>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
+ body[data-avel-site="matin"] #app>.weekly-message{margin:0!important;border-radius:0 0 24px 24px!important}
+}
+@media(max-width:380px){body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.22rem!important}}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
