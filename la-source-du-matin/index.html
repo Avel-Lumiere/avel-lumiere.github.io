@@ -295,6 +295,21 @@ body[data-avel-site="matin"] #app .card h2{color:#493753}
  body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
  body[data-avel-site="matin"] #app>.foot{padding:0 12px 14px}
 }
+
+/* Ordinateur : même carte unique que sur téléphone, avec une largeur de lecture confortable. */
+@media(min-width:701px){
+ body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%;max-width:920px;margin:12px auto 0;border:1px solid rgba(201,150,79,.32);border-radius:30px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 16px 40px rgba(71,55,43,.1);overflow:hidden}
+ body[data-avel-site="matin"] #app>header,body[data-avel-site="matin"] #app>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ body[data-avel-site="matin"] #app>header{padding:34px 30px 6px!important}
+ body[data-avel-site="matin"] #app>.verse{padding:18px 38px 38px!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:40px;height:40px;margin:0 auto 15px!important}
+ body[data-avel-site="matin"] #app>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.45rem,2.4vw,1.9rem)!important;line-height:1.5!important;text-align:center}
+ body[data-avel-site="matin"] #app>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important}
+ body[data-avel-site="matin"] #app>.verse>.read{position:static!important;transform:none!important;margin:18px auto 0!important}
+ body[data-avel-site="matin"] #app>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
+ body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
