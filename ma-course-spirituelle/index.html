@@ -620,7 +620,7 @@ function renderMeditation(){
   document.body.classList.remove("dark");
   const v=verseFor(selectedDay);
   app.innerHTML=`<section class="hero"><div class="hbar"><button class="ib" id="back" aria-label="Retour">${IC.back}</button><span class="hd">${esc(fmt(selectedDay))}</span><button class="ib" id="shr" aria-label="Partager">${IC.share}</button></div>
-      <p class="tv">«&#8239;${esc(v.text)}&#8239;»</p><span class="tr">${esc(refOf(v))}</span>${weeklyMessage(selectedDay)}</section>
+      <p class="tv">${esc(v.text)}</p><span class="tr">${esc(refOf(v))}</span>${weeklyMessage(selectedDay)}</section>
     <h2>Méditation</h2><div class="refl">${paras(v.reflection)}</div>
     ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
     <div class="sig">Méditation proposée par Avel &amp; Lumière</div>
