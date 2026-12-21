@@ -310,6 +310,25 @@ body[data-avel-site="matin"] #app .card h2{color:#493753}
  body[data-avel-site="matin"] #app>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
  body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 }
+
+/* Structure claire : un seul bloc titre + verset, puis les éléments de bas de page en dessous. */
+body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;width:100%;max-width:980px;margin:12px auto 0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body[data-avel-site="matin"] #app>.main-block{display:flex;flex-direction:column;width:100%;border:1px solid rgba(201,150,79,.32);border-radius:28px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 16px 40px rgba(71,55,43,.1);overflow:hidden}
+body[data-avel-site="matin"] #app>.main-block>header,body[data-avel-site="matin"] #app>.main-block>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body[data-avel-site="matin"] #app>.main-block>header{padding:30px 24px 4px!important}
+body[data-avel-site="matin"] #app>.main-block>.verse{padding:18px 34px 34px!important}
+body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important}
+body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:40px;height:40px;margin:0 auto 15px!important}
+body[data-avel-site="matin"] #app>.main-block>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.35rem,3.8vw,1.9rem)!important;line-height:1.5!important;text-align:center}
+body[data-avel-site="matin"] #app>.main-block>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important}
+body[data-avel-site="matin"] #app>.main-block>.verse>.read{position:static!important;transform:none!important;margin:18px auto 0!important}
+body[data-avel-site="matin"] #app>.main-block>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
+body[data-avel-site="matin"] #app>.history-landscape,body[data-avel-site="matin"] #app>.foot,body[data-avel-site="matin"] #app>.footer-visits{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center}
+body[data-avel-site="matin"] #app>.history-landscape{padding:8px 12px 0}
+body[data-avel-site="matin"] #app>.foot{padding:0 12px}
+body[data-avel-site="matin"] #app>.footer-visits{padding:0 12px 12px}
+@media(max-width:700px){body[data-avel-site="matin"] #app{gap:10px!important;margin-top:8px}body[data-avel-site="matin"] #app>.main-block{border-radius:24px}body[data-avel-site="matin"] #app>.main-block>header{padding:20px 16px 3px!important}body[data-avel-site="matin"] #app>.main-block>.verse{padding:16px 18px 24px!important}body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:clamp(1.22rem,5.7vw,1.62rem)!important;line-height:1.48!important}}
+@media(max-width:380px){body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:1.16rem!important}}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
@@ -744,21 +763,21 @@ function render(){
       <p class="sig">Méditation by Avel &amp; Lumière</p></section>
     <section class="card prayer" aria-labelledby="prayer-title"><h2 id="prayer-title"><span class="ic" aria-hidden="true">🙏</span>Prier</h2><p>${esc(v.prayer)}</p></section>
     <div data-avel-reactions="${esc(day)}"></div>
-      <p class="foot">Proposé par Avel &amp; Lumière</p>`;
+      <p class="foot">Proposé par Avel &amp; Lumière</p><p class="footer-visits" data-avel-visits aria-live="polite"></p>`;
     return;
   }
   const index=archived?prev.findIndex(entry=>entry.date===archived.date):-1;
-  app.innerHTML=`<header>
+  app.innerHTML=`<div class="main-block"><header>
       <p class="edition">La Source du matin</p>
       
       <h1>Parole et Prière</h1>
       <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
       <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
     </header>
-    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" id="verse-card" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span><p data-avel-visits aria-live="polite"></p>
+    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" id="verse-card" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span>
       <a class="read" href="#meditation/${day}">Méditer</a>
       <div class="actions" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:16px auto 0!important"><button class="secondary" id="share" style="display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#24211e!important;font:600 13px/1.25 'Nunito Sans',system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;box-shadow:none!important">${copied?"Lien copié !":"Partager le verset"}</button>
-      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener" style="display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#24211e!important;font:600 13px/1.25 'Nunito Sans',system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;box-shadow:none!important">Recevoir chaque matin</a></div></section>`}
+      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener" style="display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#24211e!important;font:600 13px/1.25 'Nunito Sans',system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;box-shadow:none!important">Recevoir chaque matin</a></div></section>`}</div>
     ${weeklyMessage(archived?archived.date:TODAY)}
     ${prev.length?`<div class="history-landscape"><section class="history-footer" aria-label="Historique des méditations">
       <div class="daily-history" role="group" aria-label="Navigation entre les jours">
