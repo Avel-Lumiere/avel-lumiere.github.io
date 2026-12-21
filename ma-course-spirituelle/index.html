@@ -372,6 +372,25 @@ body.dark:has(.daily-progress) nav{background:#0b213c}
 #app-launch-screen .launch-tagline{margin:34px 0 0;color:#8b8178;font:500 .9rem/1.4 "Nunito Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #app-launch-screen.is-hidden{opacity:0;pointer-events:none}
 @media(max-width:380px){#app-launch-screen img{width:56vw;height:56vw}#app-launch-screen .launch-title{font-size:1.4rem}}
+
+/* Direction visuelle 1 : parcours nocturne, bleu profond et repères dorés. */
+body[data-avel-site="course"]:has(.daily-progress){background:#101d35;color:#f6f0e5}
+body[data-avel-site="course"]:has(.daily-progress):before{background:radial-gradient(circle,rgba(211,166,91,.22),rgba(211,166,91,0) 72%)}
+body[data-avel-site="course"]:has(.daily-progress) .wrap{max-width:720px}
+body[data-avel-site="course"]:has(.daily-progress) header h1{color:#fff4df}
+body[data-avel-site="course"]:has(.daily-progress) .daily-overview{color:#f6f0e5}
+body[data-avel-site="course"]:has(.daily-progress) .daily-progress{color:#d5c6a9}
+body[data-avel-site="course"]:has(.daily-progress) .daily-progress b{color:#f0c77d}
+body[data-avel-site="course"]:has(.daily-progress) .daily-feature{border:1px solid rgba(238,197,125,.18);box-shadow:0 20px 50px rgba(0,0,0,.24);background:linear-gradient(180deg,rgba(12,28,52,.16),rgba(12,28,52,.46) 45%,#10213b),url("montagne-accueil.webp") center 48%/cover no-repeat}
+body[data-avel-site="course"]:has(.daily-progress) .daily-feature .today{padding-top:48px}
+body[data-avel-site="course"]:has(.daily-progress) .today{border:1px solid rgba(224,187,115,.25);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+body[data-avel-site="course"]:has(.daily-progress) .daily-side .lk{color:#e6c98e}
+body[data-avel-site="course"]:has(.daily-progress) .tile{border:1px solid rgba(238,197,125,.18);background:rgba(255,255,255,.065)}
+body[data-avel-site="course"]:has(.daily-progress) .tile:active{background:rgba(238,197,125,.16)}
+body[data-avel-site="course"]:has(.daily-progress) nav{background:rgba(12,25,45,.96);border-color:rgba(238,197,125,.2)}
+body[data-avel-site="course"]:has(.daily-progress) nav a{color:#c8c0b3}
+body[data-avel-site="course"]:has(.daily-progress) nav a.on{color:#f3cd86;background:rgba(238,197,125,.14)}
+@media(max-width:700px){body[data-avel-site="course"]:has(.daily-progress) .daily-feature{border-radius:24px}}
 </style>
 </head>
 <body data-avel-site="course">
