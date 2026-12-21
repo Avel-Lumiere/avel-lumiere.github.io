@@ -329,6 +329,44 @@ body[data-avel-site="matin"] #app>.foot{padding:0 12px}
 body[data-avel-site="matin"] #app>.footer-visits{padding:0 12px 12px}
 @media(max-width:700px){body[data-avel-site="matin"] #app{gap:10px!important;margin-top:8px}body[data-avel-site="matin"] #app>.main-block{border-radius:24px}body[data-avel-site="matin"] #app>.main-block>header{padding:20px 16px 3px!important}body[data-avel-site="matin"] #app>.main-block>.verse{padding:16px 18px 24px!important}body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:clamp(1.22rem,5.7vw,1.62rem)!important;line-height:1.48!important}}
 @media(max-width:380px){body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:1.16rem!important}}
+
+/* Direction de la maquette validée : carte crème unique et pied de page propre. */
+body[data-avel-site="matin"]{background:#f2eee6;color:#2b2a33}
+body[data-avel-site="matin"] main{background:radial-gradient(ellipse at top,#f3e3c3 0,#f2eee6 28%,#f4f4ee 62%,#ececf6 100%)}
+body[data-avel-site="matin"] .site-switcher{width:max-content;max-width:100%;margin:12px auto 28px;padding:7px;border:1px solid #eadfc8;border-radius:40px;background:#fffdf9;box-shadow:0 8px 26px rgba(180,140,70,.15)}
+body[data-avel-site="matin"] .site-switcher a,body[data-avel-site="matin"] .site-switcher span{padding:9px 14px;color:#7a5a3a;font-size:.82rem}
+body[data-avel-site="matin"] .site-switcher [aria-current="page"]{background:#2f3a78;color:#fff}
+body[data-avel-site="matin"] #app{max-width:980px!important;gap:14px!important}
+body[data-avel-site="matin"] #app>.main-block{max-width:924px;padding:38px 32px 34px;border:1px solid #eadfc8;border-radius:42px;background:radial-gradient(circle at 90% 0,#ffefc9 0,#fff 40%),#fff;box-shadow:0 20px 50px rgba(80,70,120,.12)}
+body[data-avel-site="matin"] #app>.main-block>header{padding:0 0 2px!important;text-align:center}
+body[data-avel-site="matin"] #app>.main-block>header .edition{margin:0;color:#8a5a2a;font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+body[data-avel-site="matin"] #app>.main-block>header h1{margin:4px 0 12px;color:#43362f;font:500 clamp(2rem,4vw,2.75rem)/1.15 "Lora",Georgia,serif}
+body[data-avel-site="matin"] #app>.main-block>header h1:after{display:block;width:70px;height:4px;margin:12px auto 16px;border-radius:2px;background:#b88a4a;content:""}
+body[data-avel-site="matin"] #app>.main-block>header .kick{margin:0;color:#8a5a2a;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+body[data-avel-site="matin"] #app>.main-block>header .date{margin:4px 0 12px;color:#857a74}
+body[data-avel-site="matin"] #app>.main-block>.verse{padding:8px 16px 0!important}
+body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{width:50px;height:50px;margin:0 auto 18px!important;background:#fff3df;color:#d9b277;font-size:1.35rem;content:"✺"}
+body[data-avel-site="matin"] #app>.main-block>.verse>.vt{max-width:780px;margin:0 auto 20px!important;color:#2b2a33;font:500 clamp(1.5rem,3.8vw,2.38rem)/1.45 "Lora",Georgia,serif!important}
+body[data-avel-site="matin"] #app>.main-block>.verse>.vr{margin:0 auto 22px!important;color:#9a6a2e;font-weight:700}
+body[data-avel-site="matin"] #app>.main-block>.verse>.read{min-width:190px;margin:0 auto 0!important;padding:14px 54px;border:1px solid #7a5a5a;border-radius:40px;background:#2f3a78;color:#fff;box-shadow:0 10px 24px rgba(47,58,120,.22);font-size:1rem}
+body[data-avel-site="matin"] #app>.main-block>.verse>.actions{gap:12px!important;margin:12px auto 0!important}
+body[data-avel-site="matin"] #app>.history-landscape{padding:12px 12px 0!important}
+body[data-avel-site="matin"] #app>.history-landscape .daily-history{justify-content:center;gap:8px;color:#2f3a78}
+body[data-avel-site="matin"] #app>.history-landscape .history-back{color:#2f3a78;font-weight:700}
+body[data-avel-site="matin"] #app>.foot{margin:8px 0 0!important;color:#9a8d7e;font-size:.86rem}
+body[data-avel-site="matin"] #app>.footer-visits{padding-bottom:14px;color:#857a74;font-size:.85rem}
+@media(max-width:700px){
+ body[data-avel-site="matin"] .site-switcher{width:100%;justify-content:flex-start;margin:5px auto 16px;border-radius:16px}
+ body[data-avel-site="matin"] #app>.main-block{padding:27px 15px 25px;border-radius:28px}
+ body[data-avel-site="matin"] #app>.main-block>header h1{font-size:clamp(1.9rem,8vw,2.35rem)}
+ body[data-avel-site="matin"] #app>.main-block>.verse{padding:5px 2px 0!important}
+ body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{width:44px;height:44px;margin-bottom:16px!important}
+ body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:clamp(1.32rem,6.1vw,1.65rem)!important;line-height:1.48!important}
+ body[data-avel-site="matin"] #app>.main-block>.verse>.read{padding:13px 44px}
+ body[data-avel-site="matin"] #app>.history-landscape{margin-top:0!important;padding-top:8px!important}
+ body[data-avel-site="matin"] #app>.foot{margin-top:0!important}
+}
+@media(max-width:380px){body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:1.18rem!important}}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
