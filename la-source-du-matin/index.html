@@ -237,6 +237,24 @@ body[data-avel-site="matin"] #app .verse .read{display:flex;width:max-content;mi
 body[data-avel-site="matin"] #app .card{padding:26px;border:1px solid rgba(167,125,81,.2);border-radius:24px;background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(71,55,43,.07)}
 body[data-avel-site="matin"] #app .card h2{color:#493753}
 @media(max-width:600px){body[data-avel-site="matin"] .wrap{padding:8px 14px 34px;gap:16px}body[data-avel-site="matin"] #app>header{padding:30px 18px 25px;border-radius:24px}body[data-avel-site="matin"] #app>header:before{right:-112px;top:-136px}body[data-avel-site="matin"] #app .verse{padding:26px 20px;border-radius:24px}}
+
+/* Ajustements téléphone : verset lisible, icône centrée et actions empilées. */
+@media(max-width:700px){
+ body[data-avel-site="matin"] .wrap{width:100%;padding:8px 14px 32px;gap:15px}
+ body[data-avel-site="matin"] .site-switcher{width:100%;justify-content:flex-start;margin:5px auto 12px;border-radius:15px}
+ body[data-avel-site="matin"] #app>header{padding:27px 16px 22px;border-radius:22px;text-align:center}
+ body[data-avel-site="matin"] #app>header h1{font-size:clamp(1.7rem,8vw,2.25rem);line-height:1.13;overflow-wrap:anywhere}
+ body[data-avel-site="matin"] #app>header:before{right:-135px;top:-150px;width:230px;height:230px}
+ body[data-avel-site="matin"] #app>.verse{display:block;width:100%;min-height:0;padding:72px 18px 24px;border-radius:23px;background-position:center 72%}
+ body[data-avel-site="matin"] #app>.verse:before{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:38px;height:38px;margin:0;font-size:1.15rem}
+ body[data-avel-site="matin"] #app>.verse>.vt{position:static;top:auto;transform:none;width:100%;max-width:100%;margin:0 auto 12px;font-size:clamp(1.12rem,5.3vw,1.42rem);line-height:1.48;overflow-wrap:break-word}
+ body[data-avel-site="matin"] #app>.verse>.vr{position:static;display:block;top:auto;transform:none;margin:10px auto 0;font-size:.92rem}
+ body[data-avel-site="matin"] #app>.verse>.read{position:static;transform:none;width:min(100%,220px);min-height:48px;margin:20px auto 0;padding:11px 20px}
+ body[data-avel-site="matin"] #app>.verse>.actions{display:flex!important;position:static;top:auto;transform:none;flex-direction:column!important;flex-wrap:wrap!important;gap:2px!important;width:100%!important;margin:10px auto 0!important}
+ body[data-avel-site="matin"] #app>.verse .actions .secondary{min-height:38px;padding:7px 10px;font-size:.88rem;white-space:normal;text-align:center}
+ body[data-avel-site="matin"] #app>.card{padding:20px 17px;border-radius:20px}
+}
+@media(max-width:380px){body[data-avel-site="matin"] #app>.verse{padding-right:15px;padding-left:15px}body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.1rem}}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
@@ -662,7 +680,7 @@ function render(){
     app.innerHTML=`<a class="reading-back" href="#accueil">‹ Revenir au verset</a>
       <header class="reading-heading">
         <p class="edition">La Source du matin</p>
-        <h1>Parole &amp; Lumière</h1>
+        <h1>Parole &amp; Prière</h1>
         <p class="date">${esc(fmt(day))}</p>
         <p class="vr">${esc(v.ref)}</p>
       </header>
