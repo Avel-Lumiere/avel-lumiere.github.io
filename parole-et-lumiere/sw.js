@@ -1,5 +1,5 @@
 // La Source du Matin — service worker autonome et tolérant aux ressources optionnelles.
-const CACHE = "pel-v17";
+const CACHE = "pel-v18";
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 const OPTIONAL_FILES = [
   "../versets-du-blog.js",
