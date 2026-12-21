@@ -410,6 +410,32 @@ body[data-avel-site="course"]:has(.daily-progress) nav{background:rgba(9,20,37,.
 body[data-avel-site="course"]:has(.daily-progress) nav a{color:#cdbfa3}
 body[data-avel-site="course"]:has(.daily-progress) nav a.on{background:rgba(229,189,111,.14);color:#f4d18a}
 @media(max-width:760px){body[data-avel-site="course"]:has(.daily-progress) .wrap{padding:8px 15px 100px}body[data-avel-site="course"]:has(.daily-progress) #app{display:block}body[data-avel-site="course"]:has(.daily-progress) .daily-side{margin-top:18px}body[data-avel-site="course"]:has(.daily-progress) .daily-feature{padding:12px;border-radius:23px}body[data-avel-site="course"]:has(.daily-progress) .daily-feature .today{padding:35px 14px 20px}}
+
+/* Ajustements téléphone : accueil en une colonne et contours du héros supprimés. */
+@media(max-width:700px){
+ body[data-avel-site="course"]:has(.daily-progress) .wrap{width:100%;padding:6px 14px 94px}
+ body[data-avel-site="course"]:has(.daily-progress) .site-switcher{width:100%;justify-content:flex-start;margin:4px auto 12px;border-radius:15px}
+ body[data-avel-site="course"]:has(.daily-progress) header{padding:8px 3px 14px;text-align:left}
+ body[data-avel-site="course"]:has(.daily-progress) header .brand{font-size:clamp(1.65rem,7vw,2.15rem);line-height:1.15}
+ body[data-avel-site="course"]:has(.daily-progress) header .hl{font-size:.82rem;line-height:1.5}
+ body[data-avel-site="course"]:has(.daily-progress) #app{display:block;width:100%;min-width:0}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-overview{display:block;min-height:0;padding:0;color:#f5efe5}
+ body[data-avel-site="course"]:has(.daily-progress) .hello{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:0}
+ body[data-avel-site="course"]:has(.daily-progress) .hello .hn{top:0;font-size:clamp(1.65rem,7vw,2rem)}
+ body[data-avel-site="course"]:has(.daily-progress) .hello .hd{top:0;font-size:.75rem;letter-spacing:.13em}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 15px;font-size:.78rem}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-progress span{min-width:0;padding:9px 7px;border-radius:13px;text-align:center;line-height:1.35}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-feature{width:100%;min-height:0;margin:0;padding:13px 10px;border:0!important;border-radius:21px;background:linear-gradient(180deg,rgba(10,25,46,.2),rgba(10,25,46,.88)),url("montagne-accueil.webp") center/cover no-repeat;box-shadow:none!important}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-feature .today{position:static;margin:0;padding:28px 8px 18px}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-feature .today .tv{margin:8px auto 13px;font-size:clamp(1.12rem,5.4vw,1.4rem);line-height:1.5;overflow-wrap:break-word}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-feature .today .cta{width:min(100%,290px);min-height:48px;padding:10px 14px;white-space:normal}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-side{margin:14px 0 0;padding:14px;border:0;border-radius:20px;background:rgba(31,53,80,.72);box-shadow:none}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-side .tile{min-height:64px;padding:11px 12px;border-radius:15px}
+ body[data-avel-site="course"]:has(.daily-progress) .daily-footer{padding:14px 4px 5px;text-align:center;font-size:.85rem}
+ body[data-avel-site="course"]:has(.daily-progress) nav a{font-size:.68rem}
+ body[data-avel-site="course"]:has(.daily-progress) nav a svg{width:20px;height:20px}
+}
+@media(max-width:380px){body[data-avel-site="course"]:has(.daily-progress) .daily-progress{font-size:.72rem}body[data-avel-site="course"]:has(.daily-progress) .daily-feature{padding:11px 8px}}
 </style>
 </head>
 <body data-avel-site="course">
