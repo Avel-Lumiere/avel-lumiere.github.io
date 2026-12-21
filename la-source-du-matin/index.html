@@ -217,15 +217,26 @@ body[data-avel-site="matin"] #app .verse .actions .secondary:hover{
 #app-launch-screen.is-hidden{opacity:0;pointer-events:none}
 @media(max-width:380px){#app-launch-screen img{width:56vw;height:56vw}#app-launch-screen .launch-title{font-size:1.4rem}}
 
-/* Direction visuelle 1 : lumière douce, cartes de lecture et accents dorés. */
-body[data-avel-site="matin"] .wrap{gap:20px}
-body[data-avel-site="matin"] .edition{letter-spacing:.18em;color:#9b6b32}
-body[data-avel-site="matin"] .verse{border:1px solid rgba(201,137,59,.25);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,247,230,.92));box-shadow:0 12px 32px rgba(89,65,41,.09);padding:clamp(22px,6vw,34px)}
-body[data-avel-site="matin"] .verse .vt{font-size:clamp(1.3rem,5vw,1.65rem);line-height:1.55}
-body[data-avel-site="matin"] .card{border:1px solid rgba(201,137,59,.2);border-radius:22px;box-shadow:0 8px 24px rgba(89,65,41,.07)}
-body[data-avel-site="matin"] .site-switcher{border-color:rgba(201,137,59,.25);box-shadow:0 6px 20px rgba(89,65,41,.08)}
-body[data-avel-site="matin"] .btn{box-shadow:0 8px 20px rgba(122,83,38,.16)}
-@media(max-width:420px){body[data-avel-site="matin"] .wrap{padding-left:15px;padding-right:15px}body[data-avel-site="matin"] .verse{padding:21px}}
+/* Mise en page inspirée de la maquette : une vraie couverture éditoriale du matin. */
+body[data-avel-site="matin"]{background:#f8f2e7;color:#332c29}
+body[data-avel-site="matin"] main{min-height:100vh;padding:0 0 56px;background:radial-gradient(ellipse at 50% 5%,rgba(246,192,109,.42),transparent 34%),linear-gradient(180deg,#f8f1e4 0%,#fbf8f1 52%,#eee9f2 100%)}
+body[data-avel-site="matin"] .wrap{max-width:780px;padding:12px 20px 46px;gap:22px}
+body[data-avel-site="matin"] .site-switcher{margin:8px auto 4px;padding:7px 10px;border:1px solid rgba(139,98,73,.18);background:rgba(255,255,255,.72);box-shadow:0 6px 24px rgba(80,57,38,.07)}
+body[data-avel-site="matin"] #app>header{position:relative;overflow:hidden;padding:38px 26px 30px;border:1px solid rgba(196,145,78,.22);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,244,220,.94));box-shadow:0 16px 42px rgba(91,67,44,.1)}
+body[data-avel-site="matin"] #app>header:before{content:"";position:absolute;right:-58px;top:-116px;width:255px;height:255px;border-radius:50%;background:radial-gradient(circle,#ffe1a0 0 35%,rgba(248,193,111,.34) 36% 58%,transparent 60%);pointer-events:none}
+body[data-avel-site="matin"] #app>header>*{position:relative}
+body[data-avel-site="matin"] #app>header h1{color:#44324a;font-size:clamp(2rem,7vw,3.15rem);letter-spacing:-.035em}
+body[data-avel-site="matin"] #app>header h1:after{width:72px;height:4px;margin-top:16px}
+body[data-avel-site="matin"] #app>header .edition{font-size:.77rem;letter-spacing:.22em;color:#95632d}
+body[data-avel-site="matin"] #app>header .kick{font-size:.76rem;letter-spacing:.19em}
+body[data-avel-site="matin"] #app .verse{position:relative;margin:0;padding:clamp(26px,6vw,48px);border:1px solid rgba(201,150,79,.3);border-radius:30px;background:rgba(255,255,255,.91);box-shadow:0 18px 48px rgba(71,55,43,.12)}
+body[data-avel-site="matin"] #app .verse:before{content:"☀";display:grid;place-items:center;width:42px;height:42px;margin:0 auto 15px;border-radius:50%;background:#fff1cf;color:#ae762c;font-size:1.35rem}
+body[data-avel-site="matin"] #app .verse .vt{max-width:620px;margin:0 auto 18px;color:#312c36;font:500 clamp(1.45rem,4.4vw,2rem)/1.55 "Lora",Georgia,serif;text-align:center}
+body[data-avel-site="matin"] #app .verse .vr{display:block;color:#9a672c;text-align:center;font-weight:700}
+body[data-avel-site="matin"] #app .verse .read{display:flex;width:max-content;min-width:190px;justify-content:center;margin:24px auto 0;padding:13px 24px;border-radius:999px;background:#343c78;color:white;box-shadow:0 8px 20px rgba(52,60,120,.2)}
+body[data-avel-site="matin"] #app .card{padding:26px;border:1px solid rgba(167,125,81,.2);border-radius:24px;background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(71,55,43,.07)}
+body[data-avel-site="matin"] #app .card h2{color:#493753}
+@media(max-width:600px){body[data-avel-site="matin"] .wrap{padding:8px 14px 34px;gap:16px}body[data-avel-site="matin"] #app>header{padding:30px 18px 25px;border-radius:24px}body[data-avel-site="matin"] #app>header:before{right:-112px;top:-136px}body[data-avel-site="matin"] #app .verse{padding:26px 20px;border-radius:24px}}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
