@@ -216,6 +216,16 @@ body[data-avel-site="matin"] #app .verse .actions .secondary:hover{
 #app-launch-screen .launch-tagline{margin:34px 0 0;color:#8b8178;font:500 .9rem/1.4 "Nunito Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #app-launch-screen.is-hidden{opacity:0;pointer-events:none}
 @media(max-width:380px){#app-launch-screen img{width:56vw;height:56vw}#app-launch-screen .launch-title{font-size:1.4rem}}
+
+/* Direction visuelle 1 : lumière douce, cartes de lecture et accents dorés. */
+body[data-avel-site="matin"] .wrap{gap:20px}
+body[data-avel-site="matin"] .edition{letter-spacing:.18em;color:#9b6b32}
+body[data-avel-site="matin"] .verse{border:1px solid rgba(201,137,59,.25);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,247,230,.92));box-shadow:0 12px 32px rgba(89,65,41,.09);padding:clamp(22px,6vw,34px)}
+body[data-avel-site="matin"] .verse .vt{font-size:clamp(1.3rem,5vw,1.65rem);line-height:1.55}
+body[data-avel-site="matin"] .card{border:1px solid rgba(201,137,59,.2);border-radius:22px;box-shadow:0 8px 24px rgba(89,65,41,.07)}
+body[data-avel-site="matin"] .site-switcher{border-color:rgba(201,137,59,.25);box-shadow:0 6px 20px rgba(89,65,41,.08)}
+body[data-avel-site="matin"] .btn{box-shadow:0 8px 20px rgba(122,83,38,.16)}
+@media(max-width:420px){body[data-avel-site="matin"] .wrap{padding-left:15px;padding-right:15px}body[data-avel-site="matin"] .verse{padding:21px}}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
