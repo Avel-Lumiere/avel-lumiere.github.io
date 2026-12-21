@@ -255,6 +255,17 @@ body[data-avel-site="matin"] #app .card h2{color:#493753}
  body[data-avel-site="matin"] #app>.card{padding:20px 17px;border-radius:20px}
 }
 @media(max-width:380px){body[data-avel-site="matin"] #app>.verse{padding-right:15px;padding-left:15px}body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.1rem}}
+
+/* Dernier réglage mobile : soleil dans le flux, verset abaissé et caractères réduits. */
+@media(max-width:700px){
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-height:0;padding:24px 18px 22px}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:36px;height:36px;margin:0 auto 18px!important}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px;font-size:clamp(1.05rem,4.7vw,1.25rem);line-height:1.48;text-align:center;overflow-wrap:break-word}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vr{position:static!important;top:auto!important;transform:none!important;margin:6px auto 0}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote>.read{position:static!important;transform:none!important;margin:18px auto 0}
+ body[data-avel-site="matin"] #app>.verse.verse-with-quote>.actions{position:static!important;top:auto!important;transform:none!important;margin:8px auto 0!important}
+}
+@media(max-width:380px){body[data-avel-site="matin"] #app>.verse.verse-with-quote{padding-right:14px;padding-left:14px}body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vt{font-size:1.04rem;line-height:1.46}}
 </style>
 <link rel="stylesheet" href="verse-cover.css">
 </head>
