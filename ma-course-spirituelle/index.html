@@ -436,6 +436,15 @@ body[data-avel-site="course"]:has(.daily-progress) nav a.on{background:rgba(229,
  body[data-avel-site="course"]:has(.daily-progress) nav a svg{width:20px;height:20px}
 }
 @media(max-width:380px){body[data-avel-site="course"]:has(.daily-progress) .daily-progress{font-size:.72rem}body[data-avel-site="course"]:has(.daily-progress) .daily-feature{padding:11px 8px}}
+
+/* Téléphone : titre centré et bouton de méditation très lisible. */
+@media(max-width:700px){
+ body[data-avel-site="course"]:has(.daily-progress) #app .daily-overview .hello{align-items:center!important;text-align:center!important}
+ body[data-avel-site="course"]:has(.daily-progress) #app .daily-overview .hello .hn,
+ body[data-avel-site="course"]:has(.daily-progress) #app .daily-overview .hello .hd{width:100%;text-align:center}
+ body[data-avel-site="course"]:has(.daily-progress) #app .daily-overview .daily-progress{justify-content:center}
+ body[data-avel-site="course"]:has(.daily-progress) #app .daily-feature .today .cta{display:block;width:min(100%,290px);margin:18px auto 0;background:#f0c77d!important;color:#12233b!important;border:1px solid #f0c77d!important;box-shadow:0 6px 18px rgba(0,0,0,.24);font-weight:800;text-align:center}
+}
 </style>
 </head>
 <body data-avel-site="course">
