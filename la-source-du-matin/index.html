@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Source du Matin — Parole et Prière | Avel &amp; Lumière</title>
 <meta name="description" content="La Source du Matin : verset biblique, méditation et prière du jour. Parole et Prière — Avel &amp; Lumière.">
 <meta property="og:title" content="La Source du Matin — Parole et Prière | Avel &amp; Lumière">
@@ -23,354 +23,94 @@
 
 <link rel="apple-touch-icon" href="../parole-et-lumiere/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#fdf6ec">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#fcf8ef">
 <style>
-:root{--ink:#2e3a6e;--fg:#3a4262;--muted:#6a6f86;--gold:#c9893b;--gold-soft:rgba(201,137,59,.14);--card:rgba(255,255,255,.78);--line:rgba(46,58,110,.12)}
+/* Visuel du 29 décembre 2026, d'après la maquette de Maguy */
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-italique.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#15151a;--navy:#232b58;--muted:#6f6a66;--gold:#c6a064;--gold-text:#8f6326;--line:#e6d3b3;--card:rgba(255,253,248,.82);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--fg);background:#fdf6ec}
-main{position:relative;min-height:100vh;padding:0 0 40px;background:linear-gradient(180deg,#fdf6ec 0%,#fbe7d6 30%,#f3e4ee 65%,#e7e8f6 100%)}
-.tint{position:fixed;inset:0;pointer-events:none;transition:background-color .6s;z-index:0}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:16px}
-header{text-align:center;padding:20px 0 0;position:relative}\n.app-opening-logo{display:block;width:92px;height:92px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
-.sun{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#ffe2a8 0%,#f6c27a 55%,rgba(246,194,122,0) 72%);box-shadow:0 0 60px 18px rgba(246,194,122,.35)}
-h1{margin:0;font:600 clamp(1.8rem,6.5vw,2.15rem)/1.1 "Lora",serif;color:var(--ink)}
-h1:after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin:12px auto 0}
-.kick{margin:14px 0 0;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.date{margin:2px 0 0;font-size:.95rem;color:var(--muted);text-transform:capitalize}
-h2{margin:0;display:flex;align-items:center;gap:10px;font:600 1.3rem/1.2 "Lora",serif;color:var(--ink)}
-h2 .ic{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold-soft);font-size:1rem}
-.btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}
-.btn:hover{background:#fff}
-.verse{position:relative;border-radius:26px;background:var(--card);padding:34px 24px 26px;text-align:center;border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 44px -18px rgba(46,58,110,.35)}
-.verse-with-quote::before{content:"“";position:absolute;top:-6px;left:18px;font:600 5rem/1 "Lora",serif;color:var(--gold);opacity:.35}
-.vt{margin:0;font:italic 500 1.12rem/1.5 "Lora",serif;color:var(--ink)}
-.vr{display:inline-block;margin:18px 0 0;padding:4px 14px;border-radius:999px;background:var(--gold-soft);color:#9a6427;font-weight:700;font-size:.85rem;letter-spacing:.03em}
-.verse .actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.card{border-radius:22px;background:rgba(255,255,255,.55);padding:22px 20px;border:1px solid rgba(255,255,255,.8)}
-.refl{margin:10px 0 0;white-space:pre-line}
-.thought{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--gold-soft);color:var(--fg);font-size:.95rem}
-.thought b{color:#9a6427}
-.sig{margin:12px 0 0;text-align:right;font-size:.8rem;color:var(--muted);font-style:italic}
-.prayer p{margin:10px 0 0;font:italic 500 1.08rem/1.65 "Lora",serif;color:var(--ink)}
-.prayer .amen{display:block;margin-top:10px;text-align:center;color:var(--gold);letter-spacing:.3em;font-size:.8rem}
-.sub{text-align:center;font-size:.92rem;color:var(--muted)}
-.sub a{color:var(--ink);font-weight:600;text-underline-offset:3px}
-.center{text-align:center;margin-top:12px}
-.foot{margin-top:6px;text-align:center;font-size:.85rem;color:var(--muted)}
-.foot .g{display:inline-block;background:var(--gold-soft);color:#9a6427;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
-
-/* Lecture agréable : méditation, pensée et prière justifiées, avec coupure des mots en français */
-.refl,.thought,.prayer p{text-align:justify}
-.refl,.thought,.prayer p{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;word-spacing:.02em}
-.weekly-message{text-align:center;margin:.8rem 0;padding:.5rem;border-radius:10px;background:#fff5dc;color:#42321c}.weekly-message small{font-size:.85rem}
-.verse{padding:24px 20px 20px;box-shadow:0 12px 28px -20px rgba(46,58,110,.4)}
-.verse .actions{margin-top:12px;gap:4px 14px}
-.verse .read{display:table;margin:14px auto 0;min-height:44px;padding:7px 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
-.verse .secondary,.daily-reset{min-height:44px;display:inline-flex;align-items:center;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
-.verse [data-avel-visits]:empty{display:none}
-.verse [data-avel-visits]{margin:.2rem 0}
-.weekly-message{margin:0;background:rgba(255,255,255,.47)}
-.daily-history{display:flex;align-items:center;justify-content:center;gap:.15rem;margin:0;color:var(--ink);font-size:.9rem}
-.daily-history button{min-height:44px;min-width:44px;border:0;background:none;color:inherit;font-size:1.55rem;cursor:pointer}
-.daily-history button:disabled{opacity:.45;cursor:default}
-.daily-history .history-back{font:inherit;font-size:1.05rem;font-weight:700;line-height:1.25;padding:9px 5px;color:#202e55}.history-back:not(:disabled):hover{text-decoration:underline}
-.history-footer{text-align:center}
-
-main{background:linear-gradient(180deg,#fbefd7 0%,#fff7e7 55%,#faf0df 100%)}
-.tint{opacity:.22}
-header{padding-top:18px}
-header .edition{margin:0 0 5px;font:italic 600 1.18rem/1.35 "Lora",serif;color:var(--ink)}
-.sun{background:radial-gradient(circle,#ffe4a0 15%,#f5ba4f 53%,#f5ba4f00 72%);box-shadow:none}
-h1:after{margin-top:8px}
-.kick{margin-top:8px;color:#855423}
-.verse{background:#fffbf0;border-radius:18px;padding:16px 18px}
-.verse.verse-with-quote{padding-top:34px}
-.vr{background:none;margin-top:7px;padding:0}
-.verse .actions{margin-top:5px}
-.verse .secondary{min-height:44px}
-.weekly-message{margin:0;background:#f6e1b8;border-radius:15px;padding:.55rem;color:#43311f}
-.history-landscape{position:relative;isolation:isolate;margin:-10px 0 0;min-height:205px;display:grid;align-items:end;overflow:hidden;border-radius:18px}
-.weekly-message + .history-landscape{margin-top:-8px}
-.history-landscape::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,transparent 60%,#fae9cbdf 85%,#fae9cb 100%),url("lever-de-soleil-vallee.webp") center/cover no-repeat;mask-image:linear-gradient(180deg,transparent,#000 10%,#000 92%,transparent)}
-.history-footer{padding:125px 18px 4px}
-/* « Revenir sur les jours précédents » reste sur une seule ligne, du téléphone à l’ordinateur. */
-.daily-history .history-back{white-space:nowrap;font-size:clamp(.8rem,3.9vw,1.05rem);padding-inline:2px}
-@media (max-width:429px){.history-footer{padding-inline:6px}.daily-history{gap:0}.daily-history button:not(.history-back){min-width:34px}}
-.reading-back{display:inline-flex;align-items:center;min-height:44px;width:max-content;margin-top:8px;color:var(--ink);font-weight:700;text-underline-offset:.18em}
-.reading-heading{padding-top:0}
-.reading-heading .date{margin-top:.45rem}
-
-/* Verset fondu dans l'image du lever de soleil */
-.verse.verse-with-quote{background:linear-gradient(180deg,rgba(255,250,238,.45) 0%,rgba(255,250,238,.72) 40%,rgba(255,244,222,.35) 80%,rgba(255,244,222,.1) 100%),url("lever-de-soleil-vallee.webp") center 75%/cover no-repeat;border:0;box-shadow:none;padding-bottom:16px}
-.verse.verse-with-quote .vt{text-shadow:0 1px 10px rgba(255,250,238,.9)}
-.verse.verse-with-quote .secondary{color:var(--ink);text-shadow:0 1px 6px rgba(255,250,238,.95)}
-/* Une seule image : plus de paysage sous le verset */
-.history-landscape{min-height:0;margin-top:6px}
-.history-landscape::before{display:none}
-.history-landscape .history-footer{padding-top:4px}
-.verse.verse-with-quote{padding-top:110px;border-radius:32px}
-.verse.verse-with-quote::before{top:58px}
-
-/* Ajustement mobile demandé : rapprocher doucement le verset du guillemet sans déplacer la carte. */
-@media (max-width:700px){
-  .verse.verse-with-quote > .vt,
-  .verse.verse-with-quote > .vr,
-  .verse.verse-with-quote > [data-avel-visits],
-  .verse.verse-with-quote > .read,
-  .verse.verse-with-quote > .actions{
-    position:relative;
-    top:-8px;
-  }
-  .verse.verse-with-quote .secondary{
-    font-size:.94rem;
-    font-weight:600;
-  }
-}
-.site-switcher{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%;margin:10px auto 16px;padding:5px;border:1px solid rgba(32,39,70,.14);border-radius:999px;background:rgba(255,251,240,.92);box-shadow:0 8px 22px -18px rgba(32,39,70,.5);backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}
-.site-switcher::-webkit-scrollbar{display:none}
-.site-switcher a,.site-switcher span{flex:none;padding:7px 11px;border-radius:999px;color:#596176;font-size:.77rem;font-weight:700;white-space:nowrap;text-decoration:none}
-.site-switcher a:hover{background:#f6e1b8;color:#202e55}
-.site-switcher [aria-current="page"]{background:#2e3a6e;color:#fff}
-.install-box{display:flex;justify-content:center;margin:8px auto 18px;text-align:center}.install-box:empty{display:none}.install-box .install-action{border:0;border-radius:999px;padding:12px 22px;background:#323d7c;color:#fff;font:700 .95rem "Nunito Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px -16px rgba(46,58,110,.75)}.install-box .install-help{max-width:36rem;margin:10px auto 0;color:var(--muted);font-size:.9rem}
-@media(max-width:620px){.site-switcher{justify-content:flex-start;border-radius:16px}.site-switcher a,.site-switcher span{padding:8px 10px}}
-@media(min-width:720px){.wrap{max-width:820px;padding:24px 28px 54px}.site-switcher{align-self:center;width:max-content;max-width:100%}}
-@media(min-width:900px){.wrap{max-width:1120px;padding:30px 36px 64px}#app{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,.78fr);gap:22px 30px;align-items:start}#app>header,#app>.foot{grid-column:1/-1}#app>.verse{grid-column:1}#app>.weekly-message,#app>.history-landscape{grid-column:2}#app>.history-landscape{align-self:stretch;min-height:230px}#app>.history-landscape .history-footer{padding:100px 18px 8px}#app:has(.reading-heading){display:block;max-width:880px;margin-inline:auto}#app:has(.reading-heading) .card{padding:30px 34px}#app:has(.reading-heading) .refl,#app:has(.reading-heading) .prayer p{font-size:1.08rem}}
-@media(min-width:720px){.wrap{max-width:1340px;padding:24px clamp(24px,4vw,56px) 56px}#app{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-width:1280px;margin-inline:auto}#app>header,#app>.verse,#app>.weekly-message,#app>.history-landscape,#app>.foot{grid-column:auto;width:100%}#app>header{text-align:center}#app>.verse{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(470px,64vh,700px);padding:clamp(80px,11vh,120px) clamp(24px,6vw,88px) 52px;background-size:cover;background-position:center 72%}#app>.verse>.vt{width:min(100%,920px);margin:0 auto;text-align:center;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.55}#app>.verse>.vr{margin:14px auto 0}#app>.verse>.read{margin:22px auto 0}#app>.verse>.actions{justify-content:center;width:100%;margin-top:12px}#app>.weekly-message{max-width:850px;margin:0 auto;text-align:center}#app>.history-landscape{display:block;min-height:0;max-width:850px;margin:0 auto}#app>.history-landscape .history-footer{padding:8px 0 0}#app>.history-landscape .daily-history{justify-content:center;margin:0 auto}#app>.foot{text-align:center}#app:has(.reading-heading){display:flex;flex-direction:column;align-items:stretch;max-width:960px;margin-inline:auto}#app:has(.reading-heading)>.reading-back{align-self:center}#app:has(.reading-heading)>.reading-heading{text-align:center}#app:has(.reading-heading) .card{padding:30px 34px}#app:has(.reading-heading) .refl,#app:has(.reading-heading) .prayer p{font-size:1.08rem}}
-@media(min-width:1100px){.wrap{max-width:1440px;padding-inline:clamp(40px,5vw,76px)}#app{max-width:1320px}#app>.verse{min-height:clamp(520px,68vh,760px)}}
-@media(max-width:719px){#app>.verse.verse-with-quote{min-height:0;background-size:cover;background-position:center 72%}}
-@media(max-width:700px){.verse.verse-with-quote::before{top:31px}.verse.verse-with-quote>.vt{top:-35px}.verse.verse-with-quote>.vr,.verse.verse-with-quote>.read{top:-26px}.verse.verse-with-quote>.actions{top:0}}
-@media(max-width:700px){.verse.verse-with-quote::before{top:23px}.verse.verse-with-quote>*{transform:translateY(-8px)}}
-
-@media(max-width:700px){.verse.verse-with-quote>.vt{font-size:clamp(1.2rem,5vw,1.4rem);line-height:1.55}}
-
-/* Modernisation La Source du Matin — Avel & Lumière */
-:root{--ink:#463c35;--muted:#817467;--gold:#bd8748;--cream:#f7f1e7;--card:#fffdf9}
-body[data-avel-site="matin"]{background:radial-gradient(ellipse at 50% 0%,rgba(232,196,145,.24),transparent 42%),linear-gradient(180deg,#f8f3e9,#f2e9dc);color:var(--ink)}
-body[data-avel-site="matin"] .site-switcher{border-color:rgba(160,119,70,.2);background:rgba(255,253,248,.72);border-radius:999px}
-body[data-avel-site="matin"] .site-switcher a,body[data-avel-site="matin"] .site-switcher span{color:#80674b}
-body[data-avel-site="matin"] #app>header{padding:34px 20px 24px;text-align:center}
-body[data-avel-site="matin"] #app>header .edition{color:#a87943;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-body[data-avel-site="matin"] #app>header h1{color:#493d34;font-family:Georgia,serif;font-weight:500;letter-spacing:.01em}
-body[data-avel-site="matin"] #app>header .kick{color:#9a754c;letter-spacing:.12em;text-transform:uppercase}
-body[data-avel-site="matin"] #app>header .sun{width:62px;height:62px;margin:12px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f9dfaa,#d99c50 72%);box-shadow:0 0 0 12px rgba(217,156,80,.1),0 0 42px rgba(217,156,80,.2)}
-body[data-avel-site="matin"] #app .verse,body[data-avel-site="matin"] #app .card{border:1px solid rgba(169,130,83,.2);border-radius:24px;background:rgba(255,253,249,.88);box-shadow:0 18px 48px rgba(92,70,43,.08)}
-body[data-avel-site="matin"] #app .vt{color:#514238;font-family:Georgia,serif}
-body[data-avel-site="matin"] #app .vr,body[data-avel-site="matin"] #app .sig{color:#a87943}
-body[data-avel-site="matin"] #app .read,body[data-avel-site="matin"] #app .secondary{border-radius:999px;background:#a87943;color:#fff;border:1px solid #a87943}
-body[data-avel-site="matin"] #app .read:hover,body[data-avel-site="matin"] #app .secondary:hover{background:#89663d}
-body[data-avel-site="matin"] #app .history-footer{color:#786957}
-body[data-avel-site="matin"] #app .foot{color:#958675}
-body[data-avel-site="matin"] .install-box{border-radius:20px}
-@media(max-width:600px){body[data-avel-site="matin"] .site-switcher{border-radius:18px}body[data-avel-site="matin"] #app>header{padding-top:24px}}
-
-
-/* Corrections d'affichage mobile — contraste et boutons */
-body[data-avel-site="matin"] .site-switcher [aria-current="page"]{color:#fff;background:#2e3a6e}
-body[data-avel-site="matin"] #app .verse .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;width:100%;margin:16px auto 0}
-body[data-avel-site="matin"] #app .verse .secondary{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:auto;max-width:min(100%,290px);min-height:48px;
-  padding:11px 22px;margin:0;
-  border:1px solid #a87943;border-radius:999px;
-  background:#a87943;color:#fff;
-  font:600 1rem/1.25 "Nunito Sans",system-ui,sans-serif;
-  text-align:center;text-decoration:none;text-underline-offset:0;
-  white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
-  text-shadow:none;
-}
-body[data-avel-site="matin"] #app .verse .secondary:hover{background:#89663d;color:#fff}
-@media(max-width:420px){
- body[data-avel-site="matin"] #app .verse .actions{flex-direction:column;gap:10px}
- body[data-avel-site="matin"] #app .verse .secondary{width:min(100%,280px);max-width:100%;padding:12px 18px;font-size:.95rem}
-}
-
-
-/* Correction demandée : deux liens d'action sur une seule ligne, noirs et sans encadrement */
-body[data-avel-site="matin"] #app .verse .actions{
-  display:flex;flex-direction:row;flex-wrap:nowrap;
-  align-items:center;justify-content:center;gap:clamp(8px,3vw,22px);
-  width:100%;margin:16px auto 0;
-}
-body[data-avel-site="matin"] #app .verse .actions .secondary{
-  display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;
-  width:auto;max-width:none;min-width:0;min-height:44px;
-  margin:0;padding:6px 2px;
-  border:0;border-radius:0;background:transparent;
-  color:#24211e;font:600 clamp(.72rem,3.3vw,.92rem)/1.25 "Nunito Sans",system-ui,sans-serif;
-  text-align:center;text-decoration:none;text-shadow:none;
-  white-space:nowrap;box-shadow:none;
-}
-body[data-avel-site="matin"] #app .verse .actions .secondary:hover{
-  border:0;background:transparent;color:#24211e;text-decoration:underline;
-}
-
-
-/* Écran de lancement lumineux : rayons dorés et logo parfaitement rond */
+html{-webkit-text-size-adjust:100%;background:#fcf7ec}
+body{margin:0;font:400 17px/1.6 var(--sans);color:var(--ink);background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 34% at 100% 14%,rgba(253,222,180,.75),transparent 100%),radial-gradient(55% 40% at 0 66%,rgba(253,224,184,.7),transparent 100%),#fcf8ef}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top a{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:16px 16px 14px;text-decoration:none;font:600 22px/1.2 var(--serif)}
+.top svg{width:36px;height:30px;color:var(--gold);stroke-width:1.3;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+#app{display:flex;flex-direction:column;gap:16px;outline:0}
+#app>*{margin:0}
+.datebar{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:99px;background:rgba(255,254,251,.85);box-shadow:0 3px 9px rgba(150,110,50,.13)}
+.datebar button{width:46px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--gold-text);border-radius:99px}
+.datebar button:disabled{opacity:.3;cursor:default}
+.datebar svg{width:20px;height:20px}
+.datebar p{margin:0;font-weight:600;font-size:15.5px;text-align:center;line-height:1.3}
+.datebar p::first-letter{text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);padding:12.6% 6.2%;min-height:min(calc(100vw - 32px),528px);border-radius:22px;background:#e5c9a4 url(lac-au-matin.webp) center/100% 100%;box-shadow:0 7px 18px rgba(120,85,40,.2)}
+.verse{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 14px;border-radius:18px;border:1px solid rgba(255,246,228,.9);background:rgba(255,247,235,.56)}
+.kick{margin:0 0 12px;font-size:clamp(10px,3vw,13px);letter-spacing:.045em;font-weight:500;text-transform:uppercase;color:#80561c}
+.vt{margin:0;font:400 clamp(21px,6.3vw,31px)/1.28 var(--serif);text-wrap:balance}
+.vt.long{font-size:clamp(18px,5.2vw,26px);line-height:1.35}
+.vt.tres-long{font-size:clamp(16.5px,4.5vw,22px);line-height:1.42}
+.star{display:flex;align-items:center;gap:8px;margin:12px 0 8px;color:#a9772c}
+.star::before,.star::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.star::after{transform:scaleX(-1)}
+.star svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.vr{font:italic 400 17px/1.4 var(--serif)}
+.listen{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:7px 20px 7px 12px;border:2px solid var(--gold);border-radius:99px;background:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(35,43,88,.22)}
+.listen button{display:contents;text-align:left}
+.listen .rond{grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(214,180,130,.28);color:#e6c48c}
+.listen .rond svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.listen .l1{padding:6px 0 2px;text-align:left;font-size:12.5px;line-height:1.4;letter-spacing:.035em;text-transform:uppercase;color:#e0bd85}
+.listen .l1 i{font-style:normal;text-transform:none;letter-spacing:0;white-space:nowrap}
+.listen button:focus-visible .rond{outline:3px solid #fff;outline-offset:2px}
+.listen a{grid-column:2;padding:2px 0 7px;font-weight:600;font-size:15.5px;line-height:1.4;text-decoration:none}
+.listen a:focus-visible{outline-color:#fff}
+.listen.seul a{grid-column:1/3;padding:11px 0;text-align:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1.3px solid var(--gold);border-radius:99px;background:rgba(255,253,248,.7);font-weight:600;font-size:15px;line-height:1.25;text-decoration:none;text-align:center}
+.pill svg{width:19px;height:19px;color:#ae7f3b;flex:none}
+.card{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.card h2,.titre{margin:0 0 10px;font:600 23px/1.25 var(--serif)}
+.card p{margin:0}
+.refl{white-space:pre-line}
+.sig{margin-top:14px!important;font:italic 400 14px/1.4 var(--serif);color:var(--muted);text-align:right}
+.thought{font-size:16px}
+.fav{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--gold-text);font-weight:600;font-size:14.5px}
+.fav svg{width:20px;height:20px}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.weekly-message{text-align:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.lien{align-self:center;min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0 8px;color:var(--navy);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.foot{text-align:center;font-size:13.5px;color:var(--muted)}
+.reading-heading{text-align:center;padding:6px 0 2px}
+.reading-heading p{margin:0}.reading-heading .date{color:var(--muted);font-size:14.5px}.reading-heading .date::first-letter{text-transform:uppercase}
+.reading-heading h1{margin:6px 0;font:600 28px/1.22 var(--serif);text-wrap:balance}
+.liste{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.liste li+li{border-top:1px solid var(--line)}
+.liste a{display:block;padding:13px 16px;text-decoration:none}
+.liste b{display:block;font:600 17.5px/1.3 var(--serif)}
+.liste span{display:block;font-size:14px;color:var(--muted)}
+.nav{position:fixed;inset:auto 0 0;z-index:20;border-top:1px solid var(--line);background:#fcf8f0;padding-bottom:env(safe-area-inset-bottom)}
+.nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;color:#706b66;font-size:12px;line-height:1.3;text-decoration:none}
+.nav svg{width:23px;height:23px}
+.nav a[aria-current]{color:var(--navy);font-weight:700}
+.nav a[aria-current] svg{fill:currentColor}
+.nav a[aria-current] .porte{fill:#fcf8f0;stroke:none}
+.nav a[aria-current] svg.trait{fill:none;stroke:currentColor;stroke-width:2}
+.avel-comments{border-color:var(--line)!important;background:var(--card)}
+@media(min-width:600px){.wrap{padding-top:24px}}
 #app-launch-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.92) 0 13%,rgba(255,250,239,.7) 30%,transparent 62%),repeating-conic-gradient(from -8deg at 50% 48%,rgba(239,204,153,.34) 0deg 8deg,rgba(255,250,239,.12) 8deg 16deg),#fffaf1;opacity:1;transition:opacity .45s ease}
 #app-launch-screen .launch-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;transform:translateY(-1vh);padding:24px}
 #app-launch-screen img{display:block;width:min(58vw,236px);height:min(58vw,236px);object-fit:cover;border-radius:50%;clip-path:circle(50%);box-shadow:0 12px 42px rgba(104,76,48,.16)}
-#app-launch-screen .launch-title{margin:28px 0 0;color:#8b6249;font:600 clamp(1.45rem,6vw,2rem)/1.2 "Lora",Georgia,serif}
-#app-launch-screen .launch-tagline{margin:34px 0 0;color:#8b8178;font:500 .9rem/1.4 "Nunito Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#app-launch-screen .launch-title{margin:28px 0 0;color:#8b6249;font:600 clamp(1.45rem,6vw,2rem)/1.2 "Playfair Display",Georgia,serif}
+#app-launch-screen .launch-tagline{margin:34px 0 0;color:#8b8178;font:500 .9rem/1.4 "Inter",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 #app-launch-screen.is-hidden{opacity:0;pointer-events:none}
 @media(max-width:380px){#app-launch-screen img{width:56vw;height:56vw}#app-launch-screen .launch-title{font-size:1.4rem}}
-
-/* Mise en page inspirée de la maquette : une vraie couverture éditoriale du matin. */
-body[data-avel-site="matin"]{background:#f8f2e7;color:#332c29}
-body[data-avel-site="matin"] main{min-height:100vh;padding:0 0 56px;background:radial-gradient(ellipse at 50% 5%,rgba(246,192,109,.42),transparent 34%),linear-gradient(180deg,#f8f1e4 0%,#fbf8f1 52%,#eee9f2 100%)}
-body[data-avel-site="matin"] .wrap{max-width:780px;padding:12px 20px 46px;gap:22px}
-body[data-avel-site="matin"] .site-switcher{margin:8px auto 4px;padding:7px 10px;border:1px solid rgba(139,98,73,.18);background:rgba(255,255,255,.72);box-shadow:0 6px 24px rgba(80,57,38,.07)}
-body[data-avel-site="matin"] #app>header{position:relative;overflow:hidden;padding:38px 26px 30px;border:1px solid rgba(196,145,78,.22);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,244,220,.94));box-shadow:0 16px 42px rgba(91,67,44,.1)}
-body[data-avel-site="matin"] #app>header:before{content:"";position:absolute;right:-58px;top:-116px;width:255px;height:255px;border-radius:50%;background:radial-gradient(circle,#ffe1a0 0 35%,rgba(248,193,111,.34) 36% 58%,transparent 60%);pointer-events:none}
-body[data-avel-site="matin"] #app>header>*{position:relative}
-body[data-avel-site="matin"] #app>header h1{color:#44324a;font-size:clamp(2rem,7vw,3.15rem);letter-spacing:-.035em}
-body[data-avel-site="matin"] #app>header h1:after{width:72px;height:4px;margin-top:16px}
-body[data-avel-site="matin"] #app>header .edition{font-size:.77rem;letter-spacing:.22em;color:#95632d}
-body[data-avel-site="matin"] #app>header .kick{font-size:.76rem;letter-spacing:.19em}
-body[data-avel-site="matin"] #app .verse{position:relative;margin:0;padding:clamp(26px,6vw,48px);border:1px solid rgba(201,150,79,.3);border-radius:30px;background:rgba(255,255,255,.91);box-shadow:0 18px 48px rgba(71,55,43,.12)}
-body[data-avel-site="matin"] #app .verse:before{content:"☀";display:grid;place-items:center;width:42px;height:42px;margin:0 auto 15px;border-radius:50%;background:#fff1cf;color:#ae762c;font-size:1.35rem}
-body[data-avel-site="matin"] #app .verse .vt{max-width:620px;margin:0 auto 18px;color:#312c36;font:500 clamp(1.45rem,4.4vw,2rem)/1.55 "Lora",Georgia,serif;text-align:center}
-body[data-avel-site="matin"] #app .verse .vr{display:block;color:#9a672c;text-align:center;font-weight:700}
-body[data-avel-site="matin"] #app .verse .read{display:flex;width:max-content;min-width:190px;justify-content:center;margin:24px auto 0;padding:13px 24px;border-radius:999px;background:#343c78;color:white;box-shadow:0 8px 20px rgba(52,60,120,.2)}
-body[data-avel-site="matin"] #app .card{padding:26px;border:1px solid rgba(167,125,81,.2);border-radius:24px;background:rgba(255,255,255,.82);box-shadow:0 10px 28px rgba(71,55,43,.07)}
-body[data-avel-site="matin"] #app .card h2{color:#493753}
-@media(max-width:600px){body[data-avel-site="matin"] .wrap{padding:8px 14px 34px;gap:16px}body[data-avel-site="matin"] #app>header{padding:30px 18px 25px;border-radius:24px}body[data-avel-site="matin"] #app>header:before{right:-112px;top:-136px}body[data-avel-site="matin"] #app .verse{padding:26px 20px;border-radius:24px}}
-
-/* Ajustements téléphone : verset lisible, icône centrée et actions empilées. */
-@media(max-width:700px){
- body[data-avel-site="matin"] .wrap{width:100%;padding:8px 14px 32px;gap:15px}
- body[data-avel-site="matin"] .site-switcher{width:100%;justify-content:flex-start;margin:5px auto 12px;border-radius:15px}
- body[data-avel-site="matin"] #app>header{padding:27px 16px 22px;border-radius:22px;text-align:center}
- body[data-avel-site="matin"] #app>header h1{font-size:clamp(1.7rem,8vw,2.25rem);line-height:1.13;overflow-wrap:anywhere}
- body[data-avel-site="matin"] #app>header:before{right:-135px;top:-150px;width:230px;height:230px}
- body[data-avel-site="matin"] #app>.verse{display:block;width:100%;min-height:0;padding:72px 18px 24px;border-radius:23px;background-position:center 72%}
- body[data-avel-site="matin"] #app>.verse:before{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:38px;height:38px;margin:0;font-size:1.15rem}
- body[data-avel-site="matin"] #app>.verse>.vt{position:static;top:auto;transform:none;width:100%;max-width:100%;margin:0 auto 12px;font-size:clamp(1.12rem,5.3vw,1.42rem);line-height:1.48;overflow-wrap:break-word}
- body[data-avel-site="matin"] #app>.verse>.vr{position:static;display:block;top:auto;transform:none;margin:10px auto 0;font-size:.92rem}
- body[data-avel-site="matin"] #app>.verse>.read{position:static;transform:none;width:min(100%,220px);min-height:48px;margin:20px auto 0;padding:11px 20px}
- body[data-avel-site="matin"] #app>.verse>.actions{display:flex!important;position:static;top:auto;transform:none;flex-direction:column!important;flex-wrap:wrap!important;gap:2px!important;width:100%!important;margin:10px auto 0!important}
- body[data-avel-site="matin"] #app>.verse .actions .secondary{min-height:38px;padding:7px 10px;font-size:.88rem;white-space:normal;text-align:center}
- body[data-avel-site="matin"] #app>.card{padding:20px 17px;border-radius:20px}
-}
-@media(max-width:380px){body[data-avel-site="matin"] #app>.verse{padding-right:15px;padding-left:15px}body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.1rem}}
-
-/* Dernier réglage mobile : soleil dans le flux, verset abaissé et caractères réduits. */
-@media(max-width:700px){
- body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-height:0;padding:24px 18px 22px}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:36px;height:36px;margin:0 auto 18px!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px;font-size:clamp(1.05rem,4.7vw,1.25rem);line-height:1.48;text-align:center;overflow-wrap:break-word}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vr{position:static!important;top:auto!important;transform:none!important;margin:6px auto 0}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote>.read{position:static!important;transform:none!important;margin:18px auto 0}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote>.actions{position:static!important;top:auto!important;transform:none!important;margin:8px auto 0!important}
-}
-@media(max-width:380px){body[data-avel-site="matin"] #app>.verse.verse-with-quote{padding-right:14px;padding-left:14px}body[data-avel-site="matin"] #app>.verse.verse-with-quote>.vt{font-size:1.04rem;line-height:1.46}}
-
-/* Téléphone : un seul panneau continu, avec le verset plus lisible. */
-@media(max-width:700px){
- body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;gap:0!important;width:100%;margin:0 auto}
- body[data-avel-site="matin"] #app>header{margin:0!important;padding:20px 17px 5px!important;border:1px solid rgba(201,150,79,.3)!important;border-bottom:0!important;border-radius:24px 24px 0 0!important;background:rgba(255,255,255,.91)!important;box-shadow:none!important}
- body[data-avel-site="matin"] #app>header h1{font-size:clamp(1.7rem,7.2vw,2.2rem)!important}
- body[data-avel-site="matin"] #app>.verse{margin:0!important;padding:20px 18px 24px!important;border:1px solid rgba(201,150,79,.3)!important;border-top:0!important;border-radius:0 0 24px 24px!important;background:rgba(255,255,255,.91)!important;box-shadow:0 14px 34px rgba(71,55,43,.1)!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;padding-top:18px!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:36px;height:36px;margin:0 auto 15px!important}
- body[data-avel-site="matin"] #app>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.32rem,6.1vw,1.72rem)!important;line-height:1.48!important;text-align:center;overflow-wrap:break-word}
- body[data-avel-site="matin"] #app>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important;font-size:1rem}
- body[data-avel-site="matin"] #app>.verse>.read{position:static!important;transform:none!important;margin:17px auto 0!important}
- body[data-avel-site="matin"] #app>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
- body[data-avel-site="matin"] #app>.weekly-message{margin:0!important;border-radius:0 0 24px 24px!important}
-}
-@media(max-width:380px){body[data-avel-site="matin"] #app>.verse>.vt{font-size:1.22rem!important}}
-
-/* Un seul panneau mobile : le titre et le verset partagent le même fond et le même contour. */
-@media(max-width:700px){
- body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;gap:0!important;width:100%;margin:0 auto;border:1px solid rgba(201,150,79,.32);border-radius:26px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 14px 36px rgba(71,55,43,.1);overflow:hidden}
- body[data-avel-site="matin"] #app>header,body[data-avel-site="matin"] #app>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- body[data-avel-site="matin"] #app>header{padding:22px 16px 3px!important}
- body[data-avel-site="matin"] #app>header:before{display:none}
- body[data-avel-site="matin"] #app>.verse{padding:18px 18px 25px!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote{padding-top:16px!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{margin-bottom:13px!important}
- body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- body[data-avel-site="matin"] #app>.foot{padding:0 12px 14px}
-}
-
-/* Ordinateur : même carte unique que sur téléphone, avec une largeur de lecture confortable. */
-@media(min-width:701px){
- body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%;max-width:920px;margin:12px auto 0;border:1px solid rgba(201,150,79,.32);border-radius:30px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 16px 40px rgba(71,55,43,.1);overflow:hidden}
- body[data-avel-site="matin"] #app>header,body[data-avel-site="matin"] #app>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- body[data-avel-site="matin"] #app>header{padding:34px 30px 6px!important}
- body[data-avel-site="matin"] #app>.verse{padding:18px 38px 38px!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important}
- body[data-avel-site="matin"] #app>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:40px;height:40px;margin:0 auto 15px!important}
- body[data-avel-site="matin"] #app>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.45rem,2.4vw,1.9rem)!important;line-height:1.5!important;text-align:center}
- body[data-avel-site="matin"] #app>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important}
- body[data-avel-site="matin"] #app>.verse>.read{position:static!important;transform:none!important;margin:18px auto 0!important}
- body[data-avel-site="matin"] #app>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
- body[data-avel-site="matin"] #app>.weekly-message{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-}
-
-/* Structure claire : un seul bloc titre + verset, puis les éléments de bas de page en dessous. */
-body[data-avel-site="matin"] #app{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;width:100%;max-width:980px;margin:12px auto 0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
-body[data-avel-site="matin"] #app>.main-block{display:flex;flex-direction:column;width:100%;border:1px solid rgba(201,150,79,.32);border-radius:28px;background:radial-gradient(ellipse at 92% 0%,rgba(255,221,158,.42),transparent 28%),rgba(255,255,255,.92);box-shadow:0 16px 40px rgba(71,55,43,.1);overflow:hidden}
-body[data-avel-site="matin"] #app>.main-block>header,body[data-avel-site="matin"] #app>.main-block>.verse{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-body[data-avel-site="matin"] #app>.main-block>header{padding:30px 24px 4px!important}
-body[data-avel-site="matin"] #app>.main-block>.verse{padding:18px 34px 34px!important}
-body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;min-height:0!important}
-body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:none;width:40px;height:40px;margin:0 auto 15px!important}
-body[data-avel-site="matin"] #app>.main-block>.verse>.vt{position:static!important;top:auto!important;transform:none!important;display:block;width:100%;max-width:34ch;margin:0 auto 13px!important;font-size:clamp(1.35rem,3.8vw,1.9rem)!important;line-height:1.5!important;text-align:center}
-body[data-avel-site="matin"] #app>.main-block>.verse>.vr{position:static!important;transform:none!important;display:block;margin:8px auto 0!important}
-body[data-avel-site="matin"] #app>.main-block>.verse>.read{position:static!important;transform:none!important;margin:18px auto 0!important}
-body[data-avel-site="matin"] #app>.main-block>.verse>.actions{position:static!important;transform:none!important;margin:8px auto 0!important}
-body[data-avel-site="matin"] #app>.history-landscape,body[data-avel-site="matin"] #app>.foot,body[data-avel-site="matin"] #app>.footer-visits{width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center}
-body[data-avel-site="matin"] #app>.history-landscape{padding:8px 12px 0}
-body[data-avel-site="matin"] #app>.foot{padding:0 12px}
-body[data-avel-site="matin"] #app>.footer-visits{padding:0 12px 12px}
-@media(max-width:700px){body[data-avel-site="matin"] #app{gap:10px!important;margin-top:8px}body[data-avel-site="matin"] #app>.main-block{border-radius:24px}body[data-avel-site="matin"] #app>.main-block>header{padding:20px 16px 3px!important}body[data-avel-site="matin"] #app>.main-block>.verse{padding:16px 18px 24px!important}body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:clamp(1.22rem,5.7vw,1.62rem)!important;line-height:1.48!important}}
-@media(max-width:380px){body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:1.16rem!important}}
-
-/* Direction de la maquette validée : carte crème unique et pied de page propre. */
-body[data-avel-site="matin"]{background:#f2eee6;color:#2b2a33}
-body[data-avel-site="matin"] main{background:radial-gradient(ellipse at top,#f3e3c3 0,#f2eee6 28%,#f4f4ee 62%,#ececf6 100%)}
-body[data-avel-site="matin"] .site-switcher{width:max-content;max-width:100%;margin:12px auto 28px;padding:7px;border:1px solid #eadfc8;border-radius:40px;background:#fffdf9;box-shadow:0 8px 26px rgba(180,140,70,.15)}
-body[data-avel-site="matin"] .site-switcher a,body[data-avel-site="matin"] .site-switcher span{padding:9px 14px;color:#7a5a3a;font-size:.82rem}
-body[data-avel-site="matin"] .site-switcher [aria-current="page"]{background:#2f3a78;color:#fff}
-body[data-avel-site="matin"] #app{max-width:980px!important;gap:14px!important}
-body[data-avel-site="matin"] #app>.main-block{max-width:924px;padding:38px 32px 34px;border:1px solid #eadfc8;border-radius:42px;background:radial-gradient(circle at 90% 0,#ffefc9 0,#fff 40%),#fff;box-shadow:0 20px 50px rgba(80,70,120,.12)}
-body[data-avel-site="matin"] #app>.main-block>header{padding:0 0 2px!important;text-align:center}
-body[data-avel-site="matin"] #app>.main-block>header .edition{margin:0;color:#8a5a2a;font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-body[data-avel-site="matin"] #app>.main-block>header h1{margin:4px 0 12px;color:#43362f;font:500 clamp(2rem,4vw,2.75rem)/1.15 "Lora",Georgia,serif}
-body[data-avel-site="matin"] #app>.main-block>header h1:after{display:block;width:70px;height:4px;margin:12px auto 16px;border-radius:2px;background:#b88a4a;content:""}
-body[data-avel-site="matin"] #app>.main-block>header .kick{margin:0;color:#8a5a2a;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-body[data-avel-site="matin"] #app>.main-block>header .date{margin:4px 0 12px;color:#857a74}
-body[data-avel-site="matin"] #app>.main-block>.verse{padding:8px 16px 0!important}
-body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{width:50px;height:50px;margin:0 auto 18px!important;background:#fff3df;color:#d9b277;font-size:1.35rem;content:"✺"}
-body[data-avel-site="matin"] #app>.main-block>.verse>.vt{max-width:780px;margin:0 auto 20px!important;color:#2b2a33;font:500 clamp(1.5rem,3.8vw,2.38rem)/1.45 "Lora",Georgia,serif!important}
-body[data-avel-site="matin"] #app>.main-block>.verse>.vr{margin:0 auto 22px!important;color:#9a6a2e;font-weight:700}
-body[data-avel-site="matin"] #app>.main-block>.verse>.read{min-width:190px;margin:0 auto 0!important;padding:14px 54px;border:1px solid #7a5a5a;border-radius:40px;background:#2f3a78;color:#fff;box-shadow:0 10px 24px rgba(47,58,120,.22);font-size:1rem}
-body[data-avel-site="matin"] #app>.main-block>.verse>.actions{gap:12px!important;margin:12px auto 0!important}
-body[data-avel-site="matin"] #app>.history-landscape{padding:12px 12px 0!important}
-body[data-avel-site="matin"] #app>.history-landscape .daily-history{justify-content:center;gap:8px;color:#2f3a78}
-body[data-avel-site="matin"] #app>.history-landscape .history-back{color:#2f3a78;font-weight:700}
-body[data-avel-site="matin"] #app>.foot{margin:8px 0 0!important;color:#9a8d7e;font-size:.86rem}
-body[data-avel-site="matin"] #app>.footer-visits{padding-bottom:14px;color:#857a74;font-size:.85rem}
-@media(max-width:700px){
- body[data-avel-site="matin"] .site-switcher{width:100%;justify-content:flex-start;margin:5px auto 16px;border-radius:16px}
- body[data-avel-site="matin"] #app>.main-block{padding:27px 15px 25px;border-radius:28px}
- body[data-avel-site="matin"] #app>.main-block>header h1{font-size:clamp(1.9rem,8vw,2.35rem)}
- body[data-avel-site="matin"] #app>.main-block>.verse{padding:5px 2px 0!important}
- body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{width:44px;height:44px;margin-bottom:16px!important}
- body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:clamp(1.32rem,6.1vw,1.65rem)!important;line-height:1.48!important}
- body[data-avel-site="matin"] #app>.main-block>.verse>.read{padding:13px 44px}
- body[data-avel-site="matin"] #app>.history-landscape{margin-top:0!important;padding-top:8px!important}
- body[data-avel-site="matin"] #app>.foot{margin-top:0!important}
-}
-@media(max-width:380px){body[data-avel-site="matin"] #app>.main-block>.verse>.vt{font-size:1.18rem!important}}
-/* Demande de Maguy (24 déc.) : remonter légèrement le texte du verset */
-body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{margin-bottom:4px!important}
-/* Demande de Maguy (24 déc.) : remonter un peu le petit soleil, sans bouger le verset */
-body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{top:-10px!important}
 </style>
 <link rel="stylesheet" href="../parole-et-lumiere/verse-cover.css">
 </head>
@@ -378,18 +118,14 @@ body[data-avel-site="matin"] #app>.main-block>.verse.verse-with-quote:before{top
 <div id="app-launch-screen" role="status" aria-label="Ouverture de La Source du Matin"><div class="launch-content"><img src="../parole-et-lumiere/icons/icon-512.png" alt="Logo rond de La Source du Matin"><div class="launch-title">La Source du Matin</div><div class="launch-tagline">Un instant de lumière</div></div></div>
 <script>(function(){const screen=document.getElementById("app-launch-screen");const installed=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;if(!installed){screen.remove();return;}window.setTimeout(()=>{screen.classList.add("is-hidden");window.setTimeout(()=>screen.remove(),400);},1250);})();</script>
 
-<main>
-  <div class="tint" id="tint" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="site-switcher" role="navigation" aria-label="Navigation Avel &amp; Lumière">
-      <a href="https://avel-lumiere.github.io/">Accueil</a>
-      <span aria-current="page">La Source du Matin</span>
-      <a href="https://avel-lumiere.github.io/ma-course-spirituelle/">Ma course spirituelle</a>
-      <a href="https://avel-lumiere.github.io/blog/">Blog</a>
-    </div>
-    <div id="app"></div>
-  </div>
-</main>
+<div class="top"><a href="#accueil" data-aujourdhui><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M9.500 19a8.500 8.500 0 0 1 17 0M2 19h32M6 23h24M11 27h14M18 7V2M12.500 8.300l-2-4.300M23.500 8.300l2-4.300M8.300 12L4.500 9M27.700 12l3.800-3"/></svg>La Source du Matin</a></div>
+<main class="wrap"><div id="app"></div></main>
+<nav class="nav" aria-label="Menu"><div>
+  <a href="#accueil" data-page="accueil" data-aujourdhui><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500L12 4l9 7.500M5.500 10v10h13V10"/><path class="porte" d="M10 20v-5h4v5"/></svg>Aujourd’hui</a>
+  <a href="#meditations" data-page="meditations"><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 9c-3 0-3.800 2-4.300 4.200L5 15.500M12 9c3 0 3.800 2 4.300 4.200l2.700 2.300M9.300 12.500v3.200M14.700 12.500v3.200M9.300 15.700C6 16 4 17.300 4 18.800s2 1.700 4 1.700h8c2 0 4-.2 4-1.700s-2-2.800-5.300-3.100M8.500 18.300l5.500 2"/></svg>Méditations</a>
+  <a href="#favoris" data-page="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3 15.300 3 8.900A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.900c0 6.400-9 11.600-9 11.600z"/></svg>Favoris</a>
+  <a href="#plus" data-page="plus"><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" style="stroke-width:3.600"/></svg>Plus</a>
+</div></nav>
 <script src="../versets-du-blog.js?v=publication-20261208-0715-v2"></script>
 <script src="../parole-et-lumiere/verse-cover.js"></script>
 <script>
@@ -748,22 +484,10 @@ const VERSES = [
 // Jours qui ont une image d'aperçu (og/AAAA-MM-JJ.jpg) et une page de partage (j/AAAA-MM-JJ/).
 const OG_DATES = ["2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-18", "2026-11-19", "2026-11-20"];
 
-const DAY_COLORS=[
-  {overlay:"rgba(250, 238, 200, 0.42)",card:"rgba(252, 244, 222, 0.85)"},
-  {overlay:"rgba(186, 220, 245, 0.42)",card:"rgba(220, 237, 250, 0.85)"},
-  {overlay:"rgba(215, 200, 240, 0.42)",card:"rgba(234, 226, 248, 0.85)"},
-  {overlay:"rgba(190, 215, 190, 0.42)",card:"rgba(222, 236, 220, 0.85)"},
-  {overlay:"rgba(250, 210, 180, 0.42)",card:"rgba(252, 230, 214, 0.85)"},
-  {overlay:"rgba(242, 200, 210, 0.42)",card:"rgba(248, 226, 232, 0.85)"},
-  {overlay:"rgba(250, 236, 170, 0.42)",card:"rgba(252, 245, 210, 0.85)"}];
-
 const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/ ([;:!?»])/g,"\u202F$1").replace(/« /g,"«\u202F"); // espaces fines insécables : jamais de « : » ou « ; » seul en début de ligne
 const isoOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmt=s=>new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(s+"T12:00:00"));
-// Couleur pastel propre à chaque verset (champ "couleur"), sinon couleur du jour de la semaine.
-const pastel=hex=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},0.5)`;};
-const dayColor=s=>DAY_COLORS[new Date(s+"T12:00:00").getDay()];
 const dailyFeed=window.AvelBlogVerses;
 const TODAY=dailyFeed?.parisDay()||isoOf(new Date());
 let journalVerses=dailyFeed?.verses("source")||new Map();
@@ -784,66 +508,132 @@ function shareLink(){ return OG_DATES.includes(TODAY)? SITE_URL+"j/"+TODAY+"/" :
 let archiveToOpen=new URL(location.href).searchParams.get("jour");
 let archived=previousVerses().find(v=>v.date===archiveToOpen)||null, copied=false;
 
+const IC={
+  g:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  d:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>',
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2 7.2L20.5 3.5 16.8 10 24 12l-7.2 2 3.7 6.5-6.5-3.7L12 24l-2-7.2-6.5 3.7L7.2 14 0 12l7.2-2L3.5 3.5 10 7.2z"/></svg>',
+  mains:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M12 5.5c0-1.6-1.9-1.8-2.3-.3L7.6 12 5 15.4v3.8M12 5.5c0-1.6 1.9-1.8 2.3-.3l2.1 6.8 2.6 3.4v3.8M12 18.5l-2.6 2.7M12 18.5l2.6 2.7M4.5 8L3 7M19.500 8L21 7M6.500 4L5.500 2.500M17.500 4l1-1.500"/></svg>',
+  part:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.800"/><circle cx="18" cy="5.500" r="2.800"/><circle cx="18" cy="18.500" r="2.800"/><path d="M8.500 10.700l7-3.800M8.500 13.300l7 3.800"/></svg>',
+  coeur:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3 15.300 3 8.900A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.900c0 6.400-9 11.600-9 11.600z"/></svg>'
+};
+/* ---- Favoris : gardés sur le téléphone ---- */
+const FAV_KEY="sdm-favoris";
+let favoris=[]; try{ const f=JSON.parse(localStorage.getItem(FAV_KEY)); if(Array.isArray(f)) favoris=f.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)); }catch(_){}
+function toggleFavori(day){
+  favoris=favoris.includes(day)?favoris.filter(d=>d!==day):[...favoris,day];
+  try{ localStorage.setItem(FAV_KEY,JSON.stringify(favoris)); }catch(_){}
+  render();
+}
+const favButton=day=>`<button class="fav" id="fav" type="button" aria-pressed="${favoris.includes(day)}">${IC.coeur}${favoris.includes(day)?"Dans mes favoris":"Ajouter aux favoris"}</button>`;
+/* ---- Lecture à voix haute, avec la voix du téléphone ---- */
+const synth="speechSynthesis" in window && "SpeechSynthesisUtterance" in window ? window.speechSynthesis : null;
+let lecture=null;
+function arreter(){ if(!lecture) return; lecture=null; synth.cancel(); majEcoute(); }
+function ecouter(v){
+  if(lecture){ arreter(); return; }
+  const jeton=lecture={};
+  const phrases=[v.ref.replace(/(\d+):(\d+)/,"$1, verset $2"),v.text,v.reflection].join("\n").match(/[^.!?\n]+[.!?]*[\s»”]*/g).map(s=>s.trim()).filter(s=>/[\p{L}\d]/u.test(s));
+  const voix=synth.getVoices().find(x=>/^fr[-_]FR/i.test(x.lang))||synth.getVoices().find(x=>/^fr/i.test(x.lang));
+  synth.cancel();
+  const suite=i=>{
+    if(lecture!==jeton) return;
+    if(i>=phrases.length){ lecture=null; majEcoute(); return; }
+    const u=jeton.u=new SpeechSynthesisUtterance(phrases[i]);
+    u.lang="fr-FR"; if(voix) u.voice=voix; u.rate=.92;
+    u.onend=()=>suite(i+1);
+    u.onerror=()=>{ if(lecture===jeton){ lecture=null; majEcoute(); } };
+    synth.speak(u);
+  };
+  suite(0); majEcoute();
+}
+function majEcoute(){
+  const b=$("#ecouter"); if(!b) return;
+  b.querySelector(".rond").innerHTML=lecture?IC.stop:IC.play;
+  b.querySelector(".mot").textContent=lecture?"Arrêter la lecture":"Écouter la méditation";
+}
+window.addEventListener("pagehide",arreter);
+const minutes=(texte,vitesse)=>Math.max(1,Math.round(texte.split(/\s+/).length/vitesse));
+function listenBar(v,day,lien){
+  const ecoute=minutes([v.text,v.reflection].join(" "),125), mediter=minutes([v.text,v.reflection,v.thought,v.prayer].join(" "),90);
+  const bouton=synth?`<button id="ecouter" type="button"><span class="rond">${IC.play}</span><span class="l1"><span class="mot">Écouter la méditation</span> <i>• ${ecoute} min</i></span></button>`:"";
+  return `<div class="listen${synth?"":" seul"}">${bouton}${lien?`<a href="#meditation/${day}">Méditer — ${mediter} min</a>`:`<a href="#jour/${day}">Revenir au verset</a>`}</div>`;
+}
+const guillemets=t=>/^\s*«/.test(t)?t:"« "+t+" »";
+const taille=t=>t.length>210?" tres-long":t.length>115?" long":"";
+function item(v){ return `<li><a href="#jour/${v.date}"><b>${esc(v.accroche||v.ref)}</b><span>${esc(v.ref)} · ${esc(fmt(v.date))}</span></a></li>`; }
+
+let dernierePage="";
 function render(){
   const prev=previousVerses();
-  const route=location.hash.match(/^#meditation(?:\/(\d{4}-\d{2}-\d{2}))?$/);
-  if(route?.[1]) archived=prev.find(verse=>verse.date===route[1])||null;
+  const h=location.hash;
+  if(h==="#accueil"){ archiveToOpen=null; archived=null; }
+  const jour=h.match(/^#jour\/(\d{4}-\d{2}-\d{2})$/);
+  if(jour){ archiveToOpen=null; archived=prev.find(v=>v.date===jour[1])||null; }
+  if(h==="#meditation"||h==="#priere") archived=null;
+  const route=h.match(/^#(meditation|priere)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
+  if(route?.[2]) archived=prev.find(verse=>verse.date===route[2])||null;
   const v=archived||verseOfDay(), day=archived?.date||TODAY;
   const waiting=!archived && dailyFeed?.active(TODAY) && !journalVerses.has(TODAY) && !VERSES.some(entry=>entry.date===TODAY&&entry.fromBlog);
-  const col=v.couleur?{overlay:pastel(v.couleur)}:dayColor(day);
-  $("#tint").style.backgroundColor=col.overlay;
-  if(route && !waiting){
-    app.innerHTML=`<a class="reading-back" href="#accueil">‹ Revenir au verset</a>
-      <header class="reading-heading">
-        <p class="edition">La Source du matin</p>
-        <h1>Parole &amp; Prière</h1>
-        <p class="date">${esc(fmt(day))}</p>
-        <p class="vr">${esc(v.ref)}</p>
-      </header>
-    <section class="card" aria-labelledby="meditation-title"><h2 id="meditation-title"><span class="ic" aria-hidden="true">🕊️</span>Méditer</h2><p class="refl">${esc(v.reflection)}</p>
-      ${v.thought?`<p class="thought"><b>Pensée du jour : </b>${esc(v.thought)}</p>`:""}
-      <p class="sig">Méditation by Avel &amp; Lumière</p></section>
-    <section class="card prayer" aria-labelledby="prayer-title"><h2 id="prayer-title"><span class="ic" aria-hidden="true">🙏</span>Prier</h2><p>${esc(v.prayer)}</p></section>
-    <div data-avel-reactions="${esc(day)}"></div>
-      <p class="foot">Proposé par Avel &amp; Lumière</p><p class="footer-visits" data-avel-visits aria-live="polite"></p>`;
-    return;
-  }
-  const index=archived?prev.findIndex(entry=>entry.date===archived.date):-1;
-  app.innerHTML=`<div class="main-block"><header>
-      <p class="edition">La Source du matin</p>
-      
-      <h1>Parole et Prière</h1>
-      <p class="kick">${archived?"Méditation précédente":"Verset du jour"}</p>
-      <p class="date">${esc(fmt(archived?archived.date:TODAY))}</p>
-    </header>
-    ${waiting?'<section class="verse" aria-label="Verset"><p role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p></section>':`<section class="verse verse-with-quote" id="verse-card" aria-label="Verset"><p class="vt">${esc(v.text)}</p><span class="vr">${esc(v.ref)}</span>
-      <a class="read" href="#meditation/${day}">Méditer</a>
-      <div class="actions" style="display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:100%!important;margin:16px auto 0!important"><button class="secondary" id="share" style="display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#24211e!important;font:600 13px/1.25 'Nunito Sans',system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;box-shadow:none!important">${copied?"Lien copié !":"Partager le verset"}</button>
-      <a class="secondary" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener" style="display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#24211e!important;font:600 13px/1.25 'Nunito Sans',system-ui,sans-serif!important;text-align:center!important;text-decoration:none!important;text-shadow:none!important;white-space:nowrap!important;box-shadow:none!important">Recevoir chaque matin</a></div></section>`}</div>
-    ${weeklyMessage(archived?archived.date:TODAY)}
-    ${prev.length?`<div class="history-landscape"><section class="history-footer" aria-label="Historique des méditations">
-      <div class="daily-history" role="group" aria-label="Navigation entre les jours">
-        <button id="previous-day" aria-label="Méditation précédente" ${index>=prev.length-1?"disabled":""}>‹</button>
-        <button class="history-back" id="history-back" ${index>=prev.length-1?"disabled":""}>Revenir sur les jours précédents</button>
-        <button id="next-day" aria-label="Méditation suivante" ${index<0?"disabled":""}>›</button>
-      </div>
-      ${archived?'<button class="daily-reset" id="back">Revenir à aujourd’hui</button>':""}
-    </section></div>`:'<div class="history-landscape" aria-hidden="true"></div>'}
-    <p class="foot">Proposé par Avel &amp; Lumière</p>`;
-  const showDay=entry=>{
-    archiveToOpen=null; archived=entry; copied=false; render(); window.scrollTo(0,0);
-  };
-  const back=$("#back"); if(back) back.onclick=()=>showDay(null);
-  const previous=$("#previous-day");
-  if(previous){
-    const goBack=()=>showDay(prev[index+1]);
-    previous.onclick=goBack;
-    $("#history-back").onclick=goBack;
-  }
-  const next=$("#next-day"); if(next) next.onclick=()=>showDay(prev[index-1]||null);
-  const shareButton=$("#share"); if(shareButton) shareButton.onclick=share;
+  const page=route&&!waiting?"lecture":({"#meditations":"meditations","#favoris":"favoris","#plus":"plus"})[h]||"accueil";
+  const cle=page+"/"+day; if(lecture&&dernierePage!==cle) arreter(); dernierePage=cle;
+  const onglet=page==="lecture"?(archived?"meditations":"accueil"):page;
+  document.querySelectorAll(".nav a").forEach(a=>{ if(a.dataset.page===onglet) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 
+  if(page==="lecture"){
+    app.innerHTML=`<header class="reading-heading"><p class="date">${esc(fmt(day))}</p><h1>${esc(v.accroche||"Parole et Prière")}</h1><p class="vr">${esc(v.ref)}</p></header>
+      ${listenBar(v,day,false)}
+      <section class="card" aria-labelledby="meditation-title"><h2 id="meditation-title">Méditer</h2><p class="refl">${esc(v.reflection)}</p><p class="sig">Méditation by Avel &amp; Lumière</p></section>
+      ${v.thought?`<section class="card"><h2>Pensée du jour</h2><p class="thought">${esc(guillemets(v.thought))}</p>${favButton(day)}</section>`:favButton(day)}
+      <section class="card" id="priere" aria-labelledby="prayer-title"><h2 id="prayer-title">Prière du jour</h2><p class="refl">${esc(v.prayer)}</p></section>
+      <div data-avel-reactions="${esc(day)}"></div>
+      <p class="foot">Proposé par Avel &amp; Lumière</p>`;
+  }else if(page==="meditations"){
+    app.innerHTML=`<h1 class="titre">Méditations</h1><ul class="liste">${prev.map(item).join("")}</ul>`;
+  }else if(page==="favoris"){
+    const tous=[...prev,...(waiting?[]:[{...verseOfDay(),date:TODAY}])];
+    const liste=favoris.map(d=>tous.find(x=>x.date===d)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
+    app.innerHTML=`<h1 class="titre">Favoris</h1>${liste.length?`<ul class="liste">${liste.map(item).join("")}</ul>`:'<p class="card">Touchez « Ajouter aux favoris » sous une méditation pour la retrouver ici.</p>'}`;
+  }else if(page==="plus"){
+    app.innerHTML=`<h1 class="titre">Plus</h1><ul class="liste">
+      <li><a href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener"><b>Recevoir chaque matin</b><span>Notre chaîne WhatsApp</span></a></li>
+      <li><a href="https://avel-lumiere.github.io/ma-course-spirituelle/"><b>Ma course spirituelle</b><span>L’autre rendez-vous du jour</span></a></li>
+      <li><a href="https://avel-lumiere.github.io/blog/"><b>Blog</b><span>Les articles d’Avel &amp; Lumière</span></a></li>
+      <li><a href="https://avel-lumiere.github.io/"><b>Accueil Avel &amp; Lumière</b><span>Toutes nos applications</span></a></li></ul>
+      <p class="foot">Proposé par Avel &amp; Lumière</p>`;
+  }else{
+    const index=archived?prev.findIndex(entry=>entry.date===archived.date):-1;
+    app.innerHTML=`<div class="datebar" role="group" aria-label="Navigation entre les jours">
+        <button id="previous-day" type="button" aria-label="Jour précédent" ${index>=prev.length-1?"disabled":""}>${IC.g}</button>
+        <p>${esc(fmt(day))}</p>
+        <button id="next-day" type="button" aria-label="Jour suivant" ${index<0?"disabled":""}>${IC.d}</button></div>
+      ${waiting?'<p class="card" role="status">La méditation du jour apparaîtra ici après sa publication sur le blog.</p>':`
+      <section class="hero" aria-label="Verset"><div class="verse" id="verse-card">
+        <p class="kick">Verset du jour • Parole et prière</p>
+        <p class="vt${taille(v.text)}">${esc(guillemets(v.text))}</p>
+        <span class="star">${IC.star}</span><span class="vr">${esc(v.ref)}</span></div></section>
+      ${listenBar(v,day,true)}
+      <div class="duo"><a class="pill" href="#priere/${day}">${IC.mains}Prière du jour</a><button class="pill" id="share" type="button">${IC.part}${copied?"Lien copié !":"Partager"}</button></div>
+      <section class="card" aria-label="Pensée du jour">${v.thought?`<p class="thought">${esc(guillemets(v.thought))}</p>`:""}${favButton(day)}</section>`}
+      ${archived?'<button class="lien" id="back" type="button">Revenir à aujourd’hui</button>':""}
+      ${weeklyMessage(day)}
+      <a class="lien" href="${WHATSAPP_CHANNEL}" target="_blank" rel="noopener">Recevoir chaque matin</a>
+      <p class="foot">Proposé par Avel &amp; Lumière</p>`;
+    const showDay=entry=>{
+      archiveToOpen=null; archived=entry; copied=false;
+      if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+      render(); window.scrollTo(0,0);
+    };
+    $("#previous-day").onclick=()=>showDay(prev[index+1]);
+    $("#next-day").onclick=()=>showDay(prev[index-1]||null);
+    if($("#back")) $("#back").onclick=()=>showDay(null);
+    if($("#share")) $("#share").onclick=share;
+  }
+  if($("#fav")) $("#fav").onclick=()=>toggleFavori(day);
+  if($("#ecouter")){ $("#ecouter").onclick=()=>ecouter(v); majEcoute(); }
 }
+function placer(){ if(location.hash.startsWith("#priere")&&$("#priere")) $("#priere").scrollIntoView(); else window.scrollTo(0,0); }
 async function share(){
   const text=archived ? SITE_URL+"?jour="+archived.date : shareLink();
   if(navigator.share){ try{ await navigator.share({url:text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
@@ -851,8 +641,9 @@ async function share(){
   catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); }
   copied=true; render(); setTimeout(()=>{ copied=false; render(); },2000);
 }
-window.addEventListener("hashchange",()=>{ render(); window.scrollTo(0,0); });
-render();
+window.addEventListener("hashchange",()=>{ render(); placer(); });
+document.querySelectorAll("[data-aujourdhui]").forEach(a=>a.addEventListener("click",()=>{ archiveToOpen=null; archived=null; render(); placer(); }));
+render(); if(location.hash) placer();
 dailyFeed?.observe(()=>{
   journalVerses=dailyFeed.verses("source");
   const date=archived?.date||archiveToOpen;

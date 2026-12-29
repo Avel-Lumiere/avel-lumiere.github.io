@@ -1,6 +1,6 @@
 // La Source du Matin autonome — contenus et ressources alignés sur l’application Avel & Lumière.
 const CACHE_PREFIX = "sdm-";
-const CACHE = "sdm-v11";
+const CACHE = "sdm-v12";
 const APP_PATH = new URL(self.registration.scope).pathname;
 const SHARED_PATHS = new Set([
   "/versets-du-blog.js",
@@ -16,6 +16,10 @@ const SHARED_PATHS = new Set([
 ]);
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 const OPTIONAL_FILES = [
+  "./lac-au-matin.webp",
+  "./fonts/playfair.woff2",
+  "./fonts/playfair-italique.woff2",
+  "./fonts/inter.woff2",
   "../versets-du-blog.js",
   "../versets-du-blog.json",
   "../avel-engagement.js",
