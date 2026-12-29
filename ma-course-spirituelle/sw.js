@@ -1,9 +1,14 @@
 // Ma Course Spirituelle — service worker autonome.
 const CACHE_PREFIX = "mcs-";
-const CACHE = "mcs-v42";
+const CACHE = "mcs-v43";
 const APP_PATH = new URL(self.registration.scope).pathname;
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 const OPTIONAL_FILES = [
+  "./sentier-haut.webp",
+  "./sentier-bas.webp",
+  "./fonts/merriweather.woff2",
+  "./fonts/merriweather-italique.woff2",
+  "./fonts/nunito.woff2",
   "../versets-du-blog.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
