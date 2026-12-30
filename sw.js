@@ -1,9 +1,9 @@
-const CACHE_NAME = "avel-home-v20";
+const CACHE_NAME = "avel-home-v21";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest-v2.webmanifest",
-  "/assets/avel-lumiere-logo-sans-rayons-v2.svg",
+  "/assets/avel-lumiere-logo-rond-nuit.svg",
   "/assets/logo-avel-lumiere-original.svg",
   "/la-source-du-matin/fonts/playfair.woff2",
   "/parole-et-lumiere/icons/icon-192.png",
