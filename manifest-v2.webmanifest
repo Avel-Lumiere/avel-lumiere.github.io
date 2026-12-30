@@ -7,11 +7,11 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f4ed",
-  "theme_color": "#f7f4ed",
+  "background_color": "#1d2a4a",
+  "theme_color": "#1d2a4a",
   "icons": [
     {
-      "src": "/assets/avel-lumiere-app-icon-v5.svg",
+      "src": "/assets/avel-lumiere-app-icon-v6.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any"
